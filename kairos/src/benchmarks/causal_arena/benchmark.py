@@ -1,6 +1,8 @@
+import traceback
 import zlib
 from collections.abc import Iterator
 from dataclasses import dataclass
+from pathlib import Path
 
 from src.benchmarks.causal_arena.data import ArenaData, ScenarioData
 from src.benchmarks.causal_arena.found import FoundGraph
@@ -83,4 +85,6 @@ class ArenaBenchmark:
         try:
             return Result(*fixed, found=method.find(data, roots), variables=variables)
         except Exception as error:  # a method can fail on some data; record it and go on
-            return Result(*fixed, error=f"{type(error).__name__}: {error}", variables=variables)
+            last = traceback.extract_tb(error.__traceback__)[-1]  # where it broke
+            place = f" (at {Path(last.filename).name}:{last.lineno} in {last.name})"
+            return Result(*fixed, error=f"{type(error).__name__}: {error}{place}", variables=variables)
