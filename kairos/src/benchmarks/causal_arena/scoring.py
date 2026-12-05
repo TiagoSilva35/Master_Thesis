@@ -39,5 +39,12 @@ class GraphScore:
 
     @property
     def shd(self) -> int:
-        """Structural Hamming distance: arrows to add, remove or turn around."""
+        """Structural Hamming distance: arrows to add, remove or turn around; a turned
+        arrow counts once. The paper does not spell this out; the accepted Axiom
+        submission's notes say "SHD counts a reversed edge once", and its summary.csv
+        matches this count on the files we checked."""
         return self.reversed + self.extra + self.missing
+
+    def nshd(self, variables: int) -> float:
+        """SHD / (d (d − 1)), d the number of variables (paper, Appendix B.2)."""
+        return self.shd / (variables * (variables - 1))

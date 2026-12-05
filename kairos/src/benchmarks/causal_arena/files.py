@@ -26,8 +26,8 @@ class ArenaFiles:
         return local
 
     @staticmethod
-    def download(relative: str, local: Path) -> None:
-        request = urllib.request.Request(f"{REPOSITORY}/{relative}", headers={"User-Agent": "benchmark-client"})
+    def download(relative: str, local: Path, repository: str = REPOSITORY) -> None:
+        request = urllib.request.Request(f"{repository}/{relative}", headers={"User-Agent": "benchmark-client"})
         partial = local.with_name(local.name + ".part")  # a cut-off download is never mistaken for a file
         with urllib.request.urlopen(request, timeout=60) as response, open(partial, "wb") as file:
             shutil.copyfileobj(response, file)

@@ -33,7 +33,8 @@ class ParallelRun:
             else:
                 waiting.append(task)
         for scenario, regime, replicate in waiting:
-            self.benchmark.data.files.path(scenario.graph_file)
+            if scenario.graph_file is not None:
+                self.benchmark.data.files.path(scenario.graph_file)
             self.benchmark.data.files.path(scenario.data_file(regime, replicate))
         yield from self._run(waiting)
 

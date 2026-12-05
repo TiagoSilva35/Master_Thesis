@@ -42,7 +42,6 @@ class NoiseShape:
         bell = -0.5 * len(z) * log(2 * np.pi) - 0.5 * np.sum(z**2)
         return float(np.sum(self.log_density(z)) - bell)
 
-
     @property
     def name(self) -> str:
         peak = {1.0: "peaked", 2.0: "bell", 4.0: "flat"}.get(self.power, f"power {self.power:g}")

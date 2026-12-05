@@ -1,7 +1,9 @@
 import numpy as np
 
+from src.causal_model.terms.term import Term
 
-class Spline:
+
+class Spline(Term):
     # curve(x) = Σ weight_k(x) * height_k, with one cubic B-spline bump per height.
     # Bumps sit on the knots plus one extra centre beyond each end: intervals + 3 heights.
 
@@ -45,9 +47,6 @@ class Spline:
         far = -0.5 * (2.0 - u) ** 2
         return np.where(u < 1.0, near, np.where(u < 2.0, far, 0.0)) * np.sign(distance) / self.gap
 
-    def __call__(self, x):
-        return self.weights(x) @ self.heights
-
     def bending(self) -> np.ndarray:
         """How much the curve bends, as a matrix: heights @ bending @ heights
         = Σ (h[k-1] - 2 h[k] + h[k+1])². Straight lines cost nothing."""
@@ -59,24 +58,3 @@ class Spline:
         = Σ (h[k+1] - h[k])². Only a flat curve, which changes no prediction, costs nothing."""
         first_differences = np.diff(np.eye(len(self.heights)), 1, axis=0)
         return first_differences.T @ first_differences
-
-    def zero_average_basis(self, x) -> np.ndarray:
-        """Columns spanning every set of heights whose curve averages zero over x.
-
-        A curve's average over x is `average @ heights`, so these are the
-        directions at right angles to `average` (the rows after the first in its
-        singular value decomposition).
-        """
-        average = self.weights(x).mean(axis=0)
-        _, _, directions = np.linalg.svd(average[None, :])
-        return directions[1:].T
-
-    def band(self, x, width: float = 1.96):
-        """The curve ± width × its spread at x. 1.96 spreads hold about 95% of a bell."""
-        if self.covariance is None:
-            raise ValueError("this curve has no spread yet; fit its node first")
-        weights = self.weights(x)
-        variance = np.sum((weights @ self.covariance) * weights, axis=-1)
-        spread = np.sqrt(np.maximum(variance, 0.0))
-        middle = weights @ self.heights
-        return middle - width * spread, middle + width * spread

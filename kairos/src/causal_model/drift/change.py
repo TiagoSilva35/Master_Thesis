@@ -4,9 +4,9 @@ import copy
 from dataclasses import dataclass
 
 import numpy as np
+from scipy.linalg import block_diag
 
-from src.causal_model.nodes import BayesianFitting, Fit, Node, PairScreening, SmoothnessBlock, Solve
-from src.causal_model.terms import Levels, Spline
+from src.causal_model.nodes import BayesianFitting, CategoryNode, Fit, Node, PairScreening, SmoothnessBlock, Solve
 
 OFF = 1e8    # a strength so large that a change part is forced flat, i.e. switched off
 START = 1e4  # where a change part's strength starts: almost off, so a change must earn its way in
@@ -27,8 +27,12 @@ class ChangeResult:
 class ChangeFit:
     def __init__(self, margin: float = 3.0):
         self.margin = margin  # a change counts if the data becomes more than e^margin (≈ 20) times more probable
-        
+
     def fit(self, node: Node, old: dict[str, np.ndarray], new: dict[str, np.ndarray]) -> ChangeResult:
+        """`node` itself is left as it was: the fit works on a copy."""
+        if isinstance(node, CategoryNode):
+            raise NotImplementedError(f"{node.name}: ChangeFit does not handle a category variable yet")
+        node = copy.deepcopy(node)
         fitting = node.fitting
         if node.screening is not None:
             node.pairs = self._screened_pairs(node, node.screening, old, new)
@@ -42,8 +46,9 @@ class ChangeFit:
         design = np.hstack([shared, (shared @ lift) * after[:, None]])
         blocks = node.smoothness_blocks() + self._change_blocks(size, change_columns, flattening)
         solve = node.solver(design, node.target(pooled))
-        result = fitting.fit(solve, design.shape[1], blocks)
-        gains = self._gains(fitting, solve, result, blocks, size, design.shape[1])
+        total = node.size(design)  # an ordered variable adds its cut-points after the design's numbers
+        result = fitting.fit(solve, total, blocks)
+        gains = self._gains(fitting, solve, result, blocks, total)
         before, after_node = self._split(node, result, lift, size, pooled)
         return ChangeResult(before, after_node, gains, self.margin)
 
@@ -69,7 +74,6 @@ class ChangeFit:
         bases, change_columns, flattening, start = {}, {}, {}, 1
         for label, term in node.terms().items():
             if label in node.curves:
-                assert isinstance(term, (Spline, Levels)), "curves must be Spline or Levels objects"
                 basis = term.zero_average_basis(pooled[label])
                 flattening[label] = basis.T @ term.flattening() @ basis
             else:
@@ -91,7 +95,7 @@ class ChangeFit:
                           for label, c in change_columns.items()]
 
     @staticmethod
-    def _gains(fitting: BayesianFitting, solve: Solve, result: Fit, blocks: list[SmoothnessBlock], size: int, total: int) -> dict[str, float]:
+    def _gains(fitting: BayesianFitting, solve: Solve, result: Fit, blocks: list[SmoothnessBlock], total: int) -> dict[str, float]:
         """For each change, the level change included: how much more probable the
         data is with it on than with it switched off (in log units)."""
         gains = {}
@@ -105,11 +109,13 @@ class ChangeFit:
 
     @staticmethod
     def _split(node: Node, result: Fit, lift: np.ndarray, size: int, pooled: dict) -> tuple[Node, Node]:
-        """Two ordinary nodes from the joint fit: before (shared parts) and after (shared + change)."""
+        """Two ordinary nodes from the joint fit: before (shared parts) and after (shared + change).
+        Numbers after the design's (an ordered variable's cut-points) are shared by both."""
         smoothness = list(result.smoothness[:len(node.smoothness_blocks())])
         before, after = copy.deepcopy(node), copy.deepcopy(node)
-        keep_shared = np.hstack([np.eye(size), np.zeros((size, lift.shape[1]))])
-        add_change = np.hstack([np.eye(size), lift])
+        extra = len(result.coefficients) - size - lift.shape[1]
+        keep_shared = block_diag(np.hstack([np.eye(size), np.zeros((size, lift.shape[1]))]), np.eye(extra))
+        add_change = block_diag(np.hstack([np.eye(size), lift]), np.eye(extra))
         for target, combine in ((before, keep_shared), (after, add_change)):
             target.store(Fit(combine @ result.coefficients, combine @ result.covariance @ combine.T,
                              result.evidence, smoothness=smoothness), pooled)

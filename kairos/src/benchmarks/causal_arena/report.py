@@ -5,6 +5,7 @@ import numpy as np
 
 from src.benchmarks.causal_arena.benchmark import Result
 from src.benchmarks.causal_arena.scenarios import PEOPLE_DOMAINS, REGIMES
+from src.benchmarks.causal_arena.scoring import GraphScore
 
 SHORT = {"cybersecurity_and_it_operations": "cyber", "education": "educ", "finance_and_credit": "finance",
          "government_services_and_policy_implementation": "gov", "healthcare_delivery": "health",
@@ -13,12 +14,23 @@ SHORT = {"cybersecurity_and_it_operations": "cyber", "education": "educ", "finan
 
 
 class Report:
-    """The results as text (per regime: means over every file, means over the
+    """The results as text (per family and regime: means over every scenario, over the
     people domains, mean F1 by domain, failures) and as a CSV with one row per run.
-    Scores follow CausalArena's protocol; best/worst bounds are in the CSV."""
+    Scores follow CausalArena's protocol; best/worst bounds are in the CSV.
 
-    COLUMNS = ["domain", "scenario", "regime", "replicate", "method", "background", "f1", "precision", "recall",
-               "shd", "precision_best", "precision_worst", "recall_best", "recall_worst", "correct", "turned",
+    Means follow the paper (Appendix B.1): each scenario's replicates are averaged
+    first, then the scenarios; ± is the spread of those per-scenario F1s. A run that
+    failed is scored as an empty graph (F1 0, SHD = the number of true arrows), as the
+    public leaderboard scores PC's rows where it returns no graph (PC has F1 0 on 20
+    of its public semantic and formula cells; on the three formula scenarios where our
+    PC fails, a singular correlation matrix, the board's SHD is the true arrow count).
+    No time limit is applied (the protocol's is one hour per file).
+    Every scenario here is from the public half, so these are not the paper's means
+    (both halves)."""
+
+    COLUMNS = ["family", "domain", "scenario", "graph_key", "regime", "replicate", "method", "background", "status",
+               "f1",
+               "precision", "recall", "shd", "nshd", "precision_best", "precision_worst", "recall_best", "recall_worst", "correct", "turned",
                "extra", "missed", "undirected", "rows", "seconds", "error"]
 
     def __init__(self, results: list[Result]):
@@ -34,14 +46,17 @@ class Report:
             writer.writerows(self._row(result) for result in self.results)
 
     def tables(self) -> str:
-        lines = ["Causal discovery on CausalArena's semantic SCMs (Li et al., 2026).",
-                 "Directed-edge F1, precision, recall and SHD, CausalArena's protocol (undirected pairs",
-                 "pointed at random, one seed per file); means over files, ± the spread of F1.", ""]
-        for regime in dict.fromkeys(result.regime for result in self.results):
-            here = [result for result in self.results if result.regime == regime]
-            lines += [f"Regime {regime}: {REGIMES[regime]}", ""]
+        lines = ["Causal discovery on CausalArena's public SCMs (Li et al., 2026): the public half only,",
+                 "so not comparable with the paper's means, which use both halves.",
+                 "Directed-edge F1, precision, recall, SHD and nSHD, CausalArena's protocol (undirected pairs",
+                 "pointed at random, one seed per file); replicates averaged per scenario, then means over",
+                 "scenarios, ± the spread of the per-scenario F1.", ""]
+        for family, regime in dict.fromkeys((r.scenario.family, r.regime) for r in self.results):
+            here = [r for r in self.results if r.regime == regime and r.scenario.family == family]
+            lines += [f"{family}, regime {regime}: {REGIMES[regime]}", ""]
             lines += self._means(here, "every scenario")
-            lines += self._means([r for r in here if r.scenario.domain in PEOPLE_DOMAINS], "people domains only")
+            if family == "semantic":
+                lines += self._means([r for r in here if r.scenario.domain in PEOPLE_DOMAINS], "people domains only")
             lines += self._by_domain(here)
             lines += self._failures(here)
         return "\n".join(lines)
@@ -55,38 +70,62 @@ class Report:
         return (f"{result.key} · {result.method} · {result.background}: F1 {score.f1:.2f} "
                 f"(precision {score.precision:.2f}, recall {score.recall:.2f}), {result.graph.seconds:.0f}s")
 
+    @staticmethod
+    def status(result: Result) -> str:
+        """"ok" or "failed", as a submission names them."""
+        return "failed" if result.found is None else "ok"
+
+    @staticmethod
+    def measures(result: Result) -> dict[str, float]:
+        """One run's scores; those of an empty graph, with no time, if it failed."""
+        ok = Report.status(result) == "ok"
+        score: GraphScore = result.score if ok else GraphScore.compare(set(), result.truth)
+        return {"f1": score.f1, "precision": score.precision, "recall": score.recall, "shd": score.shd,
+                "nshd": score.nshd(len(result.variables)) if result.variables else np.nan,
+                "seconds": result.found.seconds if result.found is not None else np.nan}
+
+    @staticmethod
+    def scenario_means(results: list[Result]) -> list[dict[str, float]]:
+        """For each scenario, its replicates' scores averaged (a failed run as an empty graph)."""
+        means = []
+        for scenario in dict.fromkeys(r.scenario for r in results):
+            runs = [Report.measures(r) for r in results if r.scenario == scenario]
+            means.append({name: float(np.nanmean([run[name] for run in runs])) if any(
+                np.isfinite(run[name]) for run in runs) else np.nan for name in runs[0]})
+        return means
+
     def _means(self, results: list[Result], title: str) -> list[str]:
         if not results:
             return []
-        lines = [f"  {title} ({len({r.key for r in results})} files)",
-                 f"    {'method':18} {'background':15} {'runs':>4} {'failed':>6} {'F1':>11} {'precision':>9} "
-                 f"{'recall':>6} {'SHD':>5} {'time':>6}"]
+        lines = [f"  {title} ({len({r.scenario for r in results})} scenarios, {len({r.key for r in results})} files)",
+                 f"    {'method':22} {'background':15} {'runs':>4} {'failed':>6} {'F1':>11} {'precision':>9} "
+                 f"{'recall':>6} {'SHD':>5} {'nSHD':>6} {'time':>6}"]
         for method, background in dict.fromkeys((r.method, r.background) for r in results):
             group = [r for r in results if r.method == method and r.background == background]
-            scored = [r.score for r in group if r.found is not None]
-            seconds = [r.graph.seconds for r in group if r.found is not None]
-            if not scored:
-                lines.append(f"    {method:18} {background:15} {len(group):4d} {len(group):6d}")
+            failed = sum(self.status(r) != "ok" for r in group)
+            scenarios = self.scenario_means(group)
+            if not scenarios:
+                lines.append(f"    {method:22} {background:15} {len(group):4d} {failed:6d}")
                 continue
-            f1 = np.array([s.f1 for s in scored])
-            lines.append(f"    {method:18} {background:15} {len(group):4d} {len(group) - len(scored):6d} "
-                         f"{f1.mean():5.2f} ±{f1.std():4.2f} {np.mean([s.precision for s in scored]):9.2f} "
-                         f"{np.mean([s.recall for s in scored]):6.2f} {np.mean([s.shd for s in scored]):5.1f} "
-                         f"{np.mean(seconds):5.1f}s")
+            mean = {name: np.nanmean([s[name] for s in scenarios]) for name in scenarios[0]}
+            spread = np.std([s["f1"] for s in scenarios])
+            lines.append(f"    {method:22} {background:15} {len(group):4d} {failed:6d} "
+                         f"{mean['f1']:5.2f} ±{spread:4.2f} {mean['precision']:9.2f} {mean['recall']:6.2f} "
+                         f"{mean['shd']:5.1f} {mean['nshd']:6.3f} {mean['seconds']:5.1f}s")
         return lines + [""]
 
     def _by_domain(self, results: list[Result]) -> list[str]:
         domains = list(dict.fromkeys(r.scenario.domain for r in results))
         lines = ["  mean F1 by domain (* people domains)",
-                 "    " + f"{'method':18} {'background':15} "
+                 "    " + f"{'method':22} {'background':15} "
                  + " ".join(f"{SHORT.get(d, d[:7]) + ('*' if d in PEOPLE_DOMAINS else ''):>8}" for d in domains)]
         for method, background in dict.fromkeys((r.method, r.background) for r in results):
             cells = []
             for domain in domains:
-                f1 = [r.score.f1 for r in results if r.method == method and r.background == background
-                      and r.scenario.domain == domain and r.found is not None]
+                f1 = [s["f1"] for s in self.scenario_means([r for r in results if r.method == method and
+                      r.background == background and r.scenario.domain == domain])]
                 cells.append(f"{np.mean(f1):8.2f}" if f1 else f"{'-':>8}")
-            lines.append(f"    {method:18} {background:15} " + " ".join(cells))
+            lines.append(f"    {method:22} {background:15} " + " ".join(cells))
         return lines + [""]
 
     @staticmethod
@@ -102,14 +141,17 @@ class Report:
 
     @staticmethod
     def _row(result: Result) -> dict:
-        row = {"domain": result.scenario.domain, "scenario": result.scenario.slug, "regime": result.regime,
+        row = {"family": result.scenario.family, "domain": result.scenario.domain, "scenario": result.scenario.slug,
+               "graph_key": result.scenario.graph_key, "regime": result.regime,
                "replicate": result.replicate, "method": result.method, "background": result.background,
-               "error": result.error}
+               "error": result.error, "status": Report.status(result)}
+        measures = Report.measures(result)  # as summary.txt scores it: an empty graph if it failed
+        row |= {"f1": round(measures["f1"], 4), "precision": round(measures["precision"], 4),
+                "recall": round(measures["recall"], 4), "shd": int(measures["shd"]),
+                "nshd": round(measures["nshd"], 6) if result.variables else ""}
         if result.found is not None:
             score, best, worst = result.score, result.best, result.worst
-            row |= {"f1": round(score.f1, 4), "precision": round(score.precision, 4),
-                    "recall": round(score.recall, 4), "shd": score.shd,
-                    "precision_best": round(best.precision, 4), "precision_worst": round(worst.precision, 4),
+            row |= {"precision_best": round(best.precision, 4), "precision_worst": round(worst.precision, 4),
                     "recall_best": round(best.recall, 4), "recall_worst": round(worst.recall, 4),
                     "correct": score.correct, "turned": score.reversed, "extra": score.extra,
                     "missed": score.missing, "undirected": len(result.found.undirected),

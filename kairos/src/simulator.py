@@ -5,33 +5,20 @@ Run from kairos/:  PYTHONPATH=. venv/bin/python src/simulator.py
 
 from pathlib import Path
 
-import numpy as np
-
 from src.causal_model.kan import CausalKAN
 from src.causal_model.nodes import BinaryNode, Node
 from src.causal_model.plot import KANPlot
+from src.simulation.scenarios import savings_habits
 
 FIGURES = Path(__file__).resolve().parents[1] / "figures"
 
-
-class Simulator:
-    # The true world:
-    #   income  = uniform between 0 and 4
-    #   savings = 0.5 * income**2 + noise
-    #   Y       = 1 with chance σ(-4 + income + 0.5 * savings)
-    #   savings -> Y = 0.5 * savings in log-odds, so 1 unit of savings is worth 0.5 units of income.
-    #   income -> Y = 1 * income in log-odds, so 1 unit of income is worth 2 units of savings.
-
-    def __init__(self, seed: int = 0, noise: float = 0.3):
-        self.random = np.random.default_rng(seed)
-        self.noise = noise
-
-    def sample(self, size: int) -> dict[str, np.ndarray]:
-        income = self.random.uniform(0.0, 4.0, size)
-        savings = 0.5 * income**2 + self.random.normal(0.0, self.noise, size)
-        chance = 1.0 / (1.0 + np.exp(-(-4.0 + income + 0.5 * savings)))
-        y = (self.random.uniform(size=size) < chance).astype(float)
-        return {"income": income, "savings": savings, "Y": y}
+# The true world, world 1 of src/simulation/scenarios.py before its drift:
+#   income  = uniform between 0 and 4
+#   savings = 0.5 * income**2 + noise (spread 0.3)
+#   Y       = 1 with chance σ(-4 + income + 0.5 * savings)
+#   savings -> Y = 0.5 * savings in log-odds, so 1 unit of savings is worth 0.5 units of income.
+#   income -> Y = 1 * income in log-odds, so 1 unit of income is worth 2 units of savings.
+WORLD = savings_habits().world
 
 
 def build_model() -> CausalKAN:
@@ -45,7 +32,7 @@ def build_model() -> CausalKAN:
 
 def main() -> None:
     model = build_model()
-    model.fit(Simulator(seed=2).sample(10000))
+    model.fit(WORLD.sample(10000, seed=2))
     FIGURES.mkdir(exist_ok=True)
     path = FIGURES / "kan_curves.png"
     KANPlot(model).figure().savefig(path, dpi=110)

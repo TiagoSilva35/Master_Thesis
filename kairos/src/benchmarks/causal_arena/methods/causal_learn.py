@@ -62,10 +62,13 @@ class CausalLearnGraph:
 class PCSearch:
     """The PC algorithm: cut a link when a test finds the two variables independent
     given others, then orient colliders and Meek's rules. Interventional rows, when
-    present, are pooled with the rest."""
+    present, are pooled with the rest; CausalArena runs PC on obs only (paper B.1),
+    so its obs_int runs are ours, not on the leaderboard. causal-learn's pc, as
+    called here, is the stable variant the paper names (stable=True by default)."""
 
     uses_background = True
     needs_change = False
+    uses_interventions = False
 
     def __init__(self, test: str, alpha: float = 0.05):
         self.test = test
@@ -90,6 +93,7 @@ class CDNODSearch:
 
     uses_background = True
     needs_change = True
+    uses_interventions = True
 
     def __init__(self, test: str, alpha: float = 0.05):
         self.test = test

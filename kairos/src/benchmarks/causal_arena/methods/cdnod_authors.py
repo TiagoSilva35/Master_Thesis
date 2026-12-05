@@ -15,6 +15,7 @@ class AuthorsCDNODSearch:
     name = "CD-NOD (authors')"
     uses_background = False
     needs_change = True
+    uses_interventions = True
 
     def __init__(self, seed: int = 0):
         self.seed = seed

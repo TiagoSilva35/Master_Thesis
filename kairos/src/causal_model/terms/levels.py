@@ -1,7 +1,9 @@
 import numpy as np
 
+from src.causal_model.terms.term import Term
 
-class Levels:
+
+class Levels(Term):
     """The edge from a categorical parent: one height per level, instead of a
     curve over made-up numbers.
 
@@ -47,9 +49,6 @@ class Levels:
         x = np.asarray(x, dtype=float)
         return ~np.isin(x, self.levels)
 
-    def __call__(self, x):
-        return self.weights(x) @ self.heights
-
     def bending(self) -> np.ndarray:
         """The smoothness cost as a matrix: heights @ bending @ heights is
         Σ (h[k+1] − h[k])² when ordered, Σ (h[k] − average)² when not."""
@@ -63,20 +62,3 @@ class Levels:
         """How far the term is from flat: the same cost as `bending`, since for
         levels only a flat term costs nothing either way."""
         return self.bending()
-
-    def zero_average_basis(self, x) -> np.ndarray:
-        """Columns spanning every set of heights whose term averages zero over x
-        (as Spline.zero_average_basis)."""
-        average = self.weights(x).mean(axis=0)
-        _, _, directions = np.linalg.svd(average[None, :])
-        return directions[1:].T
-
-    def band(self, x, width: float = 1.96):
-        """The term ± width × its spread at x."""
-        if self.covariance is None:
-            raise ValueError("this term has no spread yet; fit its node first")
-        weights = self.weights(x)
-        variance = np.sum((weights @ self.covariance) * weights, axis=-1)
-        spread = np.sqrt(np.maximum(variance, 0.0))
-        middle = weights @ self.heights
-        return middle - width * spread, middle + width * spread

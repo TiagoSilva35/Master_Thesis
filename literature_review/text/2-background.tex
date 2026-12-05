@@ -232,8 +232,8 @@ on the features they can change \cite{karimi2021algorithmic}.
 % and the usual desiderata (validity, proximity, sparsity, plausibility, actionability, causality).
 % Suggested reading:
 % - Wachter, Mittelstadt & Russell (2018), Counterfactual Explanations Without Opening the Black
-%   Box, Harvard Journal of Law & Technology (cited in Chapter 1 as wachter2018counterfactual, not
-%   yet in references.bib): the original definition every method in Section~\ref{sec:lr-cf-search}
+%   Box, Harvard Journal of Law & Technology (in references.bib as wachter2017counterfactual, and
+%   already cited below): the original definition every method in Section~\ref{sec:lr-cf-search}
 %   starts from.
 % - Ustun, Spangher & Liu (2019), Actionable Recourse in Linear Classification
 %   (ustun2019actionable, in references.bib): introduces the term "recourse" and actionability
@@ -645,7 +645,10 @@ Raising income to $2.47$ now raises savings only to about $2.84$, so the score
 $2.47 + 0.5 \cdot 2.84 \approx 3.89$ stays below 4 and the loan is still rejected; under the new
 equation, income has to reach about $2.52$. Recourse computed with an outdated causal model can thus
 fail even when the classifier itself is still valid. Recourse under drift, and methods that learn
-causal structure from changes in the distribution, are reviewed in Section~\ref{sec:lr-drift}.
+causal structure from changes in the distribution, are reviewed in Sections~\ref{sec:lr-drift}
+and~\ref{sec:lr-change-location}.
+% Plan B2: the second reference was added because "Learning Causal Structure from Change" moved to
+% the new subsection Locating and Explaining Change.
 
 \subsection{Kolmogorov--Arnold Networks}
 \label{sec:bg-kan}

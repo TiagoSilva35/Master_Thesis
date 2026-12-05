@@ -1,11 +1,3 @@
-% Bibliography for the literature review. It mirrors the extraction spreadsheet
-% (Literature Review.xlsx): one entry per logged paper, grouped as in PLAN.md
-% (G1--G4, Foundations, Evaluation). Add a paper here and to the spreadsheet at
-% the same time. Uncertain fields (pages, DOIs) were left out rather than guessed;
-% check every entry against DBLP or the publisher before submission (PLAN.md, W12).
-% Lines marked VERIFY need special attention.
-% Once Zotero + Better BibTeX is set up, let it own this file.
-
 @inproceedings{shailaja2018machine,
   title={Machine learning in healthcare: A review},
   author={Shailaja, K and Seetharamulu, Banoth and Jabbar, MA},
@@ -137,19 +129,36 @@
 }
 
 % VERIFY: the spreadsheet lists the last author as "P. WeiWei"; this entry uses Weiwei Pan.
-@inproceedings{downs2020cruds,
-  author    = {Downs, Michael and Chu, Jonathan L. and Yacoby, Yaniv and Doshi-Velez, Finale and Pan, Weiwei},
-  title     = {{CRUDS}: Counterfactual Recourse Using Disentangled Subspaces},
-  booktitle = {ICML Workshop on Human Interpretability in Machine Learning (WHI)},
-  pages     = {1--23},
-  year      = {2020}
+% TO SETTLE (plan, Phase E): never cited, so it does not print. You kept the Olson paragraph
+% (decision D1 = keep), so CRUDS has no place yet: cite it next to REVISE in Data-Manifold
+% Methods (a suggested-reading comment there already names it) or delete the entry.
+@article{downs2020cruds,
+  author = {M. Downs and J. Chu and Y. Yacoby and F. Doshi-Velez and P. WeiWei},
+  title = {CRUDS: Counterfactual Recourse Using Disentangled Subspaces},
+  year = {2020},
+  journal = {ICML Workshop on Human Interpretability in Machine Learning},
+  pages = {1-23},
+  language = {eng},
 }
 
+
 @misc{lash2018prophit,
-  author       = {Lash, Michael T. and Lin, Qihang and Street, W. Nick},
-  title        = {Prophit: Causal Inverse Classification for Multiple Continuously Valued Treatment Policies},
-  howpublished = {arXiv:1802.04918},
-  year         = {2018}
+      title={Prophit: Causal inverse classification for multiple continuously valued treatment policies}, 
+      author={Michael T. Lash and Qihang Lin and W. Nick Street},
+      year={2018},
+      eprint={1802.04918},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/1802.04918}, 
+}
+
+@inproceedings{dominguez2022adversarial,
+  title={On the adversarial robustness of causal algorithmic recourse},
+  author={Dominguez-Olmedo, Ricardo and Karimi, Amir H and Sch{\"o}lkopf, Bernhard},
+  booktitle = {Proceedings of the 39th International Conference on Machine Learning},
+  pages={5324--5342},
+  year={2022},
+  publisher={PMLR}
 }
 
 @misc{mahajan2019preserving,
@@ -248,6 +257,13 @@
   year         = {2026}
 }
 
+@article{gupta2019equalizing,
+  title={Equalizing recourse across groups},
+  author={Gupta, Vivek and Nokhiz, Pegah and Roy, Chitradeep Dutta and Venkatasubramanian, Suresh},
+  journal={arXiv preprint arXiv:1909.03166},
+  year={2019}
+}
+
 % Checked against the ICLR 2025 proceedings PDF and arXiv:2404.19756.
 @inproceedings{liu2025kan,
   title={KAN: Kolmogorov--arnold networks},
@@ -257,6 +273,32 @@
   pages={70367--70413},
   year={2025}
 }
+
+@inproceedings{liu2018delayed,
+  title={Delayed impact of fair machine learning},
+  author={Liu, Lydia T and Dean, Sarah and Rolf, Esther and Simchowitz, Max and Hardt, Moritz},
+  booktitle={International Conference on Machine Learning},
+  pages={3150--3158},
+  year={2018},
+  organization={PMLR}
+}
+
+@inproceedings{singh2021fairness,
+  title={Fairness violations and mitigation under covariate shift},
+  author={Singh, Harvineet and Singh, Rina and Mhasawade, Vishwali and Chunara, Rumi},
+  booktitle={Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency},
+  pages={3--13},
+  year={2021}
+}
+
+@inproceedings{pawelczyk2023probabilistically,
+  title     = {Probabilistically Robust Recourse: Navigating the Trade-offs between Costs and Robustness in Algorithmic Recourse},
+  author    = {Pawelczyk, Martin and Datta, Teresa and van den Heuvel, Johannes and Kasneci, Gjergji and Lakkaraju, Himabindu},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2023},
+  note      = {arXiv:2203.06768}
+}
+
 
 % Checked against Math-Net.Ru (Doklady archive). The paper is in Russian.
 @article{kolmogorov1957representation,
@@ -517,6 +559,9 @@ keywords = {Algorithmic recourse, contrastive explanations and consequential rec
   year={2026}
 }
 
+% TO SETTLE (plan, Phase E): bell2024fairness is never cited, so it does not print. It is the
+% arXiv preprint (2401.16088) of bell2025much below (same authors, nearly the same title), which
+% the review cites. Suggestion: delete this entry, or keep it only if you want to cite the preprint.
 @article{bell2024fairness,
   title={Fairness in algorithmic recourse through the lens of substantive equality of opportunity},
   author={Bell, Andrew and Fonseca, Joao and Abrate, Carlo and Bonchi, Francesco and Stoyanovich, Julia},
@@ -552,6 +597,9 @@ keywords = {Algorithmic recourse, contrastive explanations and consequential rec
   publisher={Institute of Mathematical Statistics}
 }
 
+% OPTIONAL (plan, D3): the key says 2026 but the paper is NeurIPS 2025 (year below). It prints
+% correctly; rename the key to konig2025performative only if you want the keys consistent
+% (then also in text/3-literature-review.tex).
 @article{konig2026performative,
   title={Performative validity of recourse explanations},
   author={K{\"o}nig, Gunnar and Fokkema, Hidde and Freiesleben, Timo and Mendler-D{\"u}nner, Celestine and von Luxburg, Ulrike},
@@ -619,6 +667,17 @@ keywords = {Algorithmic recourse, contrastive explanations and consequential rec
   publisher={MIT press}
 }
 
+@inproceedings{barrainkua2026revisiting,
+  title={Revisiting (Un)Fairness in Recourse by Minimizing Worst-Case Social Burden},
+  author={Barrainkua, Ainhize and De Toni, Giovanni and Lozano, Jose A. and Quadrianto, Novi},
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume={40},
+  number={24},
+  pages={19693--19701},
+  doi={10.1609/aaai.v40i24.39050},
+  year={2026}
+}
+
 @article{hardt2016equality,
   title={Equality of opportunity in supervised learning},
   author={Hardt, Moritz and Price, Eric and Srebro, Nati},
@@ -634,6 +693,8 @@ keywords = {Algorithmic recourse, contrastive explanations and consequential rec
   volume={30},
   year={2017}
 }
+
+
 
 @article{kilbertus2017avoiding,
   title={Avoiding discrimination through causal reasoning},
@@ -689,6 +750,14 @@ keywords = {Algorithmic recourse, contrastive explanations and consequential rec
   publisher={IEEE}
 }
 
+@inproceedings{guldogan2023equal,
+title={Equal Improvability: A New Fairness Notion Considering the Long-term Impact},
+author={Ozgur Guldogan and Yuchen Zeng and Jy-yong Sohn and Ramtin Pedarsani and Kangwook Lee},
+booktitle={The Eleventh International Conference on Learning Representations },
+year={2023},
+url={https://openreview.net/forum?id=dhYUMMy0_Eg}
+}
+
 @article{webb2016characterizing,
   title={Characterizing concept drift},
   author={Webb, Geoffrey I and Hyde, Roy and Cao, Hong and Nguyen, Hai Long and Petitjean, Francois},
@@ -737,6 +806,35 @@ keywords = {Algorithmic recourse, contrastive explanations and consequential rec
   pages={57--85},
   year={1973},
   publisher={Springer}
+}
+
+@inproceedings{carla,
+ author = {Pawelczyk, Martin and Bielawski, Sascha and Van den Heuvel, Johan and Richter, Tobias and Kasneci, Gjergji.},
+ booktitle = {Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks},
+ editor = {J. Vanschoren and S. Yeung},
+ pages = {},
+ title = {CARLA: A Python Library to Benchmark Algorithmic Recourse and Counterfactual Explanation Algorithms},
+ url = {https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/file/b53b3a3d6ab90ce0268229151c9bde11-Paper-round1.pdf},
+ volume = {1},
+ year = {2021}
+}
+
+@inproceedings{pawelczyk2020learning,
+  title={Learning model-agnostic counterfactual explanations for tabular data},
+  author={Pawelczyk, Martin and Broelemann, Klaus and Kasneci, Gjergji},
+  booktitle={Proceedings of the web conference 2020},
+  pages={3126--3132},
+  year={2020}
+}
+
+@misc{klys2018learninglatentsubspacesvariational,
+      title={Learning Latent Subspaces in Variational Autoencoders}, 
+      author={Jack Klys and Jake Snell and Richard Zemel},
+      year={2018},
+      eprint={1812.06190},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/1812.06190}, 
 }
 
 @article{SHIMODAIRA2000227,

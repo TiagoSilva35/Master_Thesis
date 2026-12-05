@@ -11,11 +11,12 @@ BACKGROUNDS = ("no background", "roots given")
 
 class DiscoveryMethod(Protocol):
     """What the benchmark needs from a causal discovery method. To add a baseline,
-    write a class with these four members and list it in run.py."""
+    write a class with these five members and list it in run.py."""
 
     name: str
     uses_background: bool  # False: run once, with "no background"
     needs_change: bool     # True: run only where there are interventions (C)
+    uses_interventions: bool  # reads which rows were intervened on; if not, CausalArena scores it on obs only
 
     def find(self, data: ScenarioData, roots: set[str]) -> FoundGraph:
         """The graph found from the rows; no arrow may enter a variable in `roots`."""

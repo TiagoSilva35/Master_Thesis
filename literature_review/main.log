@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Homebrew) (preloaded format=pdflatex 2026.3.4)  15 NOV 2026 16:30
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Homebrew) (preloaded format=pdflatex 2026.10.23)  4 DEC 2026 18:03
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -7,9 +7,9 @@ entering extended mode
 (/Users/tiagosilva/Documents/Master_Thesis/literature_review/main.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
-(/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/base/book.cls
+(/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/base/book.cls
 Document Class: book 2025/01/22 v1.4n Standard LaTeX document class
-(/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/base/bk12.clo
+(/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/base/bk12.clo
 File: bk12.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
 )
 \c@part=\count275
@@ -24,14 +24,14 @@ File: bk12.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
 \abovecaptionskip=\skip49
 \belowcaptionskip=\skip50
 \bibindent=\dimen148
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/geometry/geometry.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/geometry/geometry.sty
 Package: geometry 2020/01/02 v5.9 Page Geometry
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/graphics/keyval.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/graphics/keyval.sty
 Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \KV@toks@=\toks17
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/iftex/ifvtex.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/iftex/ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/iftex/iftex.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/iftex/iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
 ))
 \Gm@cnth=\count284
@@ -46,11 +46,11 @@ Package: iftex 2024/12/12 v1.0g TeX engine tests
 \Gm@layouthoffset=\dimen155
 \Gm@layoutvoffset=\dimen156
 \Gm@dimlist=\toks18
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/pdfpages/pdfpages.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/pdfpages/pdfpages.sty
 Package: pdfpages 2025/07/23 v0.6g Insert pages of external PDF documents (AM)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/base/ifthen.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/base/ifthen.sty
 Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/tools/calc.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/tools/calc.sty
 Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
 \calc@Acount=\count287
 \calc@Bcount=\count288
@@ -62,19 +62,19 @@ LaTeX Info: Redefining \setlength on input line 86.
 LaTeX Info: Redefining \addtolength on input line 87.
 \calc@Ccount=\count289
 \calc@Cskip=\skip53
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/eso-pic/eso-pic.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/eso-pic/eso-pic.sty
 Package: eso-pic 2025/12/10 v3.0d eso-pic (RN)
 \ESO@tempdima=\dimen159
 \ESO@tempdimb=\dimen160
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/xcolor/xcolor.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/xcolor/xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/graphics-cfg/color.cfg
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/graphics-cfg/color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package xcolor Info: Driver file: pdftex.def on input line 274.
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/graphics-def/pdftex.def
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/graphics-def/pdftex.def
 File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/graphics/mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
 Package xcolor Info: Model `RGB' extended on input line 1365.
@@ -84,16 +84,16 @@ Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
 Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
-)) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+)) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/etoolbox/etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
 \etb@tempcnta=\count290
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/graphics/graphicx.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/graphics/graphicx.sty
 Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/graphics/graphics.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/graphics/graphics.sty
 Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/graphics/trig.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/graphics/trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 106.
@@ -104,7 +104,7 @@ Package graphics Info: Driver file: pdftex.def on input line 106.
 \AM@pagewidth=\dimen163
 \AM@pageheight=\dimen164
 \AM@fboxrule=\dimen165
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/pdfpages/pppdftex.def
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/pdfpages/pppdftex.def
 File: pppdftex.def 2025/07/23 v0.6g Pdfpages driver for pdfTeX (AM)
 )
 \pdfpages@includegraphics@status=\count291
@@ -115,7 +115,7 @@ File: pppdftex.def 2025/07/23 v0.6g Pdfpages driver for pdfTeX (AM)
 \AM@lof@heading=\toks21
 \c@AM@survey=\count293
 \AM@templatesizebox=\box54
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/textpos/textpos.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/textpos/textpos.sty
 Package: textpos 2022/07/23 v1.10.1
 Package textpos Info: choosing support for LaTeX3 on input line 60.
 \TP@textbox=\box55
@@ -131,13 +131,13 @@ Grid set 16 x 16 = 37.34424pt x 52.81541pt
 \TP@oy=\dimen172
 \TP@tbargs=\toks22
 TextBlockOrigin set to 0pt x 0pt
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/base/fontenc.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/base/fontenc.sty
 Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/base/inputenc.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/base/inputenc.sty
 Package: inputenc 2024/02/08 v1.3d Input encoding file
 \inpenc@prehook=\toks23
 \inpenc@posthook=\toks24
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/babel/babel.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/babel/babel.sty
 Package: babel 2026/02/14 v26.3 The multilingual framework for LuaLaTeX, pdfLaTeX and XeLaTeX
 \babel@savecnt=\count294
 LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input line 2078.
@@ -149,13 +149,13 @@ LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) o
 LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) on input line 2111.
 \U@D=\dimen173
 \l@unhyphenated=\language91
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/babel/txtbabel.def)
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/babel/txtbabel.def)
 \bbl@readstream=\read2
 \bbl@dirlevel=\count295
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/babel/locale/en/babel-english.tex)
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/babel/locale/en/babel-english.tex)
 Package babel Info: Importing font and identification data for english
 (babel)             from babel-en.ini. Reported on input line 4330.
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/babel-english/english.ldf
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/babel-english/english.ldf
 Language: english 2017/06/06 v3.3r English support from the babel system
 Package babel Info: Hyphen rules for 'canadian' set to \l@english
 (babel)             (\language0). Reported on input line 102.
@@ -163,49 +163,49 @@ Package babel Info: Hyphen rules for 'australian' set to \l@ukenglish
 (babel)             (\language22). Reported on input line 105.
 Package babel Info: Hyphen rules for 'newzealand' set to \l@ukenglish
 (babel)             (\language22). Reported on input line 108.
-)) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/glossaries/base/glossaries.sty
+)) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/glossaries/base/glossaries.sty
 Package: glossaries 2025/11/09 v4.9 (NLCT)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/xkeyval/xkeyval.sty
 Package: xkeyval 2025/11/04 v2.10 package option processing (HA)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/xkeyval/xkeyval.tex (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/xkeyval/xkvutils.tex
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/xkeyval/xkeyval.tex (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/xkeyval/xkvutils.tex
 \XKV@toks=\toks25
 \XKV@tempa@toks=\toks26
 \XKV@tempb@toks=\toks27
 )
 \XKV@depth=\count296
 File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
-)) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/mfirstuc/mfirstuc.sty
+)) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/mfirstuc/mfirstuc.sty
 Package: mfirstuc 2025/04/03 v2.09 (NLCT)
 \@glsmfirst=\toks28
 \@glsmrest=\toks29
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/xfor/xfor.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/xfor/xfor.sty
 Package: xfor 2009/02/05 v1.05 (NLCT)
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/amsmath/amsgen.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks30
 \ex@=\dimen174
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/tracklang/tracklang.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/tracklang/tracklang.sty
 Package: tracklang 2025/03/11 v1.6.6 (NLCT) Track Languages
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/tracklang/tracklang.tex)
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/tracklang/tracklang.tex)
 Package tracklang Info: Tracking dialect `english' (language `english') on input line 264.
 Package tracklang Info: Tracking dialect `english' (language `english') on input line 264.
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/translator/translator.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/translator/translator.sty
 Package: translator 2021-05-31 v1.12d Easy translation of strings in LaTeX
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/glossaries-english/glossaries-english.ldf
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/glossaries-english/glossaries-english.ldf
 File: glossaries-english.ldf 2014/11/23 v1.0
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/datatool/datatool-base.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/datatool/datatool-base.sty
 Package: datatool-base 2025/12/04 v3.4.3 (NLCT)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/amsmath/amsmath.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/amsmath/amsmath.sty
 Package: amsmath 2025/07/09 v2.17z AMS math features
 \@mathmargin=\skip54
 
 For additional information on amsmath, use the `?' option.
-(/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/amsmath/amstext.sty
+(/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/amsmath/amstext.sty
 Package: amstext 2024/11/17 v2.01 AMS text
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/amsmath/amsbsy.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 \pmbraise@=\dimen175
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/amsmath/amsopn.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
 \inf@bad=\count297
@@ -264,7 +264,7 @@ LaTeX Info: Redefining \] on input line 2951.
 \l__datatool_tmp_datatype_int=\count314
 \l__datatool_tmpa_dim=\dimen183
 \l__datatool_tmpb_dim=\dimen184
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/datatool/datatool-l3fp.def
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/datatool/datatool-l3fp.def
 File: datatool-l3fp.def 2025/12/04 v3.4.3 (NLCT)
 )
 \@dtl@toks=\toks35
@@ -272,7 +272,7 @@ File: datatool-l3fp.def 2025/12/04 v3.4.3 (NLCT)
 \dtl@tmplength=\skip57
 \l__datatool_measure_box=\box59
 \dtl@sortresult=\count316
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/datatool/datatool-utf8.ldf
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/datatool/datatool-utf8.ldf
 File: datatool-utf8.ldf 2025/12/04 v3.4.3 (NLCT)
 )
 \@dtl@datatype=\count317
@@ -290,9 +290,9 @@ File: datatool-utf8.ldf 2025/12/04 v3.4.3 (NLCT)
 \l__datatool_prefix_int=\count329
 \l__datatool_suffix_int=\count330
 \@dtl@foreach@level=\count331
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/datatool-english/datatool-english.ldf
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/datatool-english/datatool-english.ldf
 File: datatool-english.ldf 2025/03/12 v1.1 (NLCT)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/datatool-english/datatool-english-utf8.ldf
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/datatool-english/datatool-english-utf8.ldf
 File: datatool-english-utf8.ldf 2025/03/12 v1.1 (NLCT)
 ))
 \dtl@codeA=\count332
@@ -307,14 +307,14 @@ File: datatool-english-utf8.ldf 2025/03/12 v1.1 (NLCT)
 \glslabeltok=\toks38
 \glsshorttok=\toks39
 \glslongtok=\toks40
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/glossaries/styles/glossary-hypernav.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/glossaries/styles/glossary-hypernav.sty
 Package: glossary-hypernav 2025/11/09 v4.9 (NLCT)
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/glossaries/styles/glossary-list.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/glossaries/styles/glossary-list.sty
 Package: glossary-list 2025/11/09 v4.9 (NLCT)
 \glslistdottedwidth=\skip59
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/glossaries/styles/glossary-long.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/glossaries/styles/glossary-long.sty
 Package: glossary-long 2025/11/09 v4.9 (NLCT)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/tools/longtable.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/tools/longtable.sty
 Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
 \LTleft=\skip60
 \LTright=\skip61
@@ -335,9 +335,9 @@ Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
 )
 \glsdescwidth=\skip64
 \glspagelistwidth=\skip65
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/glossaries/styles/glossary-super.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/glossaries/styles/glossary-super.sty
 Package: glossary-super 2025/11/09 v4.9 (NLCT)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/supertabular/supertabular.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/supertabular/supertabular.sty
 Package: supertabular 2025/06/26 v4.2d the supertabular environment
 \c@tracingst=\count340
 \ST@wd=\dimen188
@@ -354,7 +354,7 @@ Package: supertabular 2025/06/26 v4.2d the supertabular environment
 \ST@toadd=\dimen196
 \ST@dimen=\dimen197
 \ST@pbox=\box65
-)) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/glossaries/styles/glossary-tree.sty
+)) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/glossaries/styles/glossary-tree.sty
 Package: glossary-tree 2025/11/09 v4.9 (NLCT)
 \l__glossaries_tree_max_known_level_int=\count341
 \l__glossaries_tree_offset_dim=\dimen198
@@ -368,9 +368,9 @@ Package: glossary-tree 2025/11/09 v4.9 (NLCT)
 \l__glossaries_tree_namesymbolwidth_padding_dim=\dimen262
 \l__glossaries_tree_level_int=\count342
 \glstreeindent=\skip69
-)) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/tools/tabularx.sty
+)) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/tools/tabularx.sty
 Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/tools/array.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/tools/array.sty
 Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
 \col@sep=\dimen263
 \ar@mcellbox=\box66
@@ -387,7 +387,7 @@ Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
 \TX@delta=\dimen269
 \TX@cols=\count343
 \TX@ftn=\toks43
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/booktabs/booktabs.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/booktabs/booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen270
 \lightrulewidth=\dimen271
@@ -406,19 +406,19 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@thisruleclass=\count346
 \@lastruleclass=\count347
 \@thisrulewidth=\dimen282
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/amsfonts/amssymb.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/amsfonts/amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/amsfonts/amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup4
 \symAMSb=\mathgroup5
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
-)) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/psnfss/mathpazo.sty
+)) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/psnfss/mathpazo.sty
 Package: mathpazo 2020/03/25 PSNFSS-v9.3 Palatino w/ Pazo Math (D.Puga, WaS) 
 \symupright=\mathgroup6
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/soul/soulutf8.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/soul/soulutf8.sty
 Package: soulutf8 2023-06-14 v3.1 Permit use of UTF-8 characters in soul (HO)
 
 
@@ -426,9 +426,9 @@ Package soulutf8 Warning: This package is obsolete,
 (soulutf8)                use the soul package directly. 
 (soulutf8)                 on input line 29.
 
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/soul/soul.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/soul/soul.sty
 Package: soul 2023-06-14 v3.1 Permit use of UTF-8 characters in soul (HO)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/soul/soul-ori.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/soul/soul-ori.sty
 Package: soul-ori 2023-06-14 v3.1 letterspacing/underlining (mf)
 \SOUL@word=\toks44
 \SOUL@lasttoken=\toks45
@@ -450,38 +450,38 @@ Package: soul-ori 2023-06-14 v3.1 letterspacing/underlining (mf)
 \SOUL@ttwidth=\dimen289
 \SOUL@uldp=\dimen290
 \SOUL@ulht=\dimen291
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/infwarerr/infwarerr.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/etexcmds/etexcmds.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/etexcmds/etexcmds.sty
 Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
-)) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/tools/afterpage.sty
+)) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/tools/afterpage.sty
 Package: afterpage 2023/07/04 v1.08 After-Page Package (DPC)
 \AP@output=\toks50
 \AP@partial=\box68
 \AP@footins=\box69
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/emptypage/emptypage.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/emptypage/emptypage.sty
 Package: emptypage 2010/05/30 v1.2 Suppress page numbers and headings on empty pages
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/setspace/setspace.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/setspace/setspace.sty
 Package: setspace 2022/12/04 v6.7b set line spacing
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/todonotes/todonotes.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/todonotes/todonotes.sty
 Package: todonotes 2024/01/05 v1.1.7 Todonotes source and documentation.
 Package: todonotes 2024/01/05
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
 \pgfutil@everybye=\toks51
 \pgfutil@tempdima=\dimen292
 \pgfutil@tempdimb=\dimen293
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
 \pgfutil@abb=\box70
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/pgf.revision.tex)
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/pgf.revision.tex)
 Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
 ))
 Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
 Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
 \pgfkeys@pathtoks=\toks52
 \pgfkeys@temptoks=\toks53
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex
 \pgfkeys@tmptoks=\toks54
 ))
 \pgf@x=\dimen294
@@ -504,32 +504,32 @@ Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
 \t@pgf@tokb=\toks56
 \t@pgf@tokc=\toks57
 \pgf@sys@id@count=\count356
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
 File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
 )
 Driver file for pgf: pgfsys-pdftex.def
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
 File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def
 File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
-))) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
+))) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
 File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfsyssoftpath@smallbuffer@items=\count357
 \pgfsyssoftpath@bigbuffer@items=\count358
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
 File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+)) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
 Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
 \pgfmath@dimen=\dimen304
 \pgfmath@count=\count359
 \pgfmath@box=\box71
 \pgfmath@toks=\toks58
 \pgfmath@stack@operand=\toks59
 \pgfmath@stack@operation=\toks60
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
 \c@pgfmathroundto@lastzeros=\count360
-)) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
+)) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
 File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@picminx=\dimen305
 \pgf@picmaxx=\dimen306
@@ -545,75 +545,75 @@ File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@yy=\dimen316
 \pgf@zx=\dimen317
 \pgf@zy=\dimen318
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex
 File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@path@lastx=\dimen319
 \pgf@path@lasty=\dimen320
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex
 File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@shorten@end@additional=\dimen321
 \pgf@shorten@start@additional=\dimen322
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex
 File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfpic=\box72
 \pgf@hbox=\box73
 \pgf@layerbox@main=\box74
 \pgf@picture@serial@count=\count361
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex
 File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgflinewidth=\dimen323
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex
 File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@pt@x=\dimen324
 \pgf@pt@y=\dimen325
 \pgf@pt@temp=\dimen326
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
 File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex
 File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex
 File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex
 File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfarrowsep=\dimen327
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
 File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@max=\dimen328
 \pgf@sys@shading@range@num=\count362
 \pgf@shadingcount=\count363
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
 File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
 File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfexternal@startupbox=\box75
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex
 File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex
 File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex
 File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
 File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-))) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+))) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
 File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfnodeparttextbox=\box76
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
 File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty
 Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@nodesepstart=\dimen329
 \pgf@nodesepend=\dimen330
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty
 Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
-)) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/pgf/math/pgfmath.sty (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+)) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/pgf/math/pgfmath.sty (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
 Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
 \pgffor@iter=\dimen331
 \pgffor@skip=\dimen332
 \pgffor@stack=\toks61
 \pgffor@toks=\toks62
-)) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+)) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
 Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
 File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@plot@mark@count=\count364
 \pgfplotmarksize=\dimen333
@@ -634,29 +634,29 @@ File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \tikznumberofchildren=\count366
 \tikznumberofcurrentchild=\count367
 \tikz@fig@count=\count368
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
 File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfmatrixcurrentrow=\count369
 \pgfmatrixcurrentcolumn=\count370
 \pgf@matrix@numberofcolumns=\count371
 )
 \tikz@expandcount=\count372
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
 File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-))) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypositioning.code.tex
+))) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypositioning.code.tex
 File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )
 \c@@todonotes@numberoftodonotes=\count373
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/appendix/appendix.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/appendix/appendix.sty
 Package: appendix 2020/02/08 v1.2c extra appendix facilities
 \c@@pps=\count374
 \c@@ppsavesec=\count375
 \c@@ppsaveapp=\count376
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/caption/subcaption.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/caption/subcaption.sty
 Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/caption/caption.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/caption/caption.sty
 Package: caption 2023/08/05 v3.6o Customizing captions (AR)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/caption/caption3.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/caption/caption3.sty
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
 \caption@tempdima=\dimen342
 \captionmargin=\dimen343
@@ -671,7 +671,7 @@ Package caption Info: Standard document class detected.
 \c@caption@flags=\count377
 \c@continuedfloat=\count378
 Package caption Info: longtable package is loaded.
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/caption/ltcaption.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/caption/ltcaption.sty
 Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
 )
 Package caption Info: supertabular package is loaded.
@@ -680,22 +680,22 @@ Package caption Info: New subtype `subfigure' on input line 238.
 \c@subfigure=\count379
 Package caption Info: New subtype `subtable' on input line 238.
 \c@subtable=\count380
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/natbib/natbib.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/natbib/natbib.sty
 Package: natbib 2010/09/13 8.31b (PWD, AO)
 \bibhang=\skip73
 \bibsep=\skip74
 LaTeX Info: Redefining \cite on input line 694.
 \c@NAT@ctr=\count381
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/tocbibind/tocbibind.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/tocbibind/tocbibind.sty
 Package: tocbibind 2010/10/13 v1.5k extra ToC listings
 Package tocbibind Info: The document has chapter divisions on input line 50.
 
 
 Package tocbibind Note: Using chapter style headings, unless overridden.
 
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/notoccite/notoccite.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/notoccite/notoccite.sty
 Package: notoccite 2000/07/20
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/titlesec/titlesec.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/titlesec/titlesec.sty
 Package: titlesec 2025/01/04 v2.17 Sectioning titles
 \ttl@box=\box81
 \beforetitleunit=\skip75
@@ -706,7 +706,7 @@ Package: titlesec 2025/01/04 v2.17 Sectioning titles
 \titlewidth=\dimen352
 \titlewidthlast=\dimen353
 \titlewidthfirst=\dimen354
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
 Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 \f@nch@headwidth=\skip77
 \f@nch@offset@elh=\skip78
@@ -723,48 +723,48 @@ Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 \f@nch@widthC=\skip89
 \f@nch@widthR=\skip90
 \@temptokenb=\toks64
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/hyperref/hyperref.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/hyperref/hyperref.sty
 Package: hyperref 2026-01-29 v7.01p Hypertext links for LaTeX
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pdfescape/pdfescape.sty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
 Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
-)) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/hycolor/hycolor.sty
+)) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/hycolor/hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/hyperref/nameref.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2026-01-29 v2.58 Cross-referencing by name of section
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/refcount/refcount.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/refcount/refcount.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/kvoptions/kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
 \c@section@level=\count382
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/stringenc/stringenc.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/stringenc/stringenc.sty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
 )
 \@linkdim=\dimen355
 \Hy@linkcounter=\count383
 \Hy@pagecounter=\count384
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/hyperref/pd1enc.def
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2026-01-29 v7.01p Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
 ... no UTF-8 mapping file for font encoding PD1
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/intcalc/intcalc.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
 \Hy@SavedSpaceFactor=\count385
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/hyperref/puenc.def
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/hyperref/puenc.def
 File: puenc.def 2026-01-29 v7.01p Hyperref: PDF Unicode definition (HO)
 Now handling font encoding PU ...
 ... no UTF-8 mapping file for font encoding PU
@@ -778,15 +778,15 @@ Package hyperref Info: Backreferencing OFF on input line 4221.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4468.
 \c@Hy@tempcnt=\count386
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/url/url.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/url/url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4807.
 \XeTeXLinkMargin=\dimen356
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/bitset/bitset.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
 ))
 \Fld@menulength=\count387
@@ -804,13 +804,13 @@ Package hyperref Info: PDF/A mode OFF on input line 6114.
 \c@Hfootnote=\count390
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/hyperref/hpdftex.def
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/hyperref/hpdftex.def
 File: hpdftex.def 2026-01-29 v7.01p Hyperref driver for pdfTeX
 \Fld@listcount=\count391
 \c@bookmark@seq@number=\count392
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
 Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
@@ -818,9 +818,9 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 28
 \Hy@SectionHShift=\skip91
 ) (./frontmatter/8-acronyms.tex)
 LaTeX Font Info:    Trying to load font information for T1+ppl on input line 154.
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/psnfss/t1ppl.fd
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/psnfss/t1ppl.fd
 File: t1ppl.fd 2001/06/04 font definitions for T1/ppl.
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count393
 ) (./main.aux)
@@ -879,7 +879,7 @@ LaTeX Font Info:    ... okay on input line 154.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-(/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+(/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count394
 \scratchdimen=\dimen359
@@ -892,16 +892,16 @@ LaTeX Font Info:    ... okay on input line 154.
 \MPnumerator=\count398
 \makeMPintoPDFobject=\count399
 \everyMPtoPDFconversion=\toks66
-) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
-)) (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/pdflscape/pdflscape.sty
+)) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/pdflscape/pdflscape.sty
 Package: pdflscape 2025-06-23 v0.14 Display of landscape pages in PDF
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/pdflscape/pdflscape-nometadata.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/pdflscape/pdflscape-nometadata.sty
 Package: pdflscape-nometadata 2025-06-23 v0.14 Display of landscape pages in PDF (HO)
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/graphics/lscape.sty
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/graphics/lscape.sty
 Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
 )
 Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
@@ -947,7 +947,7 @@ Package hyperref Info: Link coloring OFF on input line 154.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-<frontmatter/logo-uc-gold.pdf, id=179, 285.065pt x 241.90375pt>
+<frontmatter/logo-uc-gold.pdf, id=195, 285.065pt x 241.90375pt>
 File: frontmatter/logo-uc-gold.pdf Graphic file (type pdf)
 <use frontmatter/logo-uc-gold.pdf>
 Package pdftex.def Info: frontmatter/logo-uc-gold.pdf  used on input line 15.
@@ -956,7 +956,7 @@ Package pdftex.def Info: frontmatter/logo-uc-gold.pdf  used on input line 15.
 
 
 
-{/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/map/pdftex/updmap/pdftex.map}{/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/enc/dvips/base/8r.enc} <./frontmatter/logo-uc-gold.pdf>]) [2
+{/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/map/pdftex/updmap/pdftex.map}{/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/enc/dvips/base/8r.enc} <./frontmatter/logo-uc-gold.pdf>]) [2
 
 
 ] (./frontmatter/2-titlepage.tex
@@ -992,7 +992,7 @@ Package pdftex.def Info: frontmatter/logo-uc-gold.pdf  used on input line 15.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-<frontmatter/logo-dei.pdf, id=194, 459.7175pt x 334.24875pt>
+<frontmatter/logo-dei.pdf, id=211, 459.7175pt x 334.24875pt>
 File: frontmatter/logo-dei.pdf Graphic file (type pdf)
 <use frontmatter/logo-dei.pdf>
 Package pdftex.def Info: frontmatter/logo-dei.pdf  used on input line 15.
@@ -1052,19 +1052,19 @@ Package pdftex.def Info: frontmatter/logo-dei.pdf  used on input line 15.
 
 ] (./main.toc
 LaTeX Font Info:    Trying to load font information for OT1+ppl on input line 3.
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/psnfss/ot1ppl.fd
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/psnfss/ot1ppl.fd
 File: ot1ppl.fd 2001/06/04 font definitions for OT1/ppl.
 )
 LaTeX Font Info:    Trying to load font information for OML+zplm on input line 3.
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/psnfss/omlzplm.fd
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/psnfss/omlzplm.fd
 File: omlzplm.fd 2002/09/08 Fontinst v1.914 font definitions for OML/zplm.
 )
 LaTeX Font Info:    Trying to load font information for OMS+zplm on input line 3.
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/psnfss/omszplm.fd
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/psnfss/omszplm.fd
 File: omszplm.fd 2002/09/08 Fontinst v1.914 font definitions for OMS/zplm.
 )
 LaTeX Font Info:    Trying to load font information for OMX+zplm on input line 3.
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/psnfss/omxzplm.fd
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/psnfss/omxzplm.fd
 File: omxzplm.fd 2002/09/08 Fontinst v1.914 font definitions for OMX/zplm.
 )
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
@@ -1080,7 +1080,7 @@ LaTeX Font Info:    Font shape `U/msb/m/n' will be
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
 (Font)              scaled to size 7.29405pt on input line 3.
 LaTeX Font Info:    Trying to load font information for OT1+zplm on input line 3.
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/psnfss/ot1zplm.fd
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/psnfss/ot1zplm.fd
 File: ot1zplm.fd 2002/09/08 Fontinst v1.914 font definitions for OT1/zplm.
 ) [13
 
@@ -1160,7 +1160,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 [4
 
 ]
-<figures/scm-running-example.pdf, id=424, 238.83629pt x 146.32867pt>
+<figures/scm-running-example.pdf, id=444, 238.83629pt x 146.32867pt>
 File: figures/scm-running-example.pdf Graphic file (type pdf)
 <use figures/scm-running-example.pdf>
 Package pdftex.def Info: figures/scm-running-example.pdf  used on input line 173.
@@ -1174,12 +1174,12 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [5]
-<figures/intervention_on_X1-example.pdf, id=453, 238.83629pt x 146.32867pt>
+<figures/intervention_on_X1-example.pdf, id=474, 238.83629pt x 146.32867pt>
 File: figures/intervention_on_X1-example.pdf Graphic file (type pdf)
 <use figures/intervention_on_X1-example.pdf>
 Package pdftex.def Info: figures/intervention_on_X1-example.pdf  used on input line 208.
 (pdftex.def)             Requested size: 191.06927pt x 117.06308pt.
-<figures/intervention_on_X2.pdf, id=454, 238.83629pt x 146.12892pt>
+<figures/intervention_on_X2.pdf, id=475, 238.83629pt x 146.12892pt>
 File: figures/intervention_on_X2.pdf Graphic file (type pdf)
 <use figures/intervention_on_X2.pdf>
 Package pdftex.def Info: figures/intervention_on_X2.pdf  used on input line 215.
@@ -1217,12 +1217,12 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [9]
-<figures/same-distribution-graph-a.pdf, id=598, 184.05263pt x 161.28957pt>
+<figures/same-distribution-graph-a.pdf, id=618, 184.05263pt x 161.28957pt>
 File: figures/same-distribution-graph-a.pdf Graphic file (type pdf)
 <use figures/same-distribution-graph-a.pdf>
 Package pdftex.def Info: figures/same-distribution-graph-a.pdf  used on input line 459.
 (pdftex.def)             Requested size: 147.2423pt x 129.03181pt.
-<figures/same-distribution-graph-b.pdf, id=599, 184.05263pt x 161.28957pt>
+<figures/same-distribution-graph-b.pdf, id=619, 184.05263pt x 161.28957pt>
 File: figures/same-distribution-graph-b.pdf Graphic file (type pdf)
 <use figures/same-distribution-graph-b.pdf>
 Package pdftex.def Info: figures/same-distribution-graph-b.pdf  used on input line 466.
@@ -1236,7 +1236,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [10 <./figures/same-distribution-graph-a.pdf> <./figures/same-distribution-graph-b.pdf>]
-<figures/path-specific-graph.pdf, id=685, 269.41354pt x 98.69371pt>
+<figures/path-specific-graph.pdf, id=705, 269.41354pt x 98.69371pt>
 File: figures/path-specific-graph.pdf Graphic file (type pdf)
 <use figures/path-specific-graph.pdf>
 Package pdftex.def Info: figures/path-specific-graph.pdf  used on input line 535.
@@ -1279,13 +1279,13 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [13]
-<figures/kan-diagram.pdf, id=800, 318.46178pt x 140.48083pt>
+<figures/kan-diagram.pdf, id=821, 318.46178pt x 140.48083pt>
 File: figures/kan-diagram.pdf Graphic file (type pdf)
 <use figures/kan-diagram.pdf>
-Package pdftex.def Info: figures/kan-diagram.pdf  used on input line 696.
+Package pdftex.def Info: figures/kan-diagram.pdf  used on input line 699.
 (pdftex.def)             Requested size: 254.76974pt x 112.38481pt.
 
-Overfull \hbox (1.03978pt too wide) in paragraph at lines 703--705
+Overfull \hbox (1.03978pt too wide) in paragraph at lines 706--708
 [] []\T1/ppl/b/n/12 The curves.[] \T1/ppl/m/n/12 Each curve is de-scribed by a fi-nite set of num-bers, which are learned
  []
 
@@ -1297,24 +1297,24 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [14 <./figures/kan-diagram.pdf>]
-<figures/bezier-a.pdf, id=834, 190.70447pt x 140.50793pt>
+<figures/bezier-a.pdf, id=855, 190.70447pt x 140.50793pt>
 File: figures/bezier-a.pdf Graphic file (type pdf)
 <use figures/bezier-a.pdf>
-Package pdftex.def Info: figures/bezier-a.pdf  used on input line 726.
+Package pdftex.def Info: figures/bezier-a.pdf  used on input line 729.
 (pdftex.def)             Requested size: 152.56377pt x 112.4065pt.
-<figures/bezier-b.pdf, id=835, 195.58871pt x 138.2786pt>
+<figures/bezier-b.pdf, id=856, 195.58871pt x 138.2786pt>
 File: figures/bezier-b.pdf Graphic file (type pdf)
 <use figures/bezier-b.pdf>
-Package pdftex.def Info: figures/bezier-b.pdf  used on input line 733.
+Package pdftex.def Info: figures/bezier-b.pdf  used on input line 736.
 (pdftex.def)             Requested size: 156.47118pt x 110.62302pt.
-<figures/bspline-pieces.pdf, id=845, 276.59035pt x 172.44626pt>
+<figures/bspline-pieces.pdf, id=866, 276.59035pt x 172.44626pt>
 File: figures/bspline-pieces.pdf Graphic file (type pdf)
 <use figures/bspline-pieces.pdf>
-Package pdftex.def Info: figures/bspline-pieces.pdf  used on input line 756.
+Package pdftex.def Info: figures/bspline-pieces.pdf  used on input line 759.
 (pdftex.def)             Requested size: 221.27257pt x 137.95717pt.
 ) (./text/3-literature-review.tex
-Overfull \hbox (2.44429pt too wide) in paragraph at lines 7--14
-\T1/ppl/m/n/12 mod-els, pop-u-la-tions or causal mech-a-nisms change over time. Fi-nally, Sec-tion []2.2.8[]
+Overfull \hbox (45.09142pt too wide) in paragraph at lines 3--12
+\T1/ppl/m/n/12 to read-able rep-re-sen-ta-tions of struc-tural equa-tions, in-clud-ing those based on Kolmogorov-
  []
 
 
@@ -1325,7 +1325,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [15 <./figures/bezier-a.pdf> <./figures/bezier-b.pdf>]
-Overfull \hbox (0.23637pt too wide) in paragraph at lines 22--26
+Overfull \hbox (0.23637pt too wide) in paragraph at lines 15--23
 \T1/ppl/m/n/12 ods, fo-cus-ing on which strate-gies are used to find valid coun-ter-fac-tu-als and which
  []
 
@@ -1337,15 +1337,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [16 <./figures/bspline-pieces.pdf>]
-Overfull \hbox (4.94006pt too wide) in paragraph at lines 49--56
-[][]\T1/ppl/m/n/12 Kanamori et al.[] [[]2020[]] also rely on math-e-mat-i-cal op-ti-mi-sa-tion, us-ing mixed-integer
- []
-
-
-Overfull \hbox (10.30363pt too wide) in paragraph at lines 49--56
-\T1/ppl/m/n/12 lin-ear op-ti-mi-sa-tion for lin-ear mod-els and tree en-sem-bles, but do so in a distribution-
- []
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1378,10 +1369,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [20]
-Overfull \hbox (6.98035pt too wide) in paragraph at lines 252--259
-\T1/ppl/m/n/12 groups need more of both, even un-der a fair clas-si-fier. The pro-posed Circumstance-
- []
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1398,12 +1385,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [22]
-LaTeX Font Info:    Trying to load font information for TS1+ppl on input line 344.
- (/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/tex/latex/psnfss/ts1ppl.fd
-File: ts1ppl.fd 2001/06/04 font definitions for TS1/ppl.
-)
-Overfull \hbox (0.11693pt too wide) in paragraph at lines 352--353
-[]\T1/ppl/m/n/12 If nei-ther mech-a-nism changes, these nonstationarity-based cri-te-ria can-
+Overfull \hbox (6.87244pt too wide) in paragraph at lines 291--321
+\T1/ppl/m/n/12 The works above mea-sure fair-ness at one mo-ment. The fol-low-ing ones ask whether
  []
 
 
@@ -1422,15 +1405,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [24]
-LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 10.42007pt on input line 455.
-LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 7.91925pt on input line 455.
-LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 10.42007pt on input line 455.
-LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 7.91925pt on input line 455.
-) (./text/4-proposed-approach.tex
+LaTeX Font Info:    Trying to load font information for TS1+ppl on input line 525.
+ (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/psnfss/ts1ppl.fd
+File: ts1ppl.fd 2001/06/04 font definitions for TS1/ppl.
+)
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1439,6 +1417,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [25]
+Overfull \hbox (0.11693pt too wide) in paragraph at lines 533--534
+[]\T1/ppl/m/n/12 If nei-ther mech-a-nism changes, these nonstationarity-based cri-te-ria can-
+ []
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1447,16 +1429,41 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [26]
-Chapter 3.
-) (./text/5-conclusion.tex [27
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 10.42007pt on input line 698.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 7.91925pt on input line 698.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 10.42007pt on input line 698.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 7.91925pt on input line 698.
+) (./text/4-proposed-approach.tex
 
-] [28
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[27]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[28]
+Chapter 3.
+) (./text/5-conclusion.tex [29
+
+] [30
 
 ]
 Chapter 4.
-) [29] [30
+) [31] [32
 
-] (./main.bbl [31
+] (./main.bbl [33
 
 ]
 
@@ -1466,25 +1473,53 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[32{/opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
-Underfull \hbox (badness 3536) in paragraph at lines 166--169
+[34{/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[35]
+Underfull \hbox (badness 3536) in paragraph at lines 208--211
 \T1/ppl/m/n/12 straints in coun-ter-fac-tual ex-pla-na-tions for ma-chine learn-ing clas-si-fiers.
  []
 
 
+Underfull \hbox (badness 1325) in paragraph at lines 252--256
+\T1/ppl/m/n/12 and Gjergji. Kas-neci.  Carla: A python li-brary to bench-mark al-go-rith-
+ []
+
+
+Underfull \hbox (badness 4013) in paragraph at lines 252--256
+\T1/ppl/m/n/12 mic re-course and coun-ter-fac-tual ex-pla-na-tion al-go-rithms.  In J. Van-
+ []
+
+
+Underfull \hbox (badness 1205) in paragraph at lines 252--256
+\T1/ppl/m/n/12 schoren and S. Ye-ung, ed-i-tors, \T1/ppl/m/it/12 Pro-ceed-ings of the Neu-ral In-for-ma-tion Pro-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 252--256
+[]$\T1/cmtt/m/n/12 https : / / datasets-[]benchmarks-[]proceedings . neurips . cc / paper _ files /
+ []
+
+
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
 (fancyhdr)                \setlength{\headheight}{14.49998pt}.
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[33]
-Underfull \hbox (badness 1460) in paragraph at lines 268--274
+[36]
+Underfull \hbox (badness 1460) in paragraph at lines 321--327
 \T1/ppl/m/n/12 by weight-ing the log-likelihood func-tion.  \T1/ppl/m/it/12 Jour-nal of Sta-tis-ti-cal Plan-ning
  []
 
 
-Underfull \hbox (badness 1527) in paragraph at lines 268--274
+Underfull \hbox (badness 1527) in paragraph at lines 321--327
 \T1/ppl/m/it/12 and In-fer-ence\T1/ppl/m/n/12 , 90(2):227--244, 2000.  ISSN 0378-3758.  doi: $https : / / doi .
  []
 
@@ -1495,7 +1530,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[34])
+[37])
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1503,19 +1538,18 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[35] [36
+[38] [39
 
-] [37
 
-] [38] (./text/9-appendices.tex
+] [40] (./text/9-appendices.tex
 Appendix A.
-[39
+[41
 
-] [40
+] [42
 
 ]
 Appendix B.
-) [41
+) [43
 
 ] (./main.aux)
  ***********
@@ -1523,21 +1557,21 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: F3E3879D9B101AE2E4DFE61A89DC2C65;8720.
+(rerunfilecheck)             Checksum: AD932C889F4FA2641045DAA438204D52;9458.
  ) 
 Here is how much of TeX's memory you used:
- 34718 strings out of 467525
- 685292 string characters out of 5408440
- 1195581 words of memory out of 5000000
- 62735 multiletter control sequences out of 15000+600000
- 711453 words of font info for 227 fonts, out of 8000000 for 9000
+ 34774 strings out of 467525
+ 687642 string characters out of 5407384
+ 1196642 words of memory out of 5000000
+ 62776 multiletter control sequences out of 15000+600000
+ 710955 words of font info for 225 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,16n,131p,2553b,691s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/mathpazo/fplmbi.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/mathpazo/fplmr.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/mathpazo/fplmri.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/public/cm-super/sftt1200.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></opt/homebrew/Cellar/texlive/20260301/share/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on main.pdf (61 pages, 693360 bytes).
+ 99i,16n,131p,2553b,713s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/mathpazo/fplmbi.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/mathpazo/fplmr.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/mathpazo/fplmri.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/cm-super/sftt1200.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
+Output written on main.pdf (63 pages, 708682 bytes).
 PDF statistics:
- 1265 PDF objects out of 1440 (max. 8388607)
- 1107 compressed objects within 12 object streams
- 212 named destinations out of 1000 (max. 500000)
- 417 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1344 PDF objects out of 1440 (max. 8388607)
+ 1184 compressed objects within 12 object streams
+ 229 named destinations out of 1000 (max. 500000)
+ 449 words of extra memory for PDF output out of 10000 (max. 10000000)
 

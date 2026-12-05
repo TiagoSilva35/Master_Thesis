@@ -55,30 +55,54 @@ Simulations, with worlds whose true equations are known:
 | `src/simulator.py` | the first small world |
 
 Benchmark for causal discovery, in `src/benchmarks/causal_arena/`: CausalArena's
-public semantic SCMs (Li, Liu, Wang and Ye, 2026; huggingface.co/datasets/LAMDA-Tabular/CausalArena,
-CC-BY-4.0). 50 scenarios of operational processes in 10 domains, five of them about
-decisions on people (education, finance and credit, government services, healthcare,
-housing), each with 17-25 named variables of mixed type and a known true graph, sampled
-5 times in two regimes (1,000 observational rows; 800 observational and 200
-interventional). Files are downloaded the first time a run needs them, into
-`data/causal_arena/` (about 50 MB in all, ignored by git). Results go to
+public SCMs (Li, Liu, Wang and Ye, 2026, arXiv 2609.11897;
+huggingface.co/datasets/LAMDA-Tabular/CausalArena, CC-BY-4.0), in three families:
+semantic (50 operational processes in 10 domains, five of them about decisions on
+people: education, finance and credit, government services, healthcare, housing;
+17-25 named variables of mixed type), formula (50 models built on scientific
+equations, 10 domains) and synthetic (500 generated models, 10 graph families,
+10 to 100 variables). Each is sampled 5 times in two regimes (1,000 observational
+rows; 800 observational and 200 interventional). This is the public half of each
+family: the paper's means also use the held-back half, so they are not like for
+like with ours; the public leaderboard (Space LAMDA-Tabular/CausalArena-leaderboard)
+has public-half numbers per semantic and formula scenario, which `--reference`
+prints next to ours. Files are downloaded the first time a run needs them, into
+`data/causal_arena/` (ignored by git). Results go to
 `figures/benchmarks/causal_arena/summary.txt` and `results.csv`.
+
+The protocol, as the paper states it (Appendix B): directed-edge precision, recall,
+F1 and SHD; PC's undirected pairs "randomly oriented with a fixed per-file seed";
+nSHD = SHD / (d (d − 1)); each scenario's 5 replicates averaged first, then the
+scenarios. A turned arrow counts once in SHD (the paper does not say; the accepted
+Axiom submission does, and its numbers match ours). A run that fails is scored as
+an empty graph, as the leaderboard scores PC's failures. Methods that read no
+intervention flags (PC) are scored on obs only; our PC runs on obs_int are extra.
+CausalArena's wrappers get only the standardised table: `kairos` also reads the
+measurement scales in graph.json (semantic only) and the original units, so it is
+not a protocol entry; `kairos-standardised` is. Both submission manifests say so.
+No time limit is applied (the protocol's is one hour per file). Two semantic
+scenarios, mortgage_prepayment_interest_rate_shock and medication_titration_cgm_meal_timing,
+were used while developing kairos (`src/causal_model/TYPES_AND_NOISE_PLAN.md`,
+`diagnostics/smoke/`), so
+report kairos on them apart from the other 48; the manifests name them.
 
 | File | Class | What it does |
 |---|---|---|
 | `files.py` | `ArenaFiles` | downloads a repository file the first time it is needed, then reads it from disk |
-| `scenarios.py` | `Scenario`, `ScenarioIndex` | the 50 public scenarios and their files, from the release manifest; the people domains |
-| `data.py` | `ArenaData`, `ScenarioData` | one sampled file: standardised and raw values, each variable's measurement scale (from `graph.json`), the true graph, and C (which intervention produced each row) |
+| `scenarios.py` | `Scenario`, `ScenarioIndex` | the public scenarios of each family and their files, from the release manifests; the people domains |
+| `data.py` | `ArenaData`, `ScenarioData` | one sampled file (either layout): standardised and raw values, each variable's measurement scale where `graph.json` gives one (semantic), the true graph, and C (which intervention produced each row) |
 | `methods/base.py` | `DiscoveryMethod` | what a baseline must have: `name`, `uses_background`, `needs_change`, `find(data, roots)` |
-| `methods/kairos_inputs.py` | `KairosInputs` | each variable's kind from its measurement scale, raw values for the continuous ones and codes for the others, and the intervention flags |
-| `methods/kairos.py` | `KairosSearch` | kairos' `GraphSearch` with the kinds and the intervention flags |
+| `methods/kairos_inputs.py` | `KairosInputs` | each variable's kind from its measurement scale, or from its number of distinct values (no scale, or `standardised`); values for the continuous ones and codes for the others; the intervention flags |
+| `methods/kairos.py` | `KairosSearch` | kairos' `GraphSearch` with the kinds and the intervention flags; `standardised=True` for CausalArena's inputs only |
 | `methods/causal_learn.py` | `PCSearch`, `CDNODSearch` | PC; CD-NOD with C, its skeleton search also given the background knowledge; Fisher z or RCIT tests |
 | `methods/cdnod_authors.py` | `AuthorsCDNODSearch` | the port of the authors' CD-NOD (below); hours per file, so not in the default run |
-| `found.py` | `FoundGraph` | what a method returned; undirected pairs pointed at random (CausalArena's protocol), or the true or wrong way (best, worst) |
-| `scoring.py` | `GraphScore` | directed-edge precision, recall, F1 and structural Hamming distance |
+| `found.py` | `FoundGraph` | what a method returned; undirected pairs pointed at random with one seed per file (CausalArena's protocol, paper B.2), or the true or wrong way (best, worst) |
+| `scoring.py` | `GraphScore` | directed-edge precision, recall, F1, structural Hamming distance and nSHD |
 | `benchmark.py` | `ArenaBenchmark`, `Result` | one file: every method × background ("no background", the protocol; "roots given", for diagnosis) |
 | `parallel.py` | `ParallelRun` | several files at once, each in its own process; keeps finished files, so a stopped run goes on |
-| `report.py` | `Report` | means over files, over the people domains and by domain; failures; one CSV row per run |
+| `report.py` | `Report` | per family and regime: means over scenarios (replicates averaged first), over the people domains and by domain; failures; one CSV row per run |
+| `export.py` | `Submission` | one method's results as a submission folder: `manifest.json` (fields marked FILL IN), `summary.csv`, `predictions/*.npz`; passes the release's `tools/validate_submission.py` |
+| `reference.py` | `LeaderboardReference` | the public leaderboard's per-scenario numbers (semantic, formula), next to ours |
 | `run.py` | | the list of baselines and the command line |
 
 CD-NOD ported from the authors' MATLAB code (Huang et al., JMLR 2020;
@@ -114,6 +138,8 @@ junk above the diagonal and crashes on 2,000 × 2,000 matrices.
     PYTHONPATH=. venv/bin/python src/simulation/repeat.py --worlds 6 --seeds 5 --figures
     PYTHONPATH=. venv/bin/python -m src.benchmarks.causal_arena.run                          # every scenario (hours; about 1 min per kairos run)
     PYTHONPATH=. venv/bin/python -m src.benchmarks.causal_arena.run --domains people --replicates 1
+    PYTHONPATH=. venv/bin/python -m src.benchmarks.causal_arena.run --families semantic formula --methods pc-fisherz --reference --export
+    PYTHONPATH=. venv/bin/python -m src.benchmarks.causal_arena.run --families semantic formula --methods kairos-standardised --no-roots-given --export   # protocol runs only
     bash scripts/run_causal_arena.sh                 # everything, 5 files at a time, in the background; see its header
 
 ## Tests (from `kairos/`)

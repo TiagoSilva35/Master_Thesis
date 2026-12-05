@@ -4,9 +4,10 @@ import numpy as np
 
 from src.causal_model.terms.levels import Levels
 from src.causal_model.terms.spline import Spline
+from src.causal_model.terms.term import Term
 
 
-class Surface:
+class Surface(Term):
     """A grid of heights over two parents, built from their two edges:
 
         surface(x1, x2) = Σ_j Σ_k weight_j(x1) · weight_k(x2) · height_jk
@@ -52,16 +53,3 @@ class Surface:
         along_first = np.kron(self.first.flattening(), np.eye(columns))
         along_second = np.kron(np.eye(rows), self.second.flattening())
         return self.free.T @ (along_first + along_second) @ self.free
-
-    def __call__(self, x1, x2):
-        return self.weights(x1, x2) @ self.heights
-
-    def band(self, x1, x2, width: float = 1.96):
-        """The surface ± width × its spread at (x1, x2)."""
-        if self.covariance is None:
-            raise ValueError("this surface has no spread yet; fit its node first")
-        weights = self.weights(x1, x2)
-        variance = np.sum((weights @ self.covariance) * weights, axis=-1)
-        spread = np.sqrt(np.maximum(variance, 0.0))
-        middle = weights @ self.heights
-        return middle - width * spread, middle + width * spread

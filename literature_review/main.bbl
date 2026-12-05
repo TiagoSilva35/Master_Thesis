@@ -1,4 +1,4 @@
-\begin{thebibliography}{58}
+\begin{thebibliography}{69}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -20,6 +20,12 @@ Vladimir~I. Arnold.
 Solon Barocas, Moritz Hardt, and Arvind Narayanan.
 \newblock \emph{Fairness and machine learning: Limitations and opportunities}.
 \newblock MIT press, 2023.
+
+\bibitem[Barrainkua et~al.(2026)Barrainkua, De~Toni, Lozano, and Quadrianto]{barrainkua2026revisiting}
+Ainhize Barrainkua, Giovanni De~Toni, Jose~A. Lozano, and Novi Quadrianto.
+\newblock Revisiting (un)fairness in recourse by minimizing worst-case social burden.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, volume~40, pages 19693--19701, 2026.
+\newblock \doi{10.1609/aaai.v40i24.39050}.
 
 \bibitem[Bell et~al.(2025)Bell, Fonseca, Abrate, Bonchi, and Stoyanovich]{bell2025much}
 Andrew Bell, Joao Fonseca, Carlo Abrate, Francesco Bonchi, and Julia Stoyanovich.
@@ -52,6 +58,16 @@ Giovanni De~Toni, Stefano Teso, Bruno Lepri, and Andrea Passerini.
 \newblock Time can invalidate algorithmic recourse.
 \newblock In \emph{Proceedings of the 2025 ACM Conference on Fairness, Accountability, and Transparency}, pages 89--107, 2025.
 
+\bibitem[Dominguez-Olmedo et~al.(2022)Dominguez-Olmedo, Karimi, and Sch{\"o}lkopf]{dominguez2022adversarial}
+Ricardo Dominguez-Olmedo, Amir~H Karimi, and Bernhard Sch{\"o}lkopf.
+\newblock On the adversarial robustness of causal algorithmic recourse.
+\newblock In \emph{Proceedings of the 39th International Conference on Machine Learning}, pages 5324--5342. PMLR, 2022.
+
+\bibitem[Downs et~al.(2020)Downs, Chu, Yacoby, Doshi-Velez, and WeiWei]{downs2020cruds}
+M.~Downs, J.~Chu, Y.~Yacoby, F.~Doshi-Velez, and P.~WeiWei.
+\newblock Cruds: Counterfactual recourse using disentangled subspaces.
+\newblock \emph{ICML Workshop on Human Interpretability in Machine Learning}, pages 1--23, 2020.
+
 \bibitem[Fonseca et~al.(2023)Fonseca, Bell, Abrate, Bonchi, and Stoyanovich]{fonseca2023setting}
 Jo{\~a}o Fonseca, Andrew Bell, Carlo Abrate, Francesco Bonchi, and Julia Stoyanovich.
 \newblock Setting the right expectations: Algorithmic recourse over time.
@@ -61,6 +77,17 @@ Jo{\~a}o Fonseca, Andrew Bell, Carlo Abrate, Francesco Bonchi, and Julia Stoyano
 Jo{\~a}o Gama, Indr{\.e} {\v{Z}}liobait{\.e}, Albert Bifet, Mykola Pechenizkiy, and Abdelhamid Bouchachia.
 \newblock A survey on concept drift adaptation.
 \newblock \emph{ACM computing surveys (CSUR)}, 46\penalty0 (4):\penalty0 1--37, 2014.
+
+\bibitem[Guldogan et~al.(2023)Guldogan, Zeng, yong Sohn, Pedarsani, and Lee]{guldogan2023equal}
+Ozgur Guldogan, Yuchen Zeng, Jy~yong Sohn, Ramtin Pedarsani, and Kangwook Lee.
+\newblock Equal improvability: A new fairness notion considering the long-term impact.
+\newblock In \emph{The Eleventh International Conference on Learning Representations}, 2023.
+\newblock URL \url{https://openreview.net/forum?id=dhYUMMy0_Eg}.
+
+\bibitem[Gupta et~al.(2019)Gupta, Nokhiz, Roy, and Venkatasubramanian]{gupta2019equalizing}
+Vivek Gupta, Pegah Nokhiz, Chitradeep~Dutta Roy, and Suresh Venkatasubramanian.
+\newblock Equalizing recourse across groups.
+\newblock \emph{arXiv preprint arXiv:1909.03166}, 2019.
 
 \bibitem[Hardt et~al.(2016)Hardt, Price, and Srebro]{hardt2016equality}
 Moritz Hardt, Eric Price, and Nati Srebro.
@@ -111,6 +138,11 @@ Niki Kilbertus, Mateo Rojas~Carulla, Giambattista Parascandolo, Moritz Hardt, Do
 \newblock Avoiding discrimination through causal reasoning.
 \newblock \emph{Advances in neural information processing systems}, 30, 2017.
 
+\bibitem[Klys et~al.(2018)Klys, Snell, and Zemel]{klys2018learninglatentsubspacesvariational}
+Jack Klys, Jake Snell, and Richard Zemel.
+\newblock Learning latent subspaces in variational autoencoders, 2018.
+\newblock URL \url{https://arxiv.org/abs/1812.06190}.
+
 \bibitem[Kolmogorov(1957)]{kolmogorov1957representation}
 Andrei~N. Kolmogorov.
 \newblock On the representation of continuous functions of many variables by superposition of continuous functions of one variable and addition.
@@ -132,6 +164,11 @@ Matt~J Kusner, Joshua Loftus, Chris Russell, and Ricardo Silva.
 \newblock Counterfactual fairness.
 \newblock \emph{Advances in neural information processing systems}, 30, 2017.
 
+\bibitem[Lash et~al.(2018)Lash, Lin, and Street]{lash2018prophit}
+Michael~T. Lash, Qihang Lin, and W.~Nick Street.
+\newblock Prophit: Causal inverse classification for multiple continuously valued treatment policies, 2018.
+\newblock URL \url{https://arxiv.org/abs/1802.04918}.
+
 \bibitem[Lewis(1973)]{lewis1973counterfactuals}
 David Lewis.
 \newblock Counterfactuals and comparative possibility.
@@ -141,6 +178,11 @@ David Lewis.
 Bo-Yi Liu, Zhi-Xuan Liu, Kuan~Lun Chen, Shih-Yu Tsai, Jie Gao, and Hao-Tsung Yang.
 \newblock Understanding endogenous data drift in adaptive models with recourse-seeking users.
 \newblock In \emph{Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society}, volume~8, pages 1598--1610, 2025{\natexlab{a}}.
+
+\bibitem[Liu et~al.(2018)Liu, Dean, Rolf, Simchowitz, and Hardt]{liu2018delayed}
+Lydia~T Liu, Sarah Dean, Esther Rolf, Max Simchowitz, and Moritz Hardt.
+\newblock Delayed impact of fair machine learning.
+\newblock In \emph{International Conference on Machine Learning}, pages 3150--3158. PMLR, 2018.
 
 \bibitem[Liu et~al.(2025{\natexlab{b}})Liu, Wang, Vaidya, Ruehle, Halverson, Soljacic, Hou, and Tegmark]{liu2025kan}
 Ziming Liu, Yixuan Wang, Sachin Vaidya, Fabian Ruehle, James Halverson, Marin Soljacic, Thomas Hou, and Max Tegmark.
@@ -200,6 +242,17 @@ Matthew~L. Olson, Roli Khanna, Lawrence Neal, Fuxin Li, and Weng-Keen Wong.
 \newblock ISSN 0004-3702.
 \newblock \doi{10.1016/j.artint.2021.103455}.
 \newblock URL \url{http://dx.doi.org/10.1016/j.artint.2021.103455}.
+
+\bibitem[Pawelczyk et~al.(2020)Pawelczyk, Broelemann, and Kasneci]{pawelczyk2020learning}
+Martin Pawelczyk, Klaus Broelemann, and Gjergji Kasneci.
+\newblock Learning model-agnostic counterfactual explanations for tabular data.
+\newblock In \emph{Proceedings of the web conference 2020}, pages 3126--3132, 2020.
+
+\bibitem[Pawelczyk et~al.(2021)Pawelczyk, Bielawski, Van~den Heuvel, Richter, and Kasneci]{carla}
+Martin Pawelczyk, Sascha Bielawski, Johan Van~den Heuvel, Tobias Richter, and Gjergji. Kasneci.
+\newblock Carla: A python library to benchmark algorithmic recourse and counterfactual explanation algorithms.
+\newblock In J.~Vanschoren and S.~Yeung, editors, \emph{Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks}, volume~1, 2021.
+\newblock URL \url{https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/file/b53b3a3d6ab90ce0268229151c9bde11-Paper-round1.pdf}.
 
 \bibitem[Pearl(2009{\natexlab{a}})]{pearl2009causality}
 Judea Pearl.
@@ -271,6 +324,11 @@ Hidetoshi Shimodaira.
 \newblock ISSN 0378-3758.
 \newblock \doi{https://doi.org/10.1016/S0378-3758(00)00115-4}.
 \newblock URL \url{https://www.sciencedirect.com/science/article/pii/S0378375800001154}.
+
+\bibitem[Singh et~al.(2021)Singh, Singh, Mhasawade, and Chunara]{singh2021fairness}
+Harvineet Singh, Rina Singh, Vishwali Mhasawade, and Rumi Chunara.
+\newblock Fairness violations and mitigation under covariate shift.
+\newblock In \emph{Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency}, pages 3--13, 2021.
 
 \bibitem[Somvanshi et~al.(2025)Somvanshi, Javed, Islam, Pandit, and Das]{somvanshi2025survey}
 Shriyank Somvanshi, Syed~Aaqib Javed, Md~Monzurul Islam, Diwas Pandit, and Subasish Das.

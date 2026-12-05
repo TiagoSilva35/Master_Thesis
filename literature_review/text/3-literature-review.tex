@@ -1,35 +1,28 @@
-% State of the Art, part 2 of 2: the Literature Review section (the chapter starts in
-% text/2-background.tex). The paragraphs are unchanged; headings moved down one level.
 \section{Literature Review}
 \label{sec:literature-review}
-% NOTE: the next paragraph still says "This chapter"; this is now a section. It also lists only the
-% sections that already have text, not the new blank ones or the comparison at the end.
-This chapter reviews the work on which a causal, fair and drift-aware recourse method can build.
+This section reviews the work on which a causal, fair and drift-aware recourse method can build.
 Section~\ref{sec:lr-cf-search} covers how counterfactuals are searched for, and
 Section~\ref{sec:lr-plausibility} how they are kept plausible and causally consistent.
 Section~\ref{sec:lr-fair-recourse} asks whether recourse is fair, and Section~\ref{sec:lr-drift}
-examines what happens when models, populations or causal mechanisms change over time.
-Finally, Section~\ref{sec:lr-readable-structural-equations} turns to readable representations of
-structural equations, including those based on Kolmogorov--Arnold Networks (KANs).
+examines what happens to recourse when models, populations or causal mechanisms change over time.
+Section~\ref{sec:lr-change-location} turns to methods that locate and explain such changes, and
+Section~\ref{sec:lr-readable-models} to readable representations of structural equations, including
+those based on Kolmogorov-Arnold Networks (KANs). Finally, Section~\ref{sec:lr-gaps} compares the
+reviewed works and identifies the research gaps.
 
 \subsection{Counterfactual Search Methods}
 \label{sec:lr-cf-search}
-% Suggested reading for this subsection:
-% - Pawelczyk et al. (2021), CARLA: A Python Library to Benchmark Algorithmic Recourse and
-%   Counterfactual Explanation Algorithms, NeurIPS Datasets and Benchmarks (cited in Chapter 4 as
-%   pawelczyk2021carla, not yet in references.bib): compares many of these methods on the same
-%   data and metrics, a useful anchor for the trade-offs this subsection describes.
 In this section, we analyse the current landscape of counterfactual search methods, focusing on
 which strategies are used to find valid counterfactuals and which trade-offs they make between
 search efficiency, plausibility and causal consistency. We group the methods into three categories:
 exact solver-based methods, gradient-based methods, and evolutionary and surrogate-based methods.
+% DRAFT (C12, optional; bib: pawelczyk2021carla, also cited in Chapter 4):
+\citet{carla} provide CARLA, a Python library that benchmarks popular
+counterfactual explanation methods on the same datasets, models and evaluation measures. To our knowledge
+it is the most complete, widely accepted reference for comparing the methods bellow.
 
 \subsubsection{Exact Solver-Based Methods}
 \label{subsec:lr-solver-search}
-% Suggested reading: Ustun, Spangher & Liu (2019), Actionable Recourse in Linear Classification
-% (ustun2019actionable, already in references.bib): integer programming for linear classifiers with
-% actionability constraints, and the paper that named "recourse"; it predates the three works below.
-
 \citet{russell2019efficient} proposes a mixed-integer programming approach to generating
 counterfactual explanations for linear classifiers, including logistic regression, linear regression
 and support vector machines. The search is formulated as an optimisation problem that minimises a
@@ -45,7 +38,6 @@ models, so it does not extend directly to complex neural networks. It is also bl
 relationships between features: it guarantees coherence, not causal consistency. Finally, explanations
 are presented as short text statements, and the author notes that a complete set can be overwhelming
 and that more work is needed on how to present and navigate it interactively.
-
 \citet{kanamori2020dace} also rely on mathematical optimisation, using mixed-integer linear optimisation
 for linear models and tree ensembles, but do so in a distribution-aware manner. Their cost function
 combines the Mahalanobis distance, which accounts for feature correlations, with the local outlier
@@ -53,21 +45,17 @@ factor, which avoids counterfactuals in low-density regions. However, this comes
 price: on the FICO dataset with a random forest, DACE took 519 seconds on average under a 600-second
 limit, against 22 to 34 seconds for the baselines. Moreover, although it encourages counterfactuals not
 to break correlations, it does not guarantee causal consistency.
-
 \citet{karimi2020model} propose MACE, a model-agnostic method that generates counterfactuals using
 Satisfiability Modulo Theories (SMT) solvers. The model, the distance function and the constraints are
 all translated into logic formulae, and additional constraints make the counterfactuals plausible and
-diverse. The method finds a counterfactual for every individual considered (100\% coverage) at provably
-optimal distances. The problem is that the model must be expressible in first-order logic, which may
+diverse. The method finds a counterfactual for every individual considered (100\% coverage) at distances
+provably optimal within a given tolerance. The problem is that the model must be expressible in first-order logic, which may
 not be feasible for all types of models, especially complex ones. Once again, the method is blind to
 causal relationships between features, and it can be computationally expensive because its running
 time depends directly on the solver: under five seconds for logistic regression, but between one
 minute and three hours for a multilayer perceptron.
-
 \subsubsection{Gradient-Based Methods}
 \label{subsec:lr-gradient-search}
-% Suggested reading: Wachter, Mittelstadt & Russell (2018) (wachter2018counterfactual, not yet in
-% references.bib): the original gradient-based search that prototypes and DiCE extend.
 \citet{vanlooveren2020interpretable} use class prototypes to guide the counterfactual search. A term
 added to the loss function encourages the counterfactual to be close to the prototype of the desired
 class, obtained either from an encoder or from class-specific k-d trees, which makes the generated
@@ -79,17 +67,15 @@ Notwithstanding, the method relies heavily on the quality of the prototypes and 
 causal relationships between features. Matching a prototype can also lead to less sparse
 counterfactuals, as many features may have to change, and the authors report a trade-off between
 sparsity and interpretability.
-
 \citet{mothilal2020explaining} propose DiCE, a framework that generates multiple, diverse and actionable
 counterfactuals for machine learning classifiers. It moves explainability from showing a single path of
 recourse to offering individuals a variety of options to choose from. DiCE initialises $k$ candidates
 randomly and optimises them using a determinantal point process (DPP) term to ensure diversity, along
 with proximity to the original instance. The novelty of the search mechanism is that it optimises all
 candidates jointly. The framework is evaluated on the COMPAS, Adult-Income, German-Credit and Lending
-Club datasets. Its limitations are that it assumes a differentiable and static model, and that it varies
+Club datasets. Its limitations are that it assumes a differentiable model, and that it varies
 features independently, which can produce causally infeasible counterfactuals; causal constraints are
 only used to filter these out afterwards.
-
 \subsubsection{Evolutionary and Surrogate-Based Methods}
 \label{subsec:lr-heuristic-search}
 \citet{white2019measurable} introduce CLEAR and a definition of the fidelity of local explanation models
@@ -99,7 +85,6 @@ uses them to measure and improve the fidelity of local regression models. Across
 CLEAR improves on the fidelity of LIME by an average of over 40\%. However, its neighbourhood datasets
 do not always represent the relevant regions of the feature space, fidelity varies considerably between
 datasets, and b-counterfactuals that change several features are left as future work.
-
 \citet{dandl2020multiobjective} propose MOC which, to the best of the authors' knowledge, is the first
 method to formalise the counterfactual search as a multi-objective optimisation problem. It adapts the
 NSGA-II algorithm to return a set of Pareto-optimal counterfactuals with different trade-offs between
@@ -109,21 +94,27 @@ black-box model. Nevertheless, the benchmark is limited to binary classification
 most 40 features, which raises concerns about scalability to high-dimensional data. The work also leaves
 open how one should choose the final counterfactual from the Pareto front, gives no guarantee of causal
 consistency, and can be computationally expensive due to the nature of evolutionary algorithms.
+None of these search methods models the causal effects of an action, or asks whether the
+recommendation stays valid once the world changes.
 
 \subsection{Plausibility and Causal Consistency}
 \label{sec:lr-plausibility}
 A counterfactual that is close to the original instance is not necessarily one that a person can reach.
-This section reviews two responses to that problem: keeping counterfactuals on the data manifold, and
-explicitly modelling the causal relationships between features.
+This section reviews two responses to that problem, keeping counterfactuals on the data manifold, and
+explicitly modelling the causal relationships between features, and what happens when that causal model is 
+uncertain.
 
 \subsubsection{Data-Manifold Methods}
 \label{subsec:lr-data-manifold}
-% Suggested reading:
-% - Downs et al. (2020), CRUDS (downs2020cruds, already in references.bib): a generative,
-%   disentangled-latent alternative to REVISE.
-% - Pawelczyk, Broelemann & Kasneci (2020), Learning Model-Agnostic Counterfactual Explanations for
-%   Tabular Data, The Web Conference (C-CHVAE): manifold-faithful counterfactuals for tabular data,
-%   closer to credit-style settings than MNIST or Atari.
+\citet{pawelczyk2020learning} propose C-CHVAE, which searches for counterfactuals in the latent
+space of a variational autoencoder trained on the data, so that no hand-made distance between
+inputs is needed. The search samples points on spheres of growing radius around the encoded instance, decodes them, and stops
+at the first one that the classifier assigns to the desired class. The authors also measure how
+hard a suggestion is, by how far each feature moves in percentile terms, and find that this
+faithfulness comes at the cost of larger changes. However, realism depends on the density model,
+the sampling search does not guarantee the closest counterfactual, and, as for the methods above,
+being on the data manifold does not mean respecting the causal relationships between features.
+% Table row (if added): Rec. ✓, all other columns blank.
 \citet{poyiadzi2020face} propose FACE, a graph-based method for generating counterfactuals. It constructs
 a graph where nodes are observed data points (e.g., people's financial profiles), edges connect nearby
 nodes, and density-weighted edge weights represent the cost of moving from one node to another, which
@@ -134,7 +125,6 @@ also intermediate steps that explain how to reach them. However, the method does
 real-world actions will succeed: it ensures plausibility, which should not be confused with causality,
 nor with proof that an individual can take that set of actions. Evaluation on real-world data of a
 dynamic nature is left as future work.
-
 \citet{Olson_2021} introduce counterfactual state explanations for deep reinforcement learning agents via
 generative deep learning. An encoder maps the game state to a latent representation, which is fed
 together with the agent's action distribution into a generator. The result is the minimal visual
@@ -149,24 +139,59 @@ to reinforcement learning agents and evaluated on Atari games rather than on hig
 problems, the method does not explain the long-term effects of the chosen action on the environment, so
 no temporal consistency is guaranteed. The generative model also has no concern for causal consistency,
 which increases the risk of providing misleading explanations.
-
 \citet{joshi2019towards} introduce REVISE, a method for plausible algorithmic recourse through generative
 models. A variational autoencoder (VAE) encodes a person into a latent space, where gradient descent
 pushes the candidate towards the desired label while keeping it close to the original instance. Recourse
-is the difference between the original and the generated instance. Identified limitations include that
+is the difference between the original and the generated instance. They also show that recourse
+can act as a diagnostic, revealing whether a classifier is systematically confounded by specific
+attributes. Identified limitations include that
 the suggested changes are not sparse, which may make them difficult for a person to act upon; that the
 reported evaluation is mainly qualitative, with quantitative results relegated to the appendix; and that
 realism depends on the VAE. Although the authors use a method (CEVAE) that captures the effect of a
 treatment on the outcome adjusted for confounders (variables that influence both the treatment and the
 outcome), they do not model causal relationships between features, so recourse is still a list of
-independent feature changes, and they provide no guarantee that it works. They also show that recourse
-can act as a diagnostic, revealing whether a classifier is systematically confounded by specific
-attributes.
+independent feature changes, and they provide no guarantee that it works.
+\citet{downs2020cruds} show that methods which search the latent space of a generative
+model by gradient descent, such as REVISE, can fail even when the model captures the data
+distribution well. A counterfactual may land in a low-density region between the classes; it may
+cross the decision boundary at the nearest point instead of moving to where the desired class is
+common, which makes it sensitive to the shape of the boundary; or the search may get stuck where
+the manifold ends before the outcome flips. Their method, CRUDS, uses the conditional subspace VAE
+of \citet{klys2018learninglatentsubspacesvariational}, whose latent space has two parts: one that predicts the label, with a
+separate prior for each class, and one that holds everything else and is trained to carry no
+information about the label. Drawing the second part from the encoder's estimate for the person,
+and the first from the prior of the desired class, gives many counterfactuals at once, with no
+need for the classifier or for a distance in input space. Counterfactuals that break known causal
+constraints or the person's own constraints are then filtered out, and the rest are summarised by
+a decision tree as a ranked list of rules. The counterfactuals are valid on all but one of the ten
+datasets, and on Credit Default they satisfy the causal constraints in every case, against 69\%
+for REVISE, although they lie further from the original instance. However, the constraints are
+hand-written rules applied after generation, not a causal model, and the authors' own
+hidden-confounding example shows that the method recovers correlations in the data rather than
+causal structure: there, its counterfactuals almost never respect the causal constraint (a score
+of 0.02, against 0.45 for REVISE).
+% Table row (added, commented): Rec. ✓, rest blank. (✓) under Causal would also be
 
 \subsubsection{Causal Constraints and Recourse as Interventions}
 \label{subsec:lr-causal-recourse}
 % Suggested reading: Lash et al. (2018), Prophit (lash2018prophit, already in references.bib): an
 % early causal take on inverse classification with continuous treatments, before Mahajan et al.
+% DRAFT (reading: arXiv:1802.04918, full text; no published version found, so the arXiv entry is
+% right):
+Inverse classification uses a trained classifier to find the feature changes that most 
+improve an individual's predicted outcome.
+\citet{lash2018prophit} argue that these changes are treatments, since they are meant to cause a
+better outcome, and propose Prophit, which weights a neural network classifier by an approximate
+propensity score (the estimated probability of receiving a treatment given the other features).
+A regulariser trades off the predicted improvement against how well the data support the
+treatment. On a single student-performance dataset, the regularised objective gives the largest
+estimated improvement at small budgets, whereas at larger budgets the non-causal objective does
+better, a result the authors themselves call unreliable. However, the method assumes that there
+are no unmeasured confounders and that treatments do not affect one another. It uses propensity
+scores instead of a structural causal model, so the effect of a change on other features comes
+from regressors fitted to the data, not from causal relationships. It is also compared only with
+variants of its own objective.
+% Table row (if added): Rec. ✓, Causal (✓) (potential outcomes, no SCM), rest blank.
 \citet{mahajan2019preserving} are among the first to connect the feasibility of counterfactuals with
 causal relationships between features, arguing that feasibility is fundamentally a causal concept. They
 use a VAE-based generator with constraints derived from a partial structural causal model (SCM) and, when
@@ -201,32 +226,41 @@ ensures that the average effect of the action is positive for a group of people,
 a given individual. The authors treat the classifier as given, and they point to fair decision making
 with a classifier that evolves over time as an important direction for future research.
 
+\subsubsection{Recourse Under Causal Uncertainty}
+\label{subsec:lr-causal-uncertainty}
+A second kind of uncertainty concerns the person's own features rather than the causal model.
+\citet{dominguez2022adversarial} formulate adversarially robust causal recourse, which must
+remain valid when the individual's features are slightly perturbed, and show that recourse
+methods that offer minimally costly recourse fail to be robust. They give methods for generating
+robust recourse for linear and for differentiable classifiers, and show that regularising the
+classifier to behave locally linearly and to rely more strongly on actionable features makes
+robust recourse easier to find.
+The structural causal model itself is assumed known, so this is robustness to the person's
+features, not to the causal model.
+% Table row: Unc. (✓) is right; leave Time blank.
+% Even the causal methods assume one fixed SCM: none asks what happens to recourse when its
+% mechanisms change.
+
 \subsection{Fairness of Recourse}
 \label{sec:lr-fair-recourse}
-% Suggested reading for this subsection:
-% - Gupta et al. (2019), Equalizing Recourse across Groups, arXiv:1909.03166 (cited in Chapter 1 as
-%   gupta2019equalizing, not yet in references.bib): the first group-level recourse-fairness
-%   criterion (equal average distance to the boundary), the baseline later works argue with.
-% - Barrainkua, De Toni, Lozano & Quadrianto (2026), Revisiting (Un)Fairness in Recourse by
-%   Minimizing Worst-Case Social Burden, AAAI (cited in Chapter 1 as barrainkua2026revisiting, not
-%   yet in references.bib): argues that equal expected cost can hide unequal burden.
-% - Ezzeddine et al. (2026) (ezzeddine2026fair, already in references.bib): individual and group
-%   fairness of counterfactual explanations at once.
-% - Guldogan et al. (2023), Equal Improvability: A New Fairness Notion Considering the Long-Term
-%   Impact, ICLR: equal effort to improve across groups, close to fair recourse over time.
-% CHECK: bell2024fairness (arXiv:2401.16088) and bell2025much (EAAMO 2025) have nearly the same
-% title; the first is probably the preprint of the second, so one entry may be enough.
 Even when recourse is valid, it may be harder for some people to achieve than for others. This section
 reviews how that inequality has been measured, first through distance-based audits, then through causal
 notions of fairness, and finally over time.
-
 \citet{sharma2020certifai} propose CERTIFAI, a framework that uses counterfactual explanations generated by
 a genetic algorithm as a model-agnostic way of auditing machine learning models for fairness, robustness
 and interpretability. They introduce CERScore, a black-box robustness metric defined as the average
-distance between inputs and their counterfactuals, and burden, the expected distance to the counterfactual
-for a group, which allows groups to be compared. The main limitations are that a genetic approach does
+distance between inputs and their counterfactuals, and burden, the expected distance to the
+counterfactual over the members of a group (in their experiments, those who received the unfavourable
+decision), which allows groups to be compared. The main limitations are that a genetic approach does
 not guarantee optimality, that actionability depends on feature constraints set by the user, and that
 causal consistency is not considered.
+\citet{gupta2019equalizing} treat recourse as a value to be equalised across
+demographically defined groups. They measure recourse as an individual's distance from the
+decision boundary of the classifier, and add a regulariser to the training objective that reduces
+the difference in recourse between groups, first for linear classifiers and then for non-linear
+and model-agnostic ones, where the exact distance cannot be computed. Unfairness in recourse
+decreases while classifier performance is maintained. As in CERTIFAI, recourse is a distance in
+feature space, with no causal model of how features affect each other.
 
 \citet{vonkugelgen2022fairness} make recourse a fairness criterion and connect it formally to counterfactual
 fairness. They define group-level and individual-level notions of fair causal recourse and show that:
@@ -242,13 +276,25 @@ difficult because the search over intervention targets is combinatorial; and the
 is a maximum over individuals, so it may be dominated by outliers. As changing the classifier does not
 address the root of the problem, the authors also propose societal interventions on the data-generating
 process as an alternative.
-
+\citet{barrainkua2026revisiting} give a theoretical characterisation of unfairness in algorithmic recourse
+that linking fairness guarantees in recourse to those in classification, and show the
+limitations of the equal-cost paradigm, under which parity can be reached by 
+degrading performance of the advantaged group. They measure fairness by social burden, the expected
+cost of recourse for people who should have received the favourable decision but did not, so
+that the classifier's errors also count, and propose MISOB, a training algorithm that re-weights
+each training sample by its burden. On Adult, German Credit and Give Me Some Credit, MISOB lowers
+the burden of the worst-off group without reducing overall accuracy. However, this reduction is
+shown empirically (convergence is left open), no causal model is used, and the authors leave
+model updates and dataset shift to future work.
+\subsubsection{Fairness Over Time and Under Shift}
+\label{sec:lr-fairness-shift}
+The works above measure fairness at one moment. The following ones ask whether it lasts as people act 
+and as the population changes.
 \citet{fonseca2023setting} move the question to a dynamic setting. In agent-based simulations, they define a
 recourse reliability metric and study two effects: competition with other agents acting on recourse, and
 competition with new agents entering the environment. Only a small set of parameter settings yields recourse
 that is reliable over time. However, these results rest on simulated adaptation functions, which only
 approximate human behaviour, and no causal model is used.
-
 \citet{bell2025much} build on this simulation work and define two new metrics, grounded in substantive equality
 of opportunity, for measuring fairness in this context: Effort-to-Recourse (ETR) and Time-to-Recourse (TTR).
 Disadvantaged groups need more of both, even under a fair classifier. The proposed Circumstance-Normalized
@@ -256,29 +302,33 @@ Selection (CNS) adjusts selection after scoring to reduce that gap. In terms of 
 on agent simulations, so its results depend on assumed human behaviour, it uses no causal models, and the
 experiments use a simple logistic classifier. The authors also point to the lack of public real-world
 recourse data as a main limitation.
+\citet{guldogan2023equal} propose Equal Improvability (EI), a group fairness notion for settings
+in which rejected individuals make an effort to change their features to be accepted later, as in
+credit lending. EI equalises, across groups, the potential acceptance rate of rejected
+individuals who spend a bounded amount of effort. 
+\citet{liu2018delayed} show that static fairness criteria do not, in general, promote the
+long-term well-being of the groups they aim to protect: even in a one-step feedback model
+(where the outcome of one decision affects the next) they
+can cause harm in cases where an unconstrained objective would not. They characterise the
+impact of three standard criteria and stress the importance of temporal modelling.
+\citet{singh2021fairness} identify sufficient conditions under which models that are stable in
+both accuracy and fairness can be learned when the test distribution differs from the training
+one. Using a causal graph of the data and defining possible shifts, they select features through
+conditional independencies to estimate accuracy and fairness on the test set, and show a form of
+worst-case optimality for specific fairness definitions (demographic parity, true positive rate
+equality and true negative rate equality).
+None of these works asks whether recourse stays fair when the causal mechanisms themselves change.
 
-\subsection{Recourse and Causal Models Under Drift}
+\subsection{Recourse in a Changing World}
 \label{sec:lr-drift}
-% NOTE: the next paragraph announces three steps; a fourth, blank one now follows
-% (Subsection~\ref{subsec:lr-online-causal}, tracking causal models online).
 Most of the works above assume that the model, the population and the causal mechanisms stay fixed. This
-section relaxes that assumption in three steps: the world changes and invalidates recourse, recourse itself
-causes change, and causal structure has to be learned from change.
+section relaxes that assumption in two steps: the world changes and invalidates recourse, and recourse itself
+causes change. How causal structure can be learned from change, and how the changed mechanism can be
+located, is the subject of Section~\ref{sec:lr-change-location}.
 
-\subsubsection{Recourse in a Changing World}
+\subsubsection{Recourse That Breaks Over Time}
 \label{subsec:lr-changing-world}
-% Suggested reading:
-% - Dominguez-Olmedo, Karimi & Schölkopf (2022), On the Adversarial Robustness of Causal
-%   Algorithmic Recourse, ICML: robustness for causal recourse, the causal counterpart of ROAR.
-% - Pawelczyk et al. (2023), Probabilistically Robust Recourse: Navigating the Trade-offs between
-%   Costs and Robustness in Algorithmic Recourse, ICLR: robustness as a chosen probability of
-%   staying valid, rather than ROAR's worst case.
-% - Ferrario & Loi (2022), The Robustness of Counterfactual Explanations Over Time, IEEE Access:
-%   one of the few studies of counterfactual validity across time.
-% - Schnurr et al. (2024) (schnurr2024drift) and Lafrance et al. (2026) (lafrance2026causal), both
-%   already in references.bib: a predictor built for temporal shift, and a causal simulator of
-%   drift for evaluating classifiers (the latter may fit Chapter 4's experimental design better).
-One of the most relevant works on recourse in changing environments is \citet{de2025time}, where the authors
+The closest work to this thesis is \citet{de2025time}, where the authors
 treat the world as a causal process that changes over time, rather than treating the model as the only
 shifting component. They start by proving that counterfactual recourse for a future time cannot be optimal
 unless the noise has zero variance, and that robust uncertainty sets are not enough (i.e., searching for a
@@ -296,32 +346,41 @@ regenerating, although repaired counterfactuals can move further from the origin
 limitation of this work is that it is a proof of concept: it uses a local linear surrogate, does not model
 causal relationships, has no fairness mechanisms, and covers only gradual drift on low-dimensional synthetic
 datasets.
-
 \citet{upadhyay2021towards} propose ROAR, a framework that hardens recourse in advance against a bounded model
 shift through a minimax objective, and prove that the extra cost of this robustness is bounded by a 1-Lipschitz
 function. Unfortunately, the framework applies only to linear models (non-linear models are first approximated
 using LIME) and to non-causal recourse. It also assumes bounded shifts rather than continuous drift.
-
 \citet{rawal2020algorithmic} give this problem a theoretical basis. They establish a lower bound on the
 probability that recourse is invalidated by a model update, and show a trade-off between that probability and
 recourse cost. Experiments on temporal, geospatial and data-correction shifts confirm that invalidation happens
 in practice, and that causally generated recourse is not immune to it. The work offers no solution, however,
 and its theory covers only sparse counterfactual recourse.
-
 \subsubsection{Recourse That Causes Its Own Drift}
 \label{subsec:lr-recourse-drift}
-% Suggested reading:
-% - Perdomo et al. (2020), Performative Prediction, ICML: the general framework for predictions
-%   that change the data they are evaluated on; König et al. build on this idea.
-% - Miller, Milli & Hardt (2020), Strategic Classification is Causal Modeling in Disguise, ICML:
-%   why gaming and genuine improvement can only be told apart with a causal model.
+% \citet{perdomo2020performative} introduce performative prediction, in which a prediction changes
+% the data it is meant to predict: a bank that judges an applicant likely to default may charge a
+% higher interest rate, which makes default more likely. They model this with a map from the
+% model's parameters to the distribution that deploying the model produces, and call a model
+% performatively stable when it is optimal for the distribution it induces, so that retraining no
+% longer changes it. Repeated retraining converges to such a model at a linear rate when the loss
+% is smooth and strongly convex and the distribution is not too sensitive to the model, and it can
+% fail to converge when any of these conditions is dropped. However, the map from model to
+% distribution is assumed and treated as a whole, so the framework does not say which causal
+% mechanism the decisions change, and it does not address recourse or fairness.
+% \citet{miller2020strategic} ask when a decision rule leads people to improve rather than to game
+% it. They model a person's response as an intervention in a structural causal model: gaming
+% changes the prediction but not the outcome, whereas improvement changes both. They prove that any
+% procedure that designs classifiers to reward improvement must in effect solve a causal discovery
+% problem, since, given the skeleton of the graph, it can be used to orient every edge. The results
+% are theoretical, with a single round of responses and a fixed causal model, but they explain why
+% the effects of recourse on the population, studied next, cannot be separated from causal
+% knowledge.
 \citet{konig2026performative} define performative validity as whether recourse still holds under the best model
 after people act on it. Their work proves that recourse can fail when actions intervene on, or are influenced
 by, effect variables. Improvement-focused causal recourse stays valid across a broad range of settings, whereas
 standard counterfactual and causal recourse often do not. The main limitations are that the work considers a
 single step, without repeated applications, that it assumes a single, static SCM, and that it requires causal
 knowledge.
-
 \citet{liu2025understanding}, on the other hand, follow the loop over many rounds with a limited number of positive
 decisions. Recourse pushes decision standards up, raising cost and failure rates. Fair-top-k and Dynamic Continual
 Learning reduce the damage, with recourse costs falling by around 70\%: the former encourages diversity in the
@@ -329,14 +388,136 @@ feature space by favouring people from less crowded regions, and the latter redu
 Here, there is no causal model, and the theory focuses on logistic regression in a saturated system. In both
 papers, drift comes from recourse and not from the outside world.
 
+\subsection{Locating and Explaining Change}
+\label{sec:lr-change-location}
+% B1 (plan): a new subsection grouping four sub-subsections, ordered from general to specific.
+% DRAFT (B5, framing sentences):
+% The works above show that recourse breaks when the world changes, but not which part of the
+% world changed. This section reviews methods that answer that question: methods that detect and
+% explain drift in the data, methods that attribute a change to individual causal mechanisms, and
+% methods that learn causal structure from change, first in batch and then from a data stream.
+
+\subsubsection{Detecting and Explaining Drift}
+\label{sec:lr-drift-explanation}
+% B2 (plan): was the blank subsection "Detecting and Explaining Concept Drift" (same label, so its
+% \ref in the Background still works).
+% TO WRITE (blank): methods that say where and how the data changed, not only that it changed.
+% This is the "explainable drift" part of the thesis goal.
+%
+% DRAFT (C6; bib: hinder2024one, hinder2023model; revised after reading the Frontiers PDF of
+% hinder2024one and arXiv:2303.09331 of hinder2023model, both full text):
+% \citet{hinder2024one} survey how concept drift in unsupervised data streams can be located and
+% explained, that is, how a method can say where and how the data changed rather than only that it
+% changed. They define the localisation problem, organise existing methods into a four-stage
+% scheme, compare strategies on artificial datasets, and conclude that explanation is still at an
+% early stage, with model-based explanations the most promising direction.
+% \citet{hinder2023model} take that direction and reduce the explanation of drift to the
+% explanation of a model. They train a probabilistic classifier to predict, from a sample, when it
+% was observed (before or after the drift): if the classifier does no better than chance, there is
+% no drift, and where it does better shows where the data changed. Any existing explanation method,
+% such as feature importance or prototypes, can then be applied to this classifier to describe how
+% and where the drift shows in the features. The authors demonstrate the idea on artificial, image
+% and sensor examples, and note that understanding drift feature by feature still lacks theory.
+% However, these explanations describe changes in the data, not in the causal mechanisms that
+% generate them, and they lead to no recourse.
+% CHECKED: the model predicts the time (before/after) from a sample; the plan's wording was right.
+% "No better than chance" stands for the paper's "h(x) close to the prior of T".
+%
+% DRAFT (reading: author preprint of the DMKD paper, full text; new key webb2018analyzing):
+% \citet{webb2018analyzing} propose concept drift mapping, the task of describing how a
+% distribution has changed rather than only detecting that it has. They measure the drift between
+% two periods as a total variation distance and compute it for the joint distribution, for each
+% variable, for the class, and for the class given the covariates, then plot these magnitudes over
+% time as a drift map. On electricity prices, for example, the map shows which state's price drives
+% the drift before and after the national electricity market was introduced. However, the authors
+% call the methods preliminary (numeric data are discretised and the estimates are noisy), and a
+% drift map says which variables drifted, not which causal mechanism changed.
+% NOTE: the earlier reading note said "magnitude, duration"; the paper measures magnitude only.
+% Table row (if added): Time ✓, Loc. (✓) (variables, not mechanisms), rest blank.
+%
+% DRAFT (reading: arXiv:2107.06929 = NeurIPS 2020 camera-ready, full text; new key
+% kulinski2020feature; the full title has the subtitle "Localizing Which Features Have Shifted via
+% Conditional Distribution Tests"):
+% \citet{kulinski2020feature} ask which features have shifted between two samples, not only whether
+% a shift occurred, with the example of finding which sensors in a network an attacker controls.
+% They run one conditional hypothesis test per feature, given all the others, with a statistic
+% built from the score function of a density model (the gradient of its log density), which gives
+% the statistic for every feature in one pass, and they extend the test to windows of a time
+% series. On simulated data, the score-based test has the best precision and recall when the
+% features depend only weakly on each other, and it is over thirty times faster than a
+% Kolmogorov--Smirnov-based version. However, the authors assume that there is no causal
+% relationship between the features, so the method points to features rather than to causal
+% mechanisms.
+% Table row (if added): Time (✓), Loc. (✓) (features, not mechanisms), rest blank.
+
+\subsubsection{Attributing Change to Mechanisms}
+\label{subsec:lr-change-attribution}
+% TO WRITE (new, plan C7, must): the nearest prior work to "which edge changed".
+%
+% DRAFT (C7; bib: budhathoki2021why; revised after reading arXiv:2102.13384 v2, full text):
+% \citet{budhathoki2021why} identify the ``root causes'' of a change in the distribution of a set of
+% variables using a graphical causal model. They factorise each distribution into the conditional
+% distribution of each variable given its parents (its causal mechanism), test which mechanisms
+% differ between the two datasets, and attribute the change, in the joint distribution or in a
+% chosen marginal, to those mechanisms with Shapley values, a way of sharing a total among
+% contributors that takes into account that mechanisms often change independently and that only
+% some of them may change. In simulations the estimated contributions are close to the true ones
+% for linear mechanisms, and in a case study on the Adult data the occupation mechanism is the main
+% driver of the difference in income between men and women. However, the method needs the causal
+% graph and assumes that it is the same in both datasets, it compares two datasets rather than
+% following a stream, and it produces no recourse. It is nevertheless the closest earlier work to
+% asking which mechanism of an SCM changed.
+% CHECKED: Shapley values are used (Sec. 4). The graph is given in the simulations and learned with
+% PC plus domain knowledge in the case study; the authors say robustness to a wrong graph needs
+% further research.
+%
+% DRAFT (C7; bib: komnick2026causal; author order Komnick, Lammers, Hammer, Vaquet, Hinder; revised
+% after reading arXiv:2507.23389 v2, full text):
+% \citet{komnick2026causal} extend the model-based drift explanations of \citet{hinder2023model} to
+% causal explanations. They add time to the data as a variable that nothing causes, learn a causal
+% graph with the PC algorithm, and read the explanation from it: the features that time causes
+% directly, given their other parents, are those that would have to be controlled to undo the
+% drift, which allows targeted interventions. On semi-synthetic data built from Adult and Student
+% Performance, PC recovers only half of the edges of the Adult graph and under a third of the
+% Student Performance graph, yet the drifting features are found in most runs. However, the
+% approach assumes that one causal graph describes all the data, relies on a batch discovery step
+% that dominates its cost, and, like \citet{budhathoki2021why}, explains the change without
+% recommending recourse or asking whether the change is fair.
+% CHECKED: the graph is learned (PC, with time as an extra node), not assumed. The explanation
+% names variables whose mechanisms change (the children of time), so Loc. (✓) in the table is
+% right: nodes, not edges.
+
 \subsubsection{Learning Causal Structure from Change}
 \label{subsec:lr-learning-causal-structure}
+% B2 (plan): moved here from the drift subsection; text unchanged except A6 and A9.
 % Suggested reading:
 % - Zhang et al. (2017), Causal Discovery from Nonstationary/Heterogeneous Data: Skeleton
 %   Estimation and Orientation Determination, IJCAI: the conference precursor of CD-NOD.
 % - Mameche, Kaltenpoth & Vreeken (2022), Discovering Invariant and Changing Mechanisms from Data,
 %   KDD: detects which mechanisms change across contexts; the closest idea to flagging drift edge
 %   by edge, but without recourse.
+% Reading results:
+% - Zhang et al. (2017) (reading: IJCAI proceedings PDF, full text) is the conference precursor of
+%   CD-NOD. It has the skeleton and orientation steps but not the driving-force step, which comes
+%   from the JMLR paper. No separate paragraph is needed; optional clause for the first sentence of
+%   the next paragraph: "\citet{huang2020causal}, whose skeleton-estimation and orientation steps
+%   first appeared in \citet{zhang2017causal}, propose ..." (new key zhang2017causal; first page of
+%   the page range to check).
+% - DRAFT for Mameche et al. (reading: author PDF of the KDD paper, full text; new key
+%   mameche2022discovering). Suggested place: after the Perry et al. paragraph, before its closing
+%   "Although promising, both works..." sentence, or as its own paragraph after it.
+% \citet{mameche2022discovering} ask which causal mechanisms stay the same and which change when
+% data come from several contexts, such as hospitals, experimental conditions or periods of time.
+% They keep one causal graph for all contexts but allow each variable to have several mechanisms,
+% and group together the contexts that share one. Their algorithm, Vario, finds this grouping for a
+% target variable with the Minimum Description Length principle, which prefers the shortest
+% description of the data, and treats a variable as a cause if the mechanism is simple to describe
+% in every context. Vario outperforms earlier invariance-based methods on synthetic data and on the
+% Sachs protein-signalling data (F1 of 0.56 against 0.38 for ICP), and it is the earlier work
+% closest to saying, mechanism by mechanism, where a change took place. However, it assumes linear
+% mechanisms and known contexts, handles one target variable at a time because the exact search is
+% expensive, runs on a fixed batch of data, and produces no recourse.
+% Table row (if added): Causal ✓, Time (✓) (contexts, of which time is one), Loc. ✓, rest blank.
 \citet{huang2020causal} propose Constraint-based causal Discovery from heterogeneous/NOnstationary Data (CD-NOD), a
 framework that leverages distribution shifts to learn causal structure. Their method can be divided into three main steps:
 \begin{itemize}
@@ -361,78 +542,105 @@ framework that leverages distribution shifts to learn causal structure. Their me
     constructs kernel embeddings of these distributions, and applies Kernel Principal Component Analysis (KPCA) to obtain low-dimensional representations of their evolution, called nonstationary driving forces.
 
 \end{itemize}
-\citet{perry2022causal} make sparsity explicit through the sparse mechanism shift hypothesis and propose the Mechanism Shift Score, proving
+% A9 (plan): a pointer to the Background, which already explains the hypothesis.
+% A6 (plan): "Both also rule out most hidden confounders" made precise.
+\citet{perry2022causal} make sparsity explicit through the sparse mechanism shift hypothesis
+(Section~\ref{sec:bg-drift}) and propose the Mechanism Shift Score, proving
 that the full graph can be identified with high probability if the hypothesis holds. Although promising, both
 works are limited in scale: they are batch methods, so neither fits a data stream directly, and the kernel-based
-tests used by CD-NOD have a cost of $O(N^3)$ in the number of samples. Both also rule out most hidden confounders,
+tests used by CD-NOD have a cost of $O(N^3)$ in the number of samples. CD-NOD allows only hidden confounders that
+change with the time index, and \citet{perry2022causal} assume there are none (causal sufficiency);
 sparse shift remains a hypothesis rather than an established fact, and neither work produces counterfactuals or
 recourse.
 
 \subsubsection{Tracking Causal Models Online}
 \label{subsec:lr-online-causal}
-
+% B2 (plan): moved here from the drift subsection.
 % TO WRITE (blank): learning or updating causal structure and mechanisms from a data stream, which
 % the batch methods above cannot do.
-% Suggested reading:
-% - Kummerfeld & Danks (2013), Tracking Time-varying Graphical Structure, NeurIPS: LoSST updates
-%   graph structure and parameters as data arrive, matching batch learning when nothing changes.
-% - Hoang et al. (2026) (hoang2026ultrafast, already in references.bib): online learning in KANs
-%   through spline locality, i.e. only the bumps near a new sample are updated.
+%
+% DRAFT (C8, revised; kummerfeld2013tracking read in full from the NeurIPS PDF, hoang2026ultrafast
+% read in full from arXiv:2602.02056; the huang2019causal sentence was NOT re-read and is unchanged):
+% \citet{kummerfeld2013tracking} propose LoSST, a heuristic that tracks a causal graph that changes
+% over time from a data stream. It keeps running estimates of the means and covariances of linear
+% Gaussian variables, gives more weight to new points that are unlikely under the current model so
+% that old data fade, and relearns the graph from these estimates. In simulations it matches a
+% batch learner (the PC algorithm) while the structure is stable and is much better after the
+% structure or its parameters change. However, it assumes linear Gaussian models, its parameters
+% were chosen by informal search, and it relearns the whole graph instead of saying which mechanism
+% changed. \citet{huang2019causal} model
+% nonstationary time series with state-space models in which causal strengths and noise variances
+% change over time, show that this nonstationarity makes both the causal structure and the model
+% parameters identifiable, and treat forecasting as Bayesian inference in the causal model, which
+% adapts to new observations. Outside causal discovery, \citet{hoang2026ultrafast} train KANs one
+% sample at a time on drifting streams, on programmable hardware. Because each B-spline is non-zero
+% only on a small interval, an update changes only a few coefficients per edge near the new input,
+% which keeps each update cheap and lets KANs outperform multi-layer perceptrons of the same size on
+% drifting regression, qubit readout and a control task. The authors argue that this locality also
+% reduces forgetting but do not test it, and their setting has no causal model.
+% None of these works produces recourse.
+% CHECKED: LoSST is "indistinguishable" from batch PC while the structure is stable (abstract,
+% Sec. 4; simulations only, linear Gaussian). Hoang et al. is an FPGA paper: S+1 active
+% coefficients per edge for spline order S (Prop. 3.2), and the forgetting claim is argued
+% (Sec. 3.2), not tested. Kummerfeld & Danks also consider per-pair data weights, which would let
+% stable edges stay stable, but say they "significantly complicate" the mathematics and memory;
+% that is the closest idea in this line of work to the per-edge update of the proposed model.
+%
+% OLD DRAFT (C8, kept for comparison; delete once you take the revised one):
+% \citet{kummerfeld2013tracking} propose LoSST, which tracks graphical structure that changes over
+% time by updating the graph and its parameters as data arrive. \citet{huang2019causal} model
+% nonstationary time series with state-space models in which causal strengths and noise variances
+% change over time, show that this nonstationarity makes both the causal structure and the model
+% parameters identifiable, and treat forecasting as Bayesian inference in the causal model, which
+% adapts to new observations. Outside causal discovery, \citet{hoang2026ultrafast} show that KANs
+% can learn online because their splines are local: only the parts near a new sample are updated.
+% None of these works produces recourse.
+% (Both CHECKs that were here are answered in the CHECKED note of the revised draft above.)
+% Optional: Song, Kolar & Xing (2009), time-varying dynamic Bayesian networks (not in
+% references-to-check.bib).
 
-\subsection{Detecting and Explaining Concept Drift}
-\label{sec:lr-drift-explanation}
+\subsection{Readable Models}
+\label{sec:lr-readable-models}
+% B4 (plan): a new subsection merging "Interpretable Additive Models with Interactions" and
+% "Readable Structural Equations".
+% DRAFT (B5, framing sentences):
+% Locating a change in a mechanism is only useful if the mechanism can be read. This section
+% reviews models built to be read: additive models made of one-variable curves and a few pairwise
+% interactions, and KANs used as structural equations.
 
-% TO WRITE (blank): methods that say where and how the data changed, not only that it changed.
-% This is the "explainable drift" part of the thesis goal.
-% Suggested reading:
-% - Hinder, Vaquet & Hammer (2024), One or Two Things We Know about Concept Drift: A Survey on
-%   Monitoring in Evolving Environments. Part B: Locating and Explaining Concept Drift, Frontiers
-%   in Artificial Intelligence 7:1330258: the survey of drift localisation and explanation.
-% - Hinder, Vaquet, Brinkrolf & Hammer (2023), Model-Based Explanations of Concept Drift,
-%   Neurocomputing 126640: explains drift by explaining a model trained to tell time windows apart.
-% - Hinder, Komnick, Lammers, Hammer & Vaquet (2026), Causal Explanation of Concept Drift: A Truly
-%   Actionable Approach, ECML PKDD workshops (Springer CCIS 2842; arXiv:2507.23389): isolates the
-%   causally relevant features affected by drift; the closest work to per-edge drift explanation.
-% - Webb et al. (2018), Analyzing Concept Drift and Shift from Sample Data, Data Mining and
-%   Knowledge Discovery: quantitative descriptions of drift (magnitude, duration) from samples.
-
-\subsection{Fairness Under Distribution Shift}
-\label{sec:lr-fairness-shift}
-
-% TO WRITE (blank): what happens to fairness guarantees when the population or the rule changes,
-% the setting where fair recourse under drift sits.
-% Suggested reading:
-% - Singh, Singh, Mhasawade & Chunara (2021), Fairness Violations and Mitigation under Covariate
-%   Shift, FAccT: when fairness transfers under shift, framed with causal graphs.
-% - Rezaei, Liu, Memarrast & Ziebart (2021), Robust Fairness under Covariate Shift, AAAI: keeping a
-%   fairness constraint when the test population differs.
-% - Schrouff et al. (2022), Diagnosing Failures of Fairness Transfer across Distribution Shift in
-%   Real-World Medical Settings, NeurIPS: a causal diagnosis of why fairness breaks after a shift.
-
-\subsection{Interpretable Additive Models with Interactions}
+\subsubsection{Additive Models with Interactions}
 \label{sec:lr-additive-interactions}
-
 % TO WRITE (blank): glass-box models built from one-variable curves plus a few pairwise
 % interactions; the proposed causal KAN's surfaces and screening come from this line of work.
-% Suggested reading:
-% - Rudin (2019), Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and
-%   Use Interpretable Models Instead, Nature Machine Intelligence (cited in Chapter 1 as
-%   rudin2019stop, not yet in references.bib): the argument for interpretable-by-design models.
-% - Lou, Caruana & Gehrke (2012), Intelligible Models for Classification and Regression, KDD:
-%   accurate additive models with readable shape functions.
-% - Lou, Caruana, Gehrke & Hooker (2013), Accurate Intelligible Models with Pairwise Interactions,
-%   KDD: GA2M and the FAST screening used to choose which surfaces to add.
-% - Nori et al. (2019), InterpretML: A Unified Framework for Machine Learning Interpretability,
-%   arXiv:1909.09223: Explainable Boosting Machines, the widely used GA2M implementation.
-% - Agarwal et al. (2021), Neural Additive Models: Interpretable Machine Learning with Neural
-%   Nets, NeurIPS: the neural-network counterpart, the closest relative of KAN-style additive models.
+%
+% DRAFT (C10; bib: rudin2019stop (cited in Chapter 1), lou2012intelligible, lou2013accurate,
+% agarwal2021neural):
+% \citet{rudin2019stop} argues that for high-stakes decisions one should design models that are
+% interpretable in the first place, instead of explaining black boxes after the fact.
+% Generalised additive models are one such family: \citet{lou2012intelligible} fit accurate
+% additive models whose one-variable shape functions can be read directly, and
+% \citet{lou2013accurate} add a small number of pairwise interactions (GA2M), chosen by a fast
+% screening procedure (FAST) that ranks each pair by how much a step function with one cut per
+% variable (four cells, each predicting its mean) reduces the error left by the additive model, so
+% that the model remains a set of curves plus a few surfaces.
+% \citet{agarwal2021neural} learn each shape function with its own neural network (Neural Additive
+% Models), which are more accurate than logistic regression and shallow trees, perform similarly to
+% state-of-the-art additive models, and are more flexible. The causal KAN proposed in this thesis
+% follows the same design, one curve per edge plus surfaces chosen by screening, but none of these
+% models is causal.
+% CHECKED in lou2013accurate (full text, Sec. 4.1): FAST fits the four-cell step function to the
+% residual of the additive model for every pair of cuts and keeps the lowest residual sum of
+% squares as the pair's interaction strength; pairs are ranked by it. The draft above now says so.
+% It is a predictive screen, not a statistical test, and has no causal meaning.
+% Optional: Nori et al. (2019), InterpretML (Explainable Boosting Machines), arXiv:1909.09223 (not in
+% references-to-check.bib).
+% SUGGESTION (C10): move the CAM paragraph (\citet{buhlmann2014cam}) from the next sub-subsection
+% to here, as it is an additive model; then re-read the sentence "Nevertheless, none of these
+% works..." that ends the next sub-subsection.
 
-\subsection{Readable Structural Equations}
+\subsubsection{KANs as Structural Equations}
 \label{sec:lr-readable-structural-equations}
-% Suggested reading: Priyadarshini et al. (2026) (priyadarshini2026learning) and Valencia et al.
-% (2026) (valencia2026counterfactual), both already in references.bib: KANs used for fair
-% representations and for counterfactual explanations, the only KAN papers in the bibliography
-% that touch fairness or counterfactuals.
+% B4 (plan): was the subsection "Readable Structural Equations" (same label, so \refs still work).
 \citet{ma2025causal} propose Causal-KAN, which puts SCM functions into KANs and encodes causal direction through
 initialisation and constraints, claiming less overfitting and more readable mappings. Alongside it,
 \citet{almodovar2026kolmogorov} show that KANs can be used to learn the structural equations of a known causal
@@ -444,10 +652,45 @@ models (CAM) separate the search for a variable order from the sparse selection 
 in both low and high dimensions. CAM assumes that there are no hidden variables or cycles, and the authors note that
 such models are not closed under marginalisation, so a hidden variable can take the data outside the model class.
 
-Nevertheless, none of these works provides any connection to recourse, much less to drift and fairness.
+% DRAFT (C11, revised; both keys in references.bib; priyadarshini2026learning read in full from
+% arXiv:2511.11767 v4, valencia2026counterfactual from its ABSTRACT ONLY, as IEEE Xplore could not be
+% opened):
+% KANs have also been used for counterfactuals and for fairness, though not as models of causal
+% mechanisms. \citet{valencia2026counterfactual} build the policy of a reinforcement-learning agent
+% for radio network control as a KAN, convert it into short closed-form expressions, and use these
+% to find nearby states that would change the chosen action. \citet{priyadarshini2026learning} use
+% KANs for both the classifier and the adversary in adversarial debiasing for university
+% admissions, with a fairness weight that adapts to the gap between the measured and the target
+% p\%-rule. In both, the KAN is the model being explained or made fair, not a model of how the
+% features cause one another.
+% CHECKED: Priyadarshini et al. is fair classification (output-level bias), not representations in
+% the usual sense, and uses no causal model, recourse or time. For Valencia et al., "not a model of
+% causal mechanisms" rests on the abstract; read the paper if you can. Table marks: Valencia Rec.
+% (✓) (counterfactuals for a policy, not recourse for people), Read. ✓; Priyadarshini Fair ✓, Read.
+% (✓) (interpretability claimed but not used). If you add this, the next sentence should say that
+% none of these works connects KAN-based structural equations to recourse (rather than "provides
+% any connection to recourse"), and that none of them updates its equations online.
+%
+% DRAFT (C9; bib: liu2025kan is in references.bib, yu2024kan in references-to-check.bib):
+% A property often cited for KANs is locality: each spline changes only near the data it is
+% trained on, and \citet{liu2025kan} illustrate on a toy continual-learning example that learning
+% new data in one region leaves the curve elsewhere unchanged. \citet{yu2024kan}, however, find that
+% in a standard class-incremental continual learning setting KANs forget more than MLPs. Spline
+% locality is therefore a reason to update each edge sparsely, not a guarantee against forgetting.
+% Companion (not in references-to-check.bib): "Kolmogorov-Arnold Networks Still Catastrophically
+% Forget but Differently from MLP" (AAAI 2025): plain KANs forget more than MLPs, but can do better
+% with continual-learning strategies.
 
+Nevertheless, none of these works provides any connection to recourse, much less to drift and fairness.
 \subsection{Comparison and Research Gaps}
 \label{sec:lr-gaps}
+% D2 (plan): rows regrouped to match the new subsections (Fonseca moved to the fairness-over-time
+% group). Rows for the new papers are commented out with suggested marks: uncomment a row when you
+% uncomment the paragraph that cites it. Marks were read from the abstracts; check them.
+% A1 (plan): Joshi et al., Causal (✓) -> blank (the text says they "do not model causal
+% relationships between features").
+% D4 (your decision): the "This work" row is left empty, to be filled close to delivery. The
+% caption still explains $\circ$ (planned).
 \begin{table}[htbp]
 \centering
 \footnotesize
@@ -457,6 +700,8 @@ Nevertheless, none of these works provides any connection to recourse, much less
 Work & Rec. & Causal & Fair & Time & Loc. & Read. & Unc. & Online \\
 \midrule
 \multicolumn{9}{@{}l}{\textit{Counterfactual search}} \\
+% \citet{ustun2019actionable}         & \checkmark &  & (\checkmark) &  &  &  &  &  \\
+% \citet{wachter2017counterfactual}   & \checkmark &  &  &  &  &  &  &  \\
 \citet{russell2019efficient}        & \checkmark &  &  &  &  &  &  &  \\
 \citet{kanamori2020dace}            & \checkmark &  &  &  &  &  &  &  \\
 \citet{karimi2020model}             & \checkmark &  &  &  &  &  &  &  \\
@@ -468,33 +713,63 @@ Work & Rec. & Causal & Fair & Time & Loc. & Read. & Unc. & Online \\
 \multicolumn{9}{@{}l}{\textit{Plausibility and causal consistency}} \\
 \citet{poyiadzi2020face}            & \checkmark &  &  &  &  &  &  &  \\
 \citet{Olson_2021}                  & \checkmark &  &  &  &  &  &  &  \\
-\citet{joshi2019towards}            & \checkmark & (\checkmark) &  &  &  &  &  &  \\
+\citet{joshi2019towards}            & \checkmark &  &  &  &  &  &  &  \\
+% \citet{pawelczyk2020learning}       & \checkmark &  &  &  &  &  &  &  \\
+% \citet{downs2020cruds}              & \checkmark &  &  &  &  &  &  &  \\
+% \citet{lash2018prophit}             & \checkmark & (\checkmark) &  &  &  &  &  &  \\
 \citet{mahajan2019preserving}       & \checkmark & (\checkmark) &  &  &  &  &  &  \\
 \citet{karimi2021algorithmic}       & \checkmark & \checkmark &  &  &  &  &  &  \\
 \citet{karimi2020algorithmic}       & \checkmark & \checkmark &  &  &  &  & \checkmark &  \\
+% \citet{dominguezolmedo2022adversarial} & \checkmark & \checkmark &  &  &  &  & (\checkmark) &  \\
 \midrule
 \multicolumn{9}{@{}l}{\textit{Fairness of recourse}} \\
 \citet{sharma2020certifai}          & \checkmark &  & \checkmark &  &  &  &  &  \\
+% \citet{gupta2019equalizing}         & (\checkmark) &  & \checkmark &  &  &  &  &  \\
 \citet{vonkugelgen2022fairness}     & \checkmark & \checkmark & \checkmark &  &  &  &  &  \\
+% \citet{barrainkua2026revisiting}    & \checkmark &  & \checkmark &  &  &  &  &  \\
+% \citet{ezzeddine2026fair}           & \checkmark &  & \checkmark &  &  &  &  &  \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{Fairness over time and under shift}} \\
 \citet{fonseca2023setting}          & \checkmark &  &  & \checkmark &  &  &  &  \\
 \citet{bell2025much}                & \checkmark &  & \checkmark & \checkmark &  &  &  &  \\
+% \citet{guldogan2023equal}           & (\checkmark) &  & \checkmark & \checkmark &  &  &  &  \\
+% \citet{liu2018delayed}              &  &  & \checkmark & \checkmark &  &  &  &  \\
+% \citet{singh2021fairness}           &  & \checkmark & \checkmark & (\checkmark) &  &  &  &  \\
 \midrule
-\multicolumn{9}{@{}l}{\textit{Recourse and causal models under drift}} \\
+\multicolumn{9}{@{}l}{\textit{Recourse in a changing world}} \\
 \citet{de2025time}                  & \checkmark & \checkmark &  & \checkmark &  &  & (\checkmark) &  \\
 \citet{kostrzewa2026counterfactual} & \checkmark &  &  & \checkmark &  &  &  & (\checkmark) \\
 \citet{upadhyay2021towards}         & \checkmark &  &  & (\checkmark) &  &  &  &  \\
+% \citet{pawelczyk2023probabilistically} & \checkmark &  &  &  &  &  & (\checkmark) &  \\
 \citet{rawal2020algorithmic}        & \checkmark & (\checkmark) &  & \checkmark &  &  &  &  \\
+% \citet{ferrario2022robustness}      & \checkmark &  &  & \checkmark &  &  &  &  \\
 \citet{konig2026performative}       & \checkmark & \checkmark &  & (\checkmark) &  &  &  &  \\
 \citet{liu2025understanding}        & \checkmark &  & (\checkmark) & \checkmark &  &  &  &  \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{Locating and explaining change}} \\
+% \citet{hinder2024one}               &  &  &  & \checkmark & (\checkmark) &  &  &  \\
+% \citet{hinder2023model}             &  &  &  & \checkmark & (\checkmark) &  &  &  \\
+% \citet{webb2018analyzing}           &  &  &  & \checkmark & (\checkmark) &  &  &  \\
+% \citet{kulinski2020feature}         &  &  &  & (\checkmark) & (\checkmark) &  &  &  \\
+% \citet{budhathoki2021why}           &  & \checkmark &  & (\checkmark) & \checkmark &  &  &  \\
+% \citet{komnick2026causal}           &  & \checkmark &  & \checkmark & (\checkmark) &  &  &  \\
 \citet{huang2020causal}             &  & \checkmark &  & \checkmark & \checkmark &  &  &  \\
 \citet{perry2022causal}             &  & \checkmark &  & (\checkmark) & \checkmark &  &  &  \\
+% \citet{mameche2022discovering}      &  & \checkmark &  & (\checkmark) & \checkmark &  &  &  \\
+% \citet{kummerfeld2013tracking}      &  & \checkmark &  & \checkmark &  &  &  & \checkmark \\
+% \citet{huang2019causal}             &  & \checkmark &  & \checkmark &  &  &  & (\checkmark) \\
 \midrule
-\multicolumn{9}{@{}l}{\textit{Readable structural equations}} \\
+\multicolumn{9}{@{}l}{\textit{Readable models}} \\
+% \citet{lou2012intelligible}         &  &  &  &  &  & \checkmark &  &  \\
+% \citet{lou2013accurate}             &  &  &  &  &  & \checkmark &  &  \\
+% \citet{agarwal2021neural}           &  &  &  &  &  & \checkmark &  &  \\
 \citet{ma2025causal}                &  & \checkmark &  &  &  & \checkmark &  &  \\
 \citet{almodovar2026kolmogorov}     &  & \checkmark &  &  &  & \checkmark &  &  \\
 \citet{buhlmann2014cam}             &  & \checkmark &  &  &  & \checkmark &  &  \\
+% \citet{valencia2026counterfactual}  & (\checkmark) &  &  &  &  & \checkmark &  &  \\
+% \citet{priyadarshini2026learning}   &  &  & \checkmark &  &  & (\checkmark) &  &  \\
 \midrule
-\textbf{This work}                  & $\circ$ & \checkmark & $\circ$ & \checkmark & \checkmark & \checkmark & \checkmark & $\circ$ \\
+\textbf{This work}                  &  &  &  &  &  &  &  &  \\
 \bottomrule
 \end{tabular}
 \caption[Comparison of the reviewed works]{Comparison of the reviewed works. \textbf{Rec.}: produces
@@ -506,3 +781,36 @@ read directly; \textbf{Unc.}: quantifies uncertainty; \textbf{Online}: updates f
 addressed.}
 \label{tab:lr-comparison}
 \end{table}
+
+% DRAFT (D1, must): the gap text. Written against the table above with the commented rows
+% included; re-read it once you have settled which rows stay.
+%
+% Table~\ref{tab:lr-comparison} shows that no reviewed work combines recourse, a causal model,
+% change over time and the location of that change. The works closest to that combination miss
+% one part each. \citet{de2025time} give causal recourse that accounts for time, but their
+% estimator of the causal process is fitted once and the work does not identify which mechanism
+% changed. \citet{konig2026performative} study causal recourse that people's own actions can
+% invalidate, but in a single step and under one static SCM.
+%
+% The works that do locate change, on the other hand, stop before recourse. CD-NOD
+% \citep{huang2020causal} and the Mechanism Shift Score \citep{perry2022causal} learn which
+% mechanisms change, \citet{budhathoki2021why} attribute a change in distribution to individual
+% mechanisms, and \citet{komnick2026causal} isolate the causally relevant features affected by
+% drift; none of them recommends what a person should do, and all of them work in batch.
+%
+% Fairness shows the same split. On one side are static notions of fair recourse, of which only
+% \citet{vonkugelgen2022fairness} use a causal model \citep[see also][]{barrainkua2026revisiting,
+% ezzeddine2026fair}; on the other, dynamic notions with no
+% causal model \citep{bell2025much, liu2025understanding}. No reviewed work asks whether recourse
+% that was fair stays fair when a causal mechanism changes, or uses the located change to explain
+% why it did not.
+%
+% This leads to the research questions of this thesis (suggested; adapt them, they feed Chapter 1):
+% RQ1: Can a causal model whose structural equations are readable edge by edge locate which
+%      mechanisms changed between two periods, with a measure of its uncertainty?
+% RQ2: When only some mechanisms change, can recourse be kept valid by updating only those edges,
+%      at lower cost than refitting the whole model?
+% RQ3: Does recourse that was fair before a change stay fair after it, and can the located change
+%      explain why not?
+% (CHECKED: Barrainkua et al. use no causal model, so the fairness paragraph above was changed by
+% lit1 to stop counting it as causal; re-read that sentence.)

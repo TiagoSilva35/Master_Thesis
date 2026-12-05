@@ -24,11 +24,19 @@ class Result:
     truth: set[Arrow]
     found: FoundGraph | None = None
     error: str = ""
+    variables: tuple[str, ...] = ()  # in the file's order (results saved before this field have none)
+
+    @property
+    def arrows(self) -> set[Arrow]:
+        """The graph CausalArena scores: undirected pairs pointed at random, one fixed seed
+        per file (paper, Appendix B.2: "For PC and GIES, remaining undirected CPDAG edges
+        are randomly oriented with a fixed per-file seed")."""
+        return self.graph.oriented(self.truth, "random", zlib.crc32(self.key.encode()))
 
     @property
     def score(self) -> GraphScore:
-        """CausalArena's protocol: undirected pairs pointed at random, one fixed seed per file."""
-        return GraphScore.compare(self.graph.oriented(self.truth, "random", zlib.crc32(self.key.encode())), self.truth)
+        """CausalArena's protocol (see `arrows`)."""
+        return GraphScore.compare(self.arrows, self.truth)
 
     @property
     def best(self) -> GraphScore:
@@ -50,11 +58,13 @@ class Result:
 class ArenaBenchmark:
     """Every method on one file, once per kind of background knowledge it takes,
     each scored against the scenario's true graph. A method that fails is recorded
-    and the others go on."""
+    and the others go on. `roots_given` False skips the diagnostic "roots given" runs,
+    which halves the time of a big run."""
 
-    def __init__(self, data: ArenaData, methods: list[DiscoveryMethod]):
+    def __init__(self, data: ArenaData, methods: list[DiscoveryMethod], roots_given: bool = True):
         self.data = data
         self.methods = methods
+        self.backgrounds = BACKGROUNDS if roots_given else BACKGROUNDS[:1]
 
     def run(self, scenario: Scenario, regime: str, replicate: int) -> Iterator[Result]:
         """The results one by one, as each method finishes."""
@@ -62,14 +72,15 @@ class ArenaBenchmark:
         for method in self.methods:
             if method.needs_change and data.change is None:
                 continue
-            for background in BACKGROUNDS if method.uses_background else BACKGROUNDS[:1]:
+            for background in self.backgrounds if method.uses_background else BACKGROUNDS[:1]:
                 roots = data.roots if background == "roots given" else set()
                 yield self._one(data, method, background, roots)
 
     @staticmethod
     def _one(data: ScenarioData, method: DiscoveryMethod, background: str, roots: set[str]) -> Result:
         fixed = (data.scenario, data.regime, data.replicate, data.key, method.name, background, data.truth)
+        variables = tuple(data.variables)
         try:
-            return Result(*fixed, found=method.find(data, roots))
+            return Result(*fixed, found=method.find(data, roots), variables=variables)
         except Exception as error:  # a method can fail on some data; record it and go on
-            return Result(*fixed, error=f"{type(error).__name__}: {error}")
+            return Result(*fixed, error=f"{type(error).__name__}: {error}", variables=variables)
