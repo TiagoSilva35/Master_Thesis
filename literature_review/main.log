@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Homebrew) (preloaded format=pdflatex 2026.10.23)  4 DEC 2026 18:03
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Homebrew) (preloaded format=pdflatex 2026.10.23)  11 DEC 2026 18:15
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -817,7 +817,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 28
 )
 \Hy@SectionHShift=\skip91
 ) (./frontmatter/8-acronyms.tex)
-LaTeX Font Info:    Trying to load font information for T1+ppl on input line 154.
+LaTeX Font Info:    Trying to load font information for T1+ppl on input line 152.
  (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/psnfss/t1ppl.fd
 File: t1ppl.fd 2001/06/04 font definitions for T1/ppl.
 ) (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
@@ -826,24 +826,24 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 ) (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 154.
-LaTeX Font Info:    ... okay on input line 154.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 154.
-LaTeX Font Info:    ... okay on input line 154.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 154.
-LaTeX Font Info:    ... okay on input line 154.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 154.
-LaTeX Font Info:    ... okay on input line 154.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 154.
-LaTeX Font Info:    ... okay on input line 154.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 154.
-LaTeX Font Info:    ... okay on input line 154.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 154.
-LaTeX Font Info:    ... okay on input line 154.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 154.
-LaTeX Font Info:    ... okay on input line 154.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 154.
-LaTeX Font Info:    ... okay on input line 154.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 152.
+LaTeX Font Info:    ... okay on input line 152.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -909,7 +909,7 @@ Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 154.
+Package hyperref Info: Link coloring OFF on input line 152.
  (./main.out) (./main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
@@ -947,7 +947,7 @@ Package hyperref Info: Link coloring OFF on input line 154.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-<frontmatter/logo-uc-gold.pdf, id=195, 285.065pt x 241.90375pt>
+<frontmatter/logo-uc-gold.pdf, id=191, 285.065pt x 241.90375pt>
 File: frontmatter/logo-uc-gold.pdf Graphic file (type pdf)
 <use frontmatter/logo-uc-gold.pdf>
 Package pdftex.def Info: frontmatter/logo-uc-gold.pdf  used on input line 15.
@@ -992,7 +992,7 @@ Package pdftex.def Info: frontmatter/logo-uc-gold.pdf  used on input line 15.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-<frontmatter/logo-dei.pdf, id=211, 459.7175pt x 334.24875pt>
+<frontmatter/logo-dei.pdf, id=207, 459.7175pt x 334.24875pt>
 File: frontmatter/logo-dei.pdf Graphic file (type pdf)
 <use frontmatter/logo-dei.pdf>
 Package pdftex.def Info: frontmatter/logo-dei.pdf  used on input line 15.
@@ -1098,7 +1098,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [14]
 
-Package glossaries Warning: Empty glossary for \printnoidxglossary[type={main}]. Rerun may be required (or you may have forgotten to use commands like \gls) on input line 239.
+Package glossaries Warning: Empty glossary for \printnoidxglossary[type={main}]. Rerun may be required (or you may have forgotten to use commands like \gls) on input line 237.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1138,17 +1138,17 @@ Chapter 1.
 Chapter 2.
 [3]
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 11.40997pt on input line 55.
+(Font)              scaled to size 11.40997pt on input line 53.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 8.33606pt on input line 55.
+(Font)              scaled to size 8.33606pt on input line 53.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 6.25204pt on input line 55.
+(Font)              scaled to size 6.25204pt on input line 53.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 11.40997pt on input line 55.
+(Font)              scaled to size 11.40997pt on input line 53.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 8.33606pt on input line 55.
+(Font)              scaled to size 8.33606pt on input line 53.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 6.25204pt on input line 55.
+(Font)              scaled to size 6.25204pt on input line 53.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1160,10 +1160,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 [4
 
 ]
-<figures/scm-running-example.pdf, id=444, 238.83629pt x 146.32867pt>
+<figures/scm-running-example.pdf, id=446, 238.83629pt x 146.32867pt>
 File: figures/scm-running-example.pdf Graphic file (type pdf)
 <use figures/scm-running-example.pdf>
-Package pdftex.def Info: figures/scm-running-example.pdf  used on input line 173.
+Package pdftex.def Info: figures/scm-running-example.pdf  used on input line 171.
 (pdftex.def)             Requested size: 191.06927pt x 117.06308pt.
 
 
@@ -1174,16 +1174,20 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [5]
-<figures/intervention_on_X1-example.pdf, id=474, 238.83629pt x 146.32867pt>
+<figures/intervention_on_X1-example.pdf, id=476, 238.83629pt x 146.32867pt>
 File: figures/intervention_on_X1-example.pdf Graphic file (type pdf)
 <use figures/intervention_on_X1-example.pdf>
-Package pdftex.def Info: figures/intervention_on_X1-example.pdf  used on input line 208.
+Package pdftex.def Info: figures/intervention_on_X1-example.pdf  used on input line 206.
 (pdftex.def)             Requested size: 191.06927pt x 117.06308pt.
-<figures/intervention_on_X2.pdf, id=475, 238.83629pt x 146.12892pt>
+<figures/intervention_on_X2.pdf, id=477, 238.83629pt x 146.12892pt>
 File: figures/intervention_on_X2.pdf Graphic file (type pdf)
 <use figures/intervention_on_X2.pdf>
-Package pdftex.def Info: figures/intervention_on_X2.pdf  used on input line 215.
+Package pdftex.def Info: figures/intervention_on_X2.pdf  used on input line 213.
 (pdftex.def)             Requested size: 191.06927pt x 116.90329pt.
+
+Overfull \hbox (9.30743pt too wide) in paragraph at lines 244--246
+\T1/ppl/m/n/12 This sec-tion in-tro-duces coun-ter-fac-tual ex-pla-na-tions and al-go-rith-mic re-course: what
+ []
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1217,15 +1221,15 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [9]
-<figures/same-distribution-graph-a.pdf, id=618, 184.05263pt x 161.28957pt>
+<figures/same-distribution-graph-a.pdf, id=620, 184.05263pt x 161.28957pt>
 File: figures/same-distribution-graph-a.pdf Graphic file (type pdf)
 <use figures/same-distribution-graph-a.pdf>
-Package pdftex.def Info: figures/same-distribution-graph-a.pdf  used on input line 459.
+Package pdftex.def Info: figures/same-distribution-graph-a.pdf  used on input line 457.
 (pdftex.def)             Requested size: 147.2423pt x 129.03181pt.
-<figures/same-distribution-graph-b.pdf, id=619, 184.05263pt x 161.28957pt>
+<figures/same-distribution-graph-b.pdf, id=621, 184.05263pt x 161.28957pt>
 File: figures/same-distribution-graph-b.pdf Graphic file (type pdf)
 <use figures/same-distribution-graph-b.pdf>
-Package pdftex.def Info: figures/same-distribution-graph-b.pdf  used on input line 466.
+Package pdftex.def Info: figures/same-distribution-graph-b.pdf  used on input line 464.
 (pdftex.def)             Requested size: 147.2423pt x 129.03181pt.
 
 
@@ -1236,18 +1240,21 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [10 <./figures/same-distribution-graph-a.pdf> <./figures/same-distribution-graph-b.pdf>]
-<figures/path-specific-graph.pdf, id=705, 269.41354pt x 98.69371pt>
+<figures/path-specific-graph.pdf, id=702, 269.41354pt x 98.69371pt>
 File: figures/path-specific-graph.pdf Graphic file (type pdf)
 <use figures/path-specific-graph.pdf>
-Package pdftex.def Info: figures/path-specific-graph.pdf  used on input line 535.
+Package pdftex.def Info: figures/path-specific-graph.pdf  used on input line 533.
 (pdftex.def)             Requested size: 215.53111pt x 78.95506pt.
 
-Overfull \hbox (1.62805pt too wide) in paragraph at lines 546--550
-\T1/ppl/m/n/12 have been car-ried over to re-course, where the quan-tity com-pared be-tween groups,
- []
 
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-Overfull \hbox (0.28476pt too wide) in paragraph at lines 564--571
+[11]
+Overfull \hbox (0.28476pt too wide) in paragraph at lines 562--569
 \T1/ppl/m/n/12 When the data changes in be-tween, a model that was ac-cu-rate when it was trained
  []
 
@@ -1258,16 +1265,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[11]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
 [12 <./figures/path-specific-graph.pdf>]
-Overfull \hbox (2.69604pt too wide) in paragraph at lines 629--637
+Overfull \hbox (2.69604pt too wide) in paragraph at lines 627--635
 \T1/ppl/m/n/12 mech-a-nism per vari-able (Equa-tion []2.2[]), and by the prin-ci-ple of in-de-pen-dent mech-
  []
 
@@ -1279,13 +1278,17 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [13]
-<figures/kan-diagram.pdf, id=821, 318.46178pt x 140.48083pt>
+Overfull \hbox (2.03645pt too wide) in paragraph at lines 661--664
+\T1/ppl/m/n/12 whose de-sign fol-lows a the-o-rem of Kol-mogorov and Arnold. This sec-tion presents
+ []
+
+<figures/kan-diagram.pdf, id=817, 318.46178pt x 140.48083pt>
 File: figures/kan-diagram.pdf Graphic file (type pdf)
 <use figures/kan-diagram.pdf>
-Package pdftex.def Info: figures/kan-diagram.pdf  used on input line 699.
+Package pdftex.def Info: figures/kan-diagram.pdf  used on input line 697.
 (pdftex.def)             Requested size: 254.76974pt x 112.38481pt.
 
-Overfull \hbox (1.03978pt too wide) in paragraph at lines 706--708
+Overfull \hbox (1.03978pt too wide) in paragraph at lines 704--706
 [] []\T1/ppl/b/n/12 The curves.[] \T1/ppl/m/n/12 Each curve is de-scribed by a fi-nite set of num-bers, which are learned
  []
 
@@ -1296,27 +1299,23 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[14 <./figures/kan-diagram.pdf>]
-<figures/bezier-a.pdf, id=855, 190.70447pt x 140.50793pt>
+[14]
+<figures/bezier-a.pdf, id=838, 190.70447pt x 140.50793pt>
 File: figures/bezier-a.pdf Graphic file (type pdf)
 <use figures/bezier-a.pdf>
-Package pdftex.def Info: figures/bezier-a.pdf  used on input line 729.
+Package pdftex.def Info: figures/bezier-a.pdf  used on input line 727.
 (pdftex.def)             Requested size: 152.56377pt x 112.4065pt.
-<figures/bezier-b.pdf, id=856, 195.58871pt x 138.2786pt>
+<figures/bezier-b.pdf, id=839, 195.58871pt x 138.2786pt>
 File: figures/bezier-b.pdf Graphic file (type pdf)
 <use figures/bezier-b.pdf>
-Package pdftex.def Info: figures/bezier-b.pdf  used on input line 736.
+Package pdftex.def Info: figures/bezier-b.pdf  used on input line 734.
 (pdftex.def)             Requested size: 156.47118pt x 110.62302pt.
-<figures/bspline-pieces.pdf, id=866, 276.59035pt x 172.44626pt>
+<figures/bspline-pieces.pdf, id=849, 276.59035pt x 172.44626pt>
 File: figures/bspline-pieces.pdf Graphic file (type pdf)
 <use figures/bspline-pieces.pdf>
-Package pdftex.def Info: figures/bspline-pieces.pdf  used on input line 759.
+Package pdftex.def Info: figures/bspline-pieces.pdf  used on input line 757.
 (pdftex.def)             Requested size: 221.27257pt x 137.95717pt.
 ) (./text/3-literature-review.tex
-Overfull \hbox (45.09142pt too wide) in paragraph at lines 3--12
-\T1/ppl/m/n/12 to read-able rep-re-sen-ta-tions of struc-tural equa-tions, in-clud-ing those based on Kolmogorov-
- []
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1324,11 +1323,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[15 <./figures/bezier-a.pdf> <./figures/bezier-b.pdf>]
-Overfull \hbox (0.23637pt too wide) in paragraph at lines 15--23
-\T1/ppl/m/n/12 ods, fo-cus-ing on which strate-gies are used to find valid coun-ter-fac-tu-als and which
- []
-
+[15 <./figures/kan-diagram.pdf> <./figures/bezier-a.pdf> <./figures/bezier-b.pdf>]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1337,14 +1332,15 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [16 <./figures/bspline-pieces.pdf>]
+Chapter 3.
 
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+Overfull \hbox (0.23637pt too wide) in paragraph at lines 15--23
+\T1/ppl/m/n/12 ods, fo-cus-ing on which strate-gies are used to find valid coun-ter-fac-tu-als and which
+ []
 
-[17]
+[17
+
+]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1385,6 +1381,14 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [22]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[23]
 Overfull \hbox (6.87244pt too wide) in paragraph at lines 291--321
 \T1/ppl/m/n/12 The works above mea-sure fair-ness at one mo-ment. The fol-low-ing ones ask whether
  []
@@ -1396,7 +1400,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[23]
+[24]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1404,7 +1408,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[24]
+[25]
 LaTeX Font Info:    Trying to load font information for TS1+ppl on input line 525.
  (/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/tex/latex/psnfss/ts1ppl.fd
 File: ts1ppl.fd 2001/06/04 font definitions for TS1/ppl.
@@ -1416,7 +1420,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[25]
+[26]
 Overfull \hbox (0.11693pt too wide) in paragraph at lines 533--534
 []\T1/ppl/m/n/12 If nei-ther mech-a-nism changes, these nonstationarity-based cri-te-ria can-
  []
@@ -1428,7 +1432,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[26]
+[27]
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
 (Font)              scaled to size 10.42007pt on input line 698.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
@@ -1445,7 +1449,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[27]
+[28]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1453,17 +1457,17 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[28]
-Chapter 3.
-) (./text/5-conclusion.tex [29
-
-] [30
+[29] [30
 
 ]
 Chapter 4.
-) [31] [32
+) (./text/5-conclusion.tex [31] [32
 
-] (./main.bbl [33
+]
+Chapter 5.
+) [33] [34
+
+] (./main.bbl [35
 
 ]
 
@@ -1473,7 +1477,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[34{/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
+[36{/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1481,7 +1485,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[35]
+[37]
 Underfull \hbox (badness 3536) in paragraph at lines 208--211
 \T1/ppl/m/n/12 straints in coun-ter-fac-tual ex-pla-na-tions for ma-chine learn-ing clas-si-fiers.
  []
@@ -1513,7 +1517,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[36]
+[38]
 Underfull \hbox (badness 1460) in paragraph at lines 321--327
 \T1/ppl/m/n/12 by weight-ing the log-likelihood func-tion.  \T1/ppl/m/it/12 Jour-nal of Sta-tis-ti-cal Plan-ning
  []
@@ -1530,7 +1534,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[37])
+[39])
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1538,18 +1542,18 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[38] [39
+[40] [41
 
 
-] [40] (./text/9-appendices.tex
+] [42] (./text/9-appendices.tex
 Appendix A.
-[41
+[43
 
-] [42
+] [44
 
 ]
 Appendix B.
-) [43
+) [45
 
 ] (./main.aux)
  ***********
@@ -1557,21 +1561,21 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: AD932C889F4FA2641045DAA438204D52;9458.
+(rerunfilecheck)             Checksum: C8D6BF0BEEE7228527DDEF5884622B8E;9062.
  ) 
 Here is how much of TeX's memory you used:
- 34774 strings out of 467525
- 687642 string characters out of 5407384
- 1196642 words of memory out of 5000000
- 62776 multiletter control sequences out of 15000+600000
+ 34769 strings out of 467525
+ 687248 string characters out of 5407384
+ 1196360 words of memory out of 5000000
+ 62770 multiletter control sequences out of 15000+600000
  710955 words of font info for 225 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  99i,16n,131p,2553b,713s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/mathpazo/fplmbi.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/mathpazo/fplmr.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/mathpazo/fplmri.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/public/cm-super/sftt1200.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on main.pdf (63 pages, 708682 bytes).
+Output written on main.pdf (65 pages, 712045 bytes).
 PDF statistics:
- 1344 PDF objects out of 1440 (max. 8388607)
- 1184 compressed objects within 12 object streams
- 229 named destinations out of 1000 (max. 500000)
- 449 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1348 PDF objects out of 1440 (max. 8388607)
+ 1186 compressed objects within 12 object streams
+ 230 named destinations out of 1000 (max. 500000)
+ 441 words of extra memory for PDF output out of 10000 (max. 10000000)
 

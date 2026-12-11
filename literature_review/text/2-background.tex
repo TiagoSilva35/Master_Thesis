@@ -1,20 +1,18 @@
-% State of the Art, part 1 of 2: the chapter opening and the Background Knowledge section.
-% The chapter continues in text/3-literature-review.tex (the Literature Review section).
-\chapter{State of the Art}
-\label{chap:state-of-the-art}
+% Background Knowledge chapter. The Literature Review follows as its own chapter, in
+% text/3-literature-review.tex.
+\chapter{Background Knowledge}
 \label{chap:background}
 
-% CHAPTER INTRO (to write): one paragraph saying that Section~\ref{sec:background} introduces the
-% concepts the rest of the document relies on, and Section~\ref{sec:literature-review} reviews the
-% work this thesis builds on and ends with a comparison of that work (Section~\ref{sec:lr-gaps}).
+This chapter introduces the concepts that the rest of the document relies on.
+Section~\ref{sec:bg-notation} fixes the notation. Section~\ref{sec:bg-scm} introduces structural
+causal models and interventions, together with a running example of a loan decision to which later
+sections return. Section~\ref{sec:bg-recourse} defines counterfactual explanations and algorithmic
+recourse, and Section~\ref{sec:bg-fairness} presents statistical and causal notions of fairness.
+Section~\ref{sec:bg-drift} describes concept drift and what it means for a causal model, and
+Section~\ref{sec:bg-kan} presents Kolmogorov--Arnold Networks and the spline curves they are built
+from. Chapter~\ref{chap:literature-review} then reviews the work that builds on these concepts.
 
-\section{Background Knowledge}
-\label{sec:background}
-
-% SECTION INTRO (to write): what a reader needs before the literature review: recourse, causal
-% models, fairness, drift, and the spline machinery behind the proposed causal KAN.
-
-\subsection{Notation}
+\section{Notation}
 \label{sec:bg-notation}
 
 % KEEP UP TO DATE. The table lists every symbol used in two or more sections, including
@@ -28,7 +26,7 @@
 % vonkugelgen2022fairness), with \mathtt{F} for their \texttt{F}. Differences from kairos and
 % the Friday slides: the constant c_j is alpha_j here (c is the cost), the surface psi_abj is
 % psi_klj (a is a value of A), and the spline heights h_k are beta_m (h is the classifier).
-This subsection fixes the notation used in the rest of the document. Uppercase italic letters
+This section fixes the notation used in the rest of the document. Uppercase italic letters
 denote random variables, such as a feature $X_j$, the outcome $Y$ or the protected attribute $A$,
 and the corresponding lowercase letters denote the values they take ($x_j$, $y$, $a$). Bold letters
 denote vectors or sets of variables: $\mathbf{X} = (X_1, \dots, X_d)$ collects the $d$ features and
@@ -99,13 +97,13 @@ $\sigma_j^2$ & noise variance of $X_j$ & \ref{chap:proposed-approach} \\ % plann
 \label{tab:bg-notation}
 \end{table}
 
-\subsection{Structural Causal Models and Interventions}
+\section{Structural Causal Models and Interventions}
 \label{sec:bg-scm}
 
 Recourse asks what would happen to a person's decision if they acted, and counterfactual fairness
 asks what the decision would have been had a protected attribute been different. Both are, inevitably, causal
 questions, and this thesis answers them with structural causal models (SCMs)
-\cite{pearl2009causality, peters2017elements}. This subsection introduces SCMs and interventions;
+\cite{pearl2009causality, peters2017elements}. This section introduces SCMs and interventions;
 counterfactuals computed from an SCM follow in Section~\ref{sec:bg-recourse}, where they are first
 needed.
 
@@ -225,7 +223,7 @@ on the features they can change \cite{karimi2021algorithmic}.
 \end{figure}
 
 
-\subsection{Counterfactual Explanations and Algorithmic Recourse}
+\section{Counterfactual Explanations and Algorithmic Recourse}
 \label{sec:bg-recourse}
 
 % TO WRITE: what a counterfactual explanation is, what recourse adds (actions a person can take),
@@ -243,7 +241,7 @@ on the features they can change \cite{karimi2021algorithmic}.
 % - Venkatasubramanian & Alfano (2020), The Philosophical Basis of Algorithmic Recourse
 %   (venkatasubramanian2020philosophical, in references.bib): why recourse matters, a short
 %   normative grounding for the motivation.
-This subsection introduces counterfactual explanations and algorithmic recourse: what they are,
+This section introduces counterfactual explanations and algorithmic recourse: what they are,
 what they are used for and why they matter.
 
 % Sources: Karimi et al. (2022), arXiv:2010.04050, Sec. 2.1 (definitions, Ustun et al. among them,
@@ -394,7 +392,7 @@ along with it, whereas the explanation asked for a rise of $1$.
 
 
 
-\subsection{Fairness: Statistical and Causal Notions}
+\section{Fairness: Statistical and Causal Notions}
 \label{sec:bg-fairness}
 
 % Sources: Mitchell et al. (2021), Sec. 1 (checked in arXiv:1811.07867v3, p. 1; check the wording
@@ -422,7 +420,7 @@ decisions must also be fair to the people they affect.~\citet{mitchell2021algori
 model is now commonly called biased when its predictive performance unjustifiably differs 
 along social axes such as race, gender and class, and describe
 uncovering and rectifying such biases as the motivation of the field of fairness in machine
-learning. This subsection presents the two families of fairness criteria that the rest of the
+learning. This section presents the two families of fairness criteria that the rest of the
 thesis relies on: statistical criteria, which compare groups of people, and causal criteria, which
 ask what the decision would have been had the protected attribute been different.
 
@@ -548,7 +546,7 @@ they have been carried over to recourse, where the quantity compared between gro
 person and their counterfactual twin, is the cost of the action needed to change the decision
 \cite{vonkugelgen2022fairness}.
 
-\subsection{Concept Drift and Distribution Shift}
+\section{Concept Drift and Distribution Shift}
 \label{sec:bg-drift}
 
 % Sources: Gama et al. (2014), abstract (drift as a change in the relation between inputs and
@@ -650,7 +648,7 @@ and~\ref{sec:lr-change-location}.
 % Plan B2: the second reference was added because "Learning Causal Structure from Change" moved to
 % the new subsection Locating and Explaining Change.
 
-\subsection{Kolmogorov--Arnold Networks}
+\section{Kolmogorov--Arnold Networks}
 \label{sec:bg-kan}
 
 % Sources: Kolmogorov (1957), Doklady Akademii Nauk SSSR 114(5):953-956, and Arnold (1957),
@@ -661,7 +659,7 @@ and~\ref{sec:lr-change-location}.
 % al. write the inner functions as phi_{q,p}; here the first index is the input. de Boor (2001):
 % B-splines. Noorizadegan et al. (2026), Sec. 6: B-spline, Chebyshev and other bases.
 Kolmogorov--Arnold Networks (KANs) \cite{liu2025kan} are neural networks whose design follows a
-theorem of Kolmogorov and Arnold. This subsection presents the theorem, the structure of a KAN and
+theorem of Kolmogorov and Arnold. This section presents the theorem, the structure of a KAN and
 the curves it is made of.
 
 \paragraph{The representation theorem.}

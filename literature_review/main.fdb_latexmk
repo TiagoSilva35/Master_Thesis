@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex main"] 1796392618.19934 "main.aux" "main.bbl" "main" 1796407410.73331 0
+["bibtex main"] 1797012808.90064 "main.aux" "main.bbl" "main" 1797012946.03503 0
   "./references.bib" 1796392618.54385 35364 090d1af37cfa567455ae171e36e812c3 ""
   "/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1772380719 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "main.aux" 1796407410.59979 30219 49cf2420b7f24db4b56ab6f0c554c8a4 "pdflatex"
+  "main.aux" 1797012945.89944 29554 ce52de1479c58f208c294b5293f36e62 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1796407409.84031 "/Users/tiagosilva/Documents/Master_Thesis/literature_review/main.tex" "main.pdf" "main" 1796407410.73344 0
-  "/Users/tiagosilva/Documents/Master_Thesis/literature_review/main.tex" 1795973652.00329 8831 455e18089e6090ef60e72fdc0802cddc ""
+["pdflatex"] 1797012945.09582 "/Users/tiagosilva/Documents/Master_Thesis/literature_review/main.tex" "main.pdf" "main" 1797012946.03516 0
+  "/Users/tiagosilva/Documents/Master_Thesis/literature_review/main.tex" 1797012944.88821 8762 a4f93ed57564f601a824a4d1348ba798 ""
   "/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/enc/dvips/base/8r.enc" 1772380719 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1772380719 2971 def0b6c1f0b107b3b936def894055589 ""
   "/opt/homebrew/Cellar/texlive/20260301_3/share/texmf-dist/fonts/map/fontname/texfonts.map" 1772380719 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -281,16 +281,16 @@
   "frontmatter/8-acronyms.tex" 1793374913.48639 165 7c6aaa822be3330725f9f31227682480 ""
   "frontmatter/logo-dei.pdf" 1793374913.48692 129612 f4fadf1f3f5b5157bd8d87ed9aefb3d8 ""
   "frontmatter/logo-uc-gold.pdf" 1793374913.48709 207731 b11783984561a8ee3a2a9dfb6c3d7fd9 ""
-  "main.aux" 1796407410.59979 30219 49cf2420b7f24db4b56ab6f0c554c8a4 "pdflatex"
-  "main.bbl" 1796392618.24608 23540 620b6e9dc3f7710e4dbf16b0e0db22b3 "bibtex main"
-  "main.lof" 1796407410.60183 951 dcb7429887c59eb4dcc11fa0786dedcf "pdflatex"
-  "main.lot" 1796407410.60185 456 13988c83c629c681b0c04c702c8889f1 "pdflatex"
-  "main.out" 1796407410.60165 9458 ad932c889f4fa2641045daa438204d52 "pdflatex"
-  "main.tex" 1795973652.00329 8831 455e18089e6090ef60e72fdc0802cddc ""
-  "main.toc" 1796407410.6018 5701 37a71a8976a63df34908baa294bfa62c "pdflatex"
+  "main.aux" 1797012945.89944 29554 ce52de1479c58f208c294b5293f36e62 "pdflatex"
+  "main.bbl" 1797012808.9422 23540 620b6e9dc3f7710e4dbf16b0e0db22b3 "bibtex main"
+  "main.lof" 1797012945.90142 971 934e41944d12b5bfccbe6fb67c1859aa "pdflatex"
+  "main.lot" 1797012945.90144 476 f3e42d422988d02daf59d44b0f7f1602 "pdflatex"
+  "main.out" 1797012945.90122 9062 c8d6bf0beee7228527ddef5884622b8e "pdflatex"
+  "main.tex" 1797012944.88821 8762 a4f93ed57564f601a824a4d1348ba798 ""
+  "main.toc" 1797012945.90139 5341 e8607b734a279009874d35cb373f7125 "pdflatex"
   "text/1-introduction.tex" 1795969267.18687 1987 d2e52bf266e6400feb60942915f46dc3 ""
-  "text/2-background.tex" 1795969608.67212 50930 29bbc7c973750faced874021de9bb72d ""
-  "text/3-literature-review.tex" 1796407409.64493 66178 9a6389b82d22e7e22395d104c40fd096 ""
+  "text/2-background.tex" 1797012863.18672 51036 4dda2998e0bbec8280141305a42e9d21 ""
+  "text/3-literature-review.tex" 1797012770.4751 66105 490f59e79cda0bbe3c6790be8e3a654b ""
   "text/4-proposed-approach.tex" 1793374913.49204 1362 487f955f0d97ee27d7edede0ccf22a57 ""
   "text/5-conclusion.tex" 1793374913.49211 359 af4365ed5388152d82bcc0313fc61cd0 ""
   "text/9-appendices.tex" 1793374913.49217 718 7f0c31c971d0535fbd9bfcec8811e2b6 ""

@@ -1,6 +1,6 @@
-\section{Literature Review}
-\label{sec:literature-review}
-This section reviews the work on which a causal, fair and drift-aware recourse method can build.
+\chapter{Literature Review}
+\label{chap:literature-review}
+This chapter reviews the work on which a causal, fair and drift-aware recourse method can build.
 Section~\ref{sec:lr-cf-search} covers how counterfactuals are searched for, and
 Section~\ref{sec:lr-plausibility} how they are kept plausible and causally consistent.
 Section~\ref{sec:lr-fair-recourse} asks whether recourse is fair, and Section~\ref{sec:lr-drift}
@@ -10,7 +10,7 @@ Section~\ref{sec:lr-readable-models} to readable representations of structural e
 those based on Kolmogorov-Arnold Networks (KANs). Finally, Section~\ref{sec:lr-gaps} compares the
 reviewed works and identifies the research gaps.
 
-\subsection{Counterfactual Search Methods}
+\section{Counterfactual Search Methods}
 \label{sec:lr-cf-search}
 In this section, we analyse the current landscape of counterfactual search methods, focusing on
 which strategies are used to find valid counterfactuals and which trade-offs they make between
@@ -21,7 +21,7 @@ exact solver-based methods, gradient-based methods, and evolutionary and surroga
 counterfactual explanation methods on the same datasets, models and evaluation measures. To our knowledge
 it is the most complete, widely accepted reference for comparing the methods bellow.
 
-\subsubsection{Exact Solver-Based Methods}
+\subsection{Exact Solver-Based Methods}
 \label{subsec:lr-solver-search}
 \citet{russell2019efficient} proposes a mixed-integer programming approach to generating
 counterfactual explanations for linear classifiers, including logistic regression, linear regression
@@ -54,7 +54,7 @@ not be feasible for all types of models, especially complex ones. Once again, th
 causal relationships between features, and it can be computationally expensive because its running
 time depends directly on the solver: under five seconds for logistic regression, but between one
 minute and three hours for a multilayer perceptron.
-\subsubsection{Gradient-Based Methods}
+\subsection{Gradient-Based Methods}
 \label{subsec:lr-gradient-search}
 \citet{vanlooveren2020interpretable} use class prototypes to guide the counterfactual search. A term
 added to the loss function encourages the counterfactual to be close to the prototype of the desired
@@ -76,7 +76,7 @@ candidates jointly. The framework is evaluated on the COMPAS, Adult-Income, Germ
 Club datasets. Its limitations are that it assumes a differentiable model, and that it varies
 features independently, which can produce causally infeasible counterfactuals; causal constraints are
 only used to filter these out afterwards.
-\subsubsection{Evolutionary and Surrogate-Based Methods}
+\subsection{Evolutionary and Surrogate-Based Methods}
 \label{subsec:lr-heuristic-search}
 \citet{white2019measurable} introduce CLEAR and a definition of the fidelity of local explanation models
 to the underlying classifier, based on distances to a decision boundary. The method generates
@@ -97,14 +97,14 @@ consistency, and can be computationally expensive due to the nature of evolution
 None of these search methods models the causal effects of an action, or asks whether the
 recommendation stays valid once the world changes.
 
-\subsection{Plausibility and Causal Consistency}
+\section{Plausibility and Causal Consistency}
 \label{sec:lr-plausibility}
 A counterfactual that is close to the original instance is not necessarily one that a person can reach.
 This section reviews two responses to that problem, keeping counterfactuals on the data manifold, and
 explicitly modelling the causal relationships between features, and what happens when that causal model is 
 uncertain.
 
-\subsubsection{Data-Manifold Methods}
+\subsection{Data-Manifold Methods}
 \label{subsec:lr-data-manifold}
 \citet{pawelczyk2020learning} propose C-CHVAE, which searches for counterfactuals in the latent
 space of a variational autoencoder trained on the data, so that no hand-made distance between
@@ -172,7 +172,7 @@ causal structure: there, its counterfactuals almost never respect the causal con
 of 0.02, against 0.45 for REVISE).
 % Table row (added, commented): Rec. ✓, rest blank. (✓) under Causal would also be
 
-\subsubsection{Causal Constraints and Recourse as Interventions}
+\subsection{Causal Constraints and Recourse as Interventions}
 \label{subsec:lr-causal-recourse}
 % Suggested reading: Lash et al. (2018), Prophit (lash2018prophit, already in references.bib): an
 % early causal take on inverse classification with continuous treatments, before Mahajan et al.
@@ -226,7 +226,7 @@ ensures that the average effect of the action is positive for a group of people,
 a given individual. The authors treat the classifier as given, and they point to fair decision making
 with a classifier that evolves over time as an important direction for future research.
 
-\subsubsection{Recourse Under Causal Uncertainty}
+\subsection{Recourse Under Causal Uncertainty}
 \label{subsec:lr-causal-uncertainty}
 A second kind of uncertainty concerns the person's own features rather than the causal model.
 \citet{dominguez2022adversarial} formulate adversarially robust causal recourse, which must
@@ -241,7 +241,7 @@ features, not to the causal model.
 % Even the causal methods assume one fixed SCM: none asks what happens to recourse when its
 % mechanisms change.
 
-\subsection{Fairness of Recourse}
+\section{Fairness of Recourse}
 \label{sec:lr-fair-recourse}
 Even when recourse is valid, it may be harder for some people to achieve than for others. This section
 reviews how that inequality has been measured, first through distance-based audits, then through causal
@@ -286,7 +286,7 @@ each training sample by its burden. On Adult, German Credit and Give Me Some Cre
 the burden of the worst-off group without reducing overall accuracy. However, this reduction is
 shown empirically (convergence is left open), no causal model is used, and the authors leave
 model updates and dataset shift to future work.
-\subsubsection{Fairness Over Time and Under Shift}
+\subsection{Fairness Over Time and Under Shift}
 \label{sec:lr-fairness-shift}
 The works above measure fairness at one moment. The following ones ask whether it lasts as people act 
 and as the population changes.
@@ -319,14 +319,14 @@ worst-case optimality for specific fairness definitions (demographic parity, tru
 equality and true negative rate equality).
 None of these works asks whether recourse stays fair when the causal mechanisms themselves change.
 
-\subsection{Recourse in a Changing World}
+\section{Recourse in a Changing World}
 \label{sec:lr-drift}
 Most of the works above assume that the model, the population and the causal mechanisms stay fixed. This
 section relaxes that assumption in two steps: the world changes and invalidates recourse, and recourse itself
 causes change. How causal structure can be learned from change, and how the changed mechanism can be
 located, is the subject of Section~\ref{sec:lr-change-location}.
 
-\subsubsection{Recourse That Breaks Over Time}
+\subsection{Recourse That Breaks Over Time}
 \label{subsec:lr-changing-world}
 The closest work to this thesis is \citet{de2025time}, where the authors
 treat the world as a causal process that changes over time, rather than treating the model as the only
@@ -355,7 +355,7 @@ probability that recourse is invalidated by a model update, and show a trade-off
 recourse cost. Experiments on temporal, geospatial and data-correction shifts confirm that invalidation happens
 in practice, and that causally generated recourse is not immune to it. The work offers no solution, however,
 and its theory covers only sparse counterfactual recourse.
-\subsubsection{Recourse That Causes Its Own Drift}
+\subsection{Recourse That Causes Its Own Drift}
 \label{subsec:lr-recourse-drift}
 % \citet{perdomo2020performative} introduce performative prediction, in which a prediction changes
 % the data it is meant to predict: a bank that judges an applicant likely to default may charge a
@@ -388,7 +388,7 @@ feature space by favouring people from less crowded regions, and the latter redu
 Here, there is no causal model, and the theory focuses on logistic regression in a saturated system. In both
 papers, drift comes from recourse and not from the outside world.
 
-\subsection{Locating and Explaining Change}
+\section{Locating and Explaining Change}
 \label{sec:lr-change-location}
 % B1 (plan): a new subsection grouping four sub-subsections, ordered from general to specific.
 % DRAFT (B5, framing sentences):
@@ -397,7 +397,7 @@ papers, drift comes from recourse and not from the outside world.
 % explain drift in the data, methods that attribute a change to individual causal mechanisms, and
 % methods that learn causal structure from change, first in batch and then from a data stream.
 
-\subsubsection{Detecting and Explaining Drift}
+\subsection{Detecting and Explaining Drift}
 \label{sec:lr-drift-explanation}
 % B2 (plan): was the blank subsection "Detecting and Explaining Concept Drift" (same label, so its
 % \ref in the Background still works).
@@ -450,7 +450,7 @@ papers, drift comes from recourse and not from the outside world.
 % mechanisms.
 % Table row (if added): Time (✓), Loc. (✓) (features, not mechanisms), rest blank.
 
-\subsubsection{Attributing Change to Mechanisms}
+\subsection{Attributing Change to Mechanisms}
 \label{subsec:lr-change-attribution}
 % TO WRITE (new, plan C7, must): the nearest prior work to "which edge changed".
 %
@@ -487,7 +487,7 @@ papers, drift comes from recourse and not from the outside world.
 % names variables whose mechanisms change (the children of time), so Loc. (✓) in the table is
 % right: nodes, not edges.
 
-\subsubsection{Learning Causal Structure from Change}
+\subsection{Learning Causal Structure from Change}
 \label{subsec:lr-learning-causal-structure}
 % B2 (plan): moved here from the drift subsection; text unchanged except A6 and A9.
 % Suggested reading:
@@ -553,7 +553,7 @@ change with the time index, and \citet{perry2022causal} assume there are none (c
 sparse shift remains a hypothesis rather than an established fact, and neither work produces counterfactuals or
 recourse.
 
-\subsubsection{Tracking Causal Models Online}
+\subsection{Tracking Causal Models Online}
 \label{subsec:lr-online-causal}
 % B2 (plan): moved here from the drift subsection.
 % TO WRITE (blank): learning or updating causal structure and mechanisms from a data stream, which
@@ -599,7 +599,7 @@ recourse.
 % Optional: Song, Kolar & Xing (2009), time-varying dynamic Bayesian networks (not in
 % references-to-check.bib).
 
-\subsection{Readable Models}
+\section{Readable Models}
 \label{sec:lr-readable-models}
 % B4 (plan): a new subsection merging "Interpretable Additive Models with Interactions" and
 % "Readable Structural Equations".
@@ -608,7 +608,7 @@ recourse.
 % reviews models built to be read: additive models made of one-variable curves and a few pairwise
 % interactions, and KANs used as structural equations.
 
-\subsubsection{Additive Models with Interactions}
+\subsection{Additive Models with Interactions}
 \label{sec:lr-additive-interactions}
 % TO WRITE (blank): glass-box models built from one-variable curves plus a few pairwise
 % interactions; the proposed causal KAN's surfaces and screening come from this line of work.
@@ -634,11 +634,11 @@ recourse.
 % It is a predictive screen, not a statistical test, and has no causal meaning.
 % Optional: Nori et al. (2019), InterpretML (Explainable Boosting Machines), arXiv:1909.09223 (not in
 % references-to-check.bib).
-% SUGGESTION (C10): move the CAM paragraph (\citet{buhlmann2014cam}) from the next sub-subsection
+% SUGGESTION (C10): move the CAM paragraph (\citet{buhlmann2014cam}) from the next subsection
 % to here, as it is an additive model; then re-read the sentence "Nevertheless, none of these
-% works..." that ends the next sub-subsection.
+% works..." that ends the next subsection.
 
-\subsubsection{KANs as Structural Equations}
+\subsection{KANs as Structural Equations}
 \label{sec:lr-readable-structural-equations}
 % B4 (plan): was the subsection "Readable Structural Equations" (same label, so \refs still work).
 \citet{ma2025causal} propose Causal-KAN, which puts SCM functions into KANs and encodes causal direction through
@@ -682,7 +682,7 @@ such models are not closed under marginalisation, so a hidden variable can take 
 % with continual-learning strategies.
 
 Nevertheless, none of these works provides any connection to recourse, much less to drift and fairness.
-\subsection{Comparison and Research Gaps}
+\section{Comparison and Research Gaps}
 \label{sec:lr-gaps}
 % D2 (plan): rows regrouped to match the new subsections (Fonseca moved to the fairness-over-time
 % group). Rows for the new papers are commented out with suggested marks: uncomment a row when you
