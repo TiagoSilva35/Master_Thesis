@@ -1,0 +1,75 @@
+% PRISMA flow diagram for Section 3.1 (Review Methodology), in the style of Mangussi et al.
+% (arXiv 2607.21904, Fig. 1): main stages on the left, exclusions on the right, colour by stage.
+% Counts from source/main.py on the Scopus export of 16 Dec 2026. Keep them in sync with the text.
+% Screening (titles and abstracts, then full texts) was done before the review, but the full-text
+% count was not recorded, so both screening steps are reported as one stage: 2,779 - 40 = 2,739.
+% Compile on its own (pdflatex lr-prisma.tex); the thesis includes the PDF.
+\documentclass[12pt,border=10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{tikz}
+\usetikzlibrary{positioning, shadows, arrows.meta, calc}
+
+\definecolor{identification}{HTML}{FFF2CC}
+\definecolor{screening}{HTML}{F8CECC}
+\definecolor{included}{HTML}{D5E8D4}
+
+\begin{document}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\begin{tikzpicture}[
+    font=\small,
+    stage/.style={draw, minimum width=5.4cm, minimum height=1.3cm, align=center, text width=5cm,
+      double copy shadow={shadow xshift=-3pt, shadow yshift=3pt, draw, fill=white}},
+    side/.style={draw, fill=screening, align=left, text width=6.6cm, inner sep=5pt, anchor=west},
+    flow/.style={-{Stealth[length=2.5mm]}, thick},
+    aside/.style={-{Stealth[length=2mm]}, densely dotted, thick},
+    key/.style={draw, minimum width=0.35cm, minimum height=0.35cm},
+  ]
+
+  % Main stages (left column)
+  \node[stage, fill=identification] (identified) at (0, 0)
+    {Records identified\\in Scopus\\\textbf{n = 2,913}};
+  \node[stage, fill=screening] (screened) at (0, -3.8)
+    {Records screened by title,\\abstract and full text\\\textbf{n = 2,779}};
+  \node[stage, fill=included] (fromsearch) at (0, -8.8)
+    {Works included\\from the search\\\textbf{n = 40}};
+
+  % Other methods (right column, level with the works included from the search)
+  \node[stage, fill=identification] (other) at (7.0, -8.8)
+    {Works identified\\through other methods\\\textbf{n = 12}};
+
+  % Final set
+  \node[stage, fill=included] (included) at (3.5, -11.8)
+    {Works included in the review\\\textbf{n = 52}};
+
+  \draw[flow] (identified) -- (screened);
+  \draw[flow] (screened) -- (fromsearch);
+  \draw[flow] (fromsearch.south) |- ($(fromsearch.south)!0.5!(included.north)$) -| ([xshift=-1.2cm]included.north);
+  \draw[flow] (other.south) |- ($(other.south)!0.5!(included.north)$) -| ([xshift=1.2cm]included.north);
+
+  % Exclusions (right column)
+  \node[side] (removed) at (3.6, -2.2) {%
+    \textbf{Removed before screening (n = 134)}\\[2pt]
+    \textbullet~Duplicates (n = 26)\\
+    \textbullet~Ineligible document types: proceedings front matter, errata, retracted works (n = 82)\\
+    \textbullet~Not in English (n = 26)};
+  \node[side] (excluded1) at (3.6, -5.7) {%
+    \textbf{Excluded after screening (n = 2,739)}\\[2pt]
+    1.~Not about machine learning or statistical models\\
+    2.~No contribution to any topic of the review\\
+    3.~Superseded by a later version of the same work};
+
+  \draw[aside] (removed.west -| identified.south) -- (removed.west);
+  \draw[aside] (excluded1.west -| screened.south) -- (excluded1.west);
+
+  % Key (top right)
+  \node[anchor=west, font=\small\bfseries] (keytitle) at (3.6, 0.75) {Stages:};
+  \node[key, fill=identification, right=0.2cm of keytitle] (k1) {};
+  \node[right=0.05cm of k1] (t1) {Identification};
+  \node[key, fill=screening, right=0.25cm of t1] (k2) {};
+  \node[right=0.05cm of k2] {Screening};
+  \node[key, fill=included, below=0.3cm of k1] (k3) {};
+  \node[right=0.05cm of k3] {Included};
+\end{tikzpicture}
+\end{document}

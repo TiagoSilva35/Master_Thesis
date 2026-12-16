@@ -1,48 +1,164 @@
 \chapter{Introduction}
 \label{chap:introduction}
 
-% PLAN: write in W11 (4--10 Jan), ~5--7 pages. Opening paragraph: the work is
-% done in the scope of the MSc in Informatics Engineering (AI specialization)
-% at the University of Coimbra; say what this chapter covers.
+This dissertation is developed in the scope of the Master in Informatics Engineering, specialisation in
+Artificial Intelligence, at the Department of Informatics Engineering of the University of Coimbra. This
+chapter presents the context and motivation of the work and the research questions it addresses
+(Section~\ref{sec:intro-context}), the work plan for the two semesters (Section~\ref{sec:intro-workplan})
+and the main risks to that plan, together with how they will be mitigated
+(Section~\ref{sec:intro-risks}). It closes with the structure of the rest of the document.
 
 \section{Context and Motivation}
 \label{sec:intro-context}
 
-% - Automated decisions in high-stakes domains (credit, hiring, justice, health).
-% - Explaining a negative decision is not enough: people need actionable
-%   recourse \cite{wachter2017counterfactual, ustun2019actionable, karimi2022survey}.
-% - Recourse itself can be unfair: cost and feasibility differ across groups
-%   \cite{gupta2019equalizing, vonkugelgen2022fairness, barrainkua2026revisiting}.
-% - Interpretable-by-design models as an alternative to post-hoc explanation
-%   \cite{rudin2019stop}; KANs as a recent candidate \cite{liu2025kan}.
-% - Close with the problem statement in one or two sentences.
+Machine learning models are now deployed almost everywhere, including in domains where their decisions
+shape people's lives, such as approving a loan, shortlisting a candidate for a job or referring a
+patient for treatment. This raises the question of how a person who receives a negative decision can
+learn not only why it was made, but also what they could have done to obtain a different outcome.
+Counterfactual explanations answer this question by describing a small change to the person's features that would change the model's
+decision \citep{wachter2017counterfactual}, and algorithmic recourse further requires that this change
+be an action the person can actually carry out \citep{ustun2019actionable, karimi2022survey}.
 
-\section{Objectives and Research Questions}
-\label{sec:intro-objectives}
+The features of a person are not independent of each other. In a loan decision, for example, a higher
+income usually also leads to higher savings. An action computed as if each feature could be changed on
+its own may therefore cost more than necessary, or fail to have the intended effect, once its
+consequences reach the other features. \citet{karimi2021algorithmic} argued that recourse should be
+understood as an intervention on a structural causal model (SCM), and showed that acting on a
+counterfactual explanation is only guaranteed to work when the changed features affect no others.
+Moreover, a framework that is not fairness-aware may even recommend changing a sensitive attribute,
+such as sex or race, an action that is clearly infeasible.
 
-% - Main goal in one bold sentence (as in the example reports).
-% - RQ1--RQ4: draft in W1 with the supervisor; final wording comes from
-%   Section~\ref{sec:lr-gaps}.
-% - Expected contributions.
+Recourse is also not equally accessible to everyone: a classifier may demand larger changes from the
+members of one group than from those of another, a gap that can be measured and reduced during training
+\citep{gupta2019equalizing}. \citet{vonkugelgen2022fairness} showed that even a counterfactually fair
+classifier does not guarantee fair recourse, and that metrics blind to the causal relations between
+features misrepresent how unfair recourse is, so the fairness of recourse has to be assessed
+with the causal model.
 
-\section{Work Plan and Risk Analysis}
+Most of this work assumes that the world does not change. In practice it does: economic conditions
+alter how income relates to repayment, new policies come into force, and the population that applies
+evolves. A recourse recommendation is in effect a promise about the future, since the person acts on
+it and returns later expecting a favourable decision, and anything that shifts in between can break
+that promise. \citet{rawal2020algorithmic} showed, with a lower bound and experiments, that recourse
+can be invalidated when the model is updated after a shift in the data, and \citet{de2025time} showed
+that, when the world evolves as a causal process, the passage of time alone can invalidate recourse,
+even recourse designed to be robust. Whether recourse that was fair before a change in the causal
+mechanisms remains fair after it is, to the best of our knowledge, an open question: as
+Section~\ref{sec:lr-gaps} shows, no reviewed work keeps causal recourse valid as the world changes while
+also checking whether it stays fair.
+
+When recourse breaks or becomes unfair after a change, both the people affected and those who operate
+the system need to understand what changed. Explanations computed after the fact for a black-box model
+can be unreliable, and \citet{rudin2019stop} argues that high-stakes decisions should instead rely on
+models that are interpretable by design. Kolmogorov--Arnold Networks (KANs) \citep{liu2025kan} are a
+recent candidate for such a design: each connection in the network is a learnable one-dimensional curve
+that can be plotted and read. Used as the structural equations of a causal model, they turn each causal
+mechanism into a small set of curves \citep{ma2025causal, almodovar2026kolmogorov}. If such a model is
+kept up to date as the world changes, a change in a mechanism could then be seen as a curve that moved;
+no existing work has used them this way (Section~\ref{sec:lr-gaps}).
+
+To address some of these gaps in the literature, \textbf{the goal of this thesis is to develop a method that keeps causal algorithmic recourse valid over
+time and tracks its fairness, using a readable causal model to make the effect of each change
+understandable.} Two research questions guide the work:
+
+\begin{itemize}
+  \item[\textbf{RQ1}] How can recourse derived from a causal model be kept valid over time?
+  \item[\textbf{RQ2}] How do changes in the causal mechanisms affect the fairness of recourse, and how
+  can this effect be made understandable?
+\end{itemize}
+
+The expected contributions are: (i) a causal model whose structural equations are readable curves,
+which detects from a stream of data which of its mechanisms changed and updates only those; (ii) a
+recourse search, together with a recommendation store that rechecks the recommendations already given
+after each update and repairs them where needed; (iii) a fairness monitor that measures the gaps
+between groups in the cost and validity of recourse after each update and attributes changes in those
+gaps to the mechanisms that moved; and (iv) an evaluation, on simulated worlds whose true mechanisms
+are known and on benchmark causal models, of how changes in the mechanisms affect the validity and the
+fairness of recourse. Contributions (i) and (ii) address RQ1, (i) and (iii) address RQ2, and (iv)
+addresses both.
+
+\section{Work Plan}
 \label{sec:intro-workplan}
 
-\subsection{Work Plan}
-\label{subsec:intro-workplan}
+Figure~\ref{fig:intro-workplan} shows the work plan for the two semesters. The first semester was
+devoted to the study of the background concepts, the replication of relevant work and the literature
+review. A first
+prototype of a causal KAN that detects which of its mechanisms changed was then built and tested on
+simulated worlds, and its causal discovery was evaluated on a public benchmark. The design of the
+system presented in Chapter~\ref{chap:proposed-approach} was refined over several iterations, from the
+start of the prototype until the delivery of this report, informed by these results and by the gaps
+identified in the literature review. The report itself was written throughout the semester, alongside
+the rest of the work.
 
-% - First semester: what was actually done vs. what was planned
-%   (Gantt figure, planned vs. real bars, and a short note on deviations).
-% - Second semester (February--June 2027): Gantt figure + monthly bullets.
+% TODO: one or two sentences on deviations from the plan presented to the supervisors on 30 Oct 2026.
 
-\subsection{Risk Analysis and Mitigation}
-\label{subsec:intro-risks}
+The second semester follows the order in which the parts of the system depend on each other. The
+recourse search is built in February, the online learner that keeps the causal model up to date in
+March, and the recommendation store, which rechecks and repairs recommendations after each update,
+together with the fairness monitor, between late March and April. The experiments run in April and
+May, starting with those of RQ1 while the fairness monitor is being finished. As in the first semester,
+the thesis is written throughout, alongside the rest of the work.
 
-% Table: risk statement | strategy (mitigate / accept) | mitigation action.
-% Candidates: KAN training cost/instability; no ground-truth causal graph in
-% real data; conflicting fairness notions; being scooped by a new preprint.
+\begin{figure}[tbp]
+  \centering
+  \makebox[\textwidth][c]{\includegraphics{figures/work-plan.pdf}}
+  \caption[Work plan]{Work plan. Grey bars show the work of the first semester, done or being finished,
+  and white bars the work planned; diamonds mark the deliveries.}
+  \label{fig:intro-workplan}
+\end{figure}
 
-\section{Document Structure}
-\label{sec:intro-structure}
+\section{Risk Analysis}
+\label{sec:intro-risks}
 
-% One paragraph describing Chapters~\ref{chap:background}--\ref{chap:conclusion}.
+Table~\ref{tab:intro-risks} lists the main risks to the plan, how likely they are, how much they would
+affect the work and how they will be mitigated.
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X cc >{\raggedright\arraybackslash}X@{}}
+\toprule
+Risk & Likelihood & Impact & Mitigation \\
+\midrule
+The model reports changes in mechanisms that did not change, or misses real ones, so recommendations
+are repaired that did not need it, or broken ones are kept &
+Medium & High &
+Fix the false-alarm target before tuning and check it on separate development worlds; report false and
+missed detections on worlds whose true changes are known \\
+\addlinespace
+Many mechanisms change at once, so a change cannot be traced to a few of them &
+Medium & Medium &
+Fall back to refitting the whole model, and report the change as a broad one \\
+\addlinespace
+The evaluation rests on simulated data, since there is no public real-world data that follows
+recourse over time \citep{bell2025much} &
+High & Medium &
+Evaluate on simulated worlds with known mechanisms and on benchmark causal models; add a real case
+study only if time allows \\
+\addlinespace
+The causal graph is unknown in practice, and a discovered graph misses or reverses some arrows &
+High & Medium &
+Use the discovered graph as the main setting and the true graph as a control, to separate the errors
+of discovery from those of the method \\
+\addlinespace
+The online learner or the experiments take longer than planned &
+Medium & High &
+Measure the cost of each part as it is built, and keep the experiments within a fixed computing
+budget, cutting scenarios if needed \\
+\addlinespace
+New work published during the thesis overlaps with its contribution &
+Medium & Medium &
+Repeat the literature search before the final delivery and position the thesis against any new work \\
+\bottomrule
+\end{tabularx}
+\caption{Main risks to the work plan and their mitigation.}
+\label{tab:intro-risks}
+\end{table}
+
+The rest of this document is organised as follows: Chapter~\ref{chap:background} introduces the
+concepts the work relies on, namely structural causal models, counterfactual explanations and algorithmic
+recourse, fairness, concept drift and KANs. Chapter~\ref{chap:literature-review} describes how the
+related work was gathered, reviews it and identifies the research gaps.
+Chapter~\ref{chap:proposed-approach} formulates the problem and presents the proposed approach and the
+design of the experiments, and Chapter~\ref{chap:conclusion} summarises the work of the first semester
+and the next steps.

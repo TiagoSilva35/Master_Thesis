@@ -4,50 +4,50 @@ The top-level auxiliary file: main.aux
 The style file: plainnat.bst
 Database file #1: references.bib
 Warning--string name "june" is undefined
---line 251 of file references.bib
+--line 371 of file references.bib
 Warning--can't use both volume and number fields in barrainkua2026revisiting
 Warning--can't use both volume and number fields in chiappa2019path
 Warning--can't use both volume and number fields in liu2025understanding
 Warning--can't use both volume and number fields in nabi2018fair
-You've used 69 entries,
+You've used 86 entries,
             2773 wiz_defined-function locations,
-            988 strings with 19406 characters,
-and the built_in function-call counts, 39064 in all, are:
-= -- 3439
-> -- 2555
-< -- 50
-+ -- 860
-- -- 788
-* -- 3284
-:= -- 5815
-add.period$ -- 235
-call.type$ -- 69
-change.case$ -- 466
-chr.to.int$ -- 66
-cite$ -- 142
-duplicate$ -- 1720
-empty$ -- 2990
-format.name$ -- 863
-if$ -- 8322
+            1079 strings with 22981 characters,
+and the built_in function-call counts, 49210 in all, are:
+= -- 4368
+> -- 3170
+< -- 63
++ -- 1066
+- -- 977
+* -- 4123
+:= -- 7295
+add.period$ -- 294
+call.type$ -- 86
+change.case$ -- 579
+chr.to.int$ -- 83
+cite$ -- 176
+duplicate$ -- 2177
+empty$ -- 3784
+format.name$ -- 1073
+if$ -- 10518
 int.to.chr$ -- 4
 int.to.str$ -- 1
-missing$ -- 66
-newline$ -- 375
-num.names$ -- 278
-pop$ -- 990
+missing$ -- 83
+newline$ -- 463
+num.names$ -- 346
+pop$ -- 1220
 preamble$ -- 1
-purify$ -- 400
+purify$ -- 496
 quote$ -- 0
-skip$ -- 1429
+skip$ -- 1805
 stack$ -- 0
-substring$ -- 1451
-swap$ -- 359
-text.length$ -- 38
+substring$ -- 1932
+swap$ -- 464
+text.length$ -- 48
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 734
+type$ -- 921
 warning$ -- 4
-while$ -- 319
+while$ -- 405
 width$ -- 0
-write$ -- 951
+write$ -- 1185
 (There were 5 warnings)

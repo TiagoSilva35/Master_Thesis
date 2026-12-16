@@ -1,0 +1,91 @@
+% Decision tree for Section 3.7 (Comparison and Research Gaps). The questions follow the objectives of
+% this thesis and are answered from the columns of Table 3.1 (tab:lr-comparison): "yes" means the
+% column is addressed or partly addressed, except for the causal model, where only a causal graph or
+% SCM counts. The top branch asks the objectives one level at a time, so the depth of a node is how far
+% the research goes. No reviewed work answers yes from the fairness question on: those questions and
+% the thesis box are circled as the novelty region. Leaves are not aligned: each sits right after its
+% question, with its width set so that the right edges line up.
+% Sized for a portrait page: short questions (the column names of Table 3.1, spelled out in the
+% caption) keep the seven levels narrow enough to print at close to full size.
+% Numbers on the edges: how many works take each branch. Keep leaves and numbers in sync with the table.
+% Compile on its own (pdflatex lr-positioning.tex); the thesis includes the PDF.
+\documentclass[12pt,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage[edges]{forest}
+\usetikzlibrary{fit}
+\definecolor{accent}{HTML}{1F5A96}
+\newcommand{\fa}{\textsuperscript{\dag}}%  addresses fairness
+\newcommand{\on}{\textsuperscript{\ddag}}% learns online (fully or partly)
+\hyphenpenalty=10000\exhyphenpenalty=10000% keep author names whole
+\begin{document}
+\begin{forest}
+  for tree={
+    grow'=east,
+    forked edges,
+    draw, rounded corners=2pt, line width=0.5pt,
+    font=\small, anchor=west,
+    inner xsep=4pt, inner ysep=3pt,
+    l sep=6.5mm, s sep=2.2mm,
+    fork sep=1.5mm,
+    edge={line width=0.5pt, gray!70!black},
+  },
+  % question boxes are only as wide as their words (line breaks set by hand)
+  question/.style={fill=gray!10, align=center, font=\small\bfseries, inner xsep=3pt},
+  % leaves end near the same right edge: the closer to the root, the wider
+  leaf/.style={node options={text width=#1, align=left}, font=\small, draw=gray!60},
+  leaf/.default=60mm,
+  path/.style={edge={accent, line width=1.2pt}},
+  % the answer that leads to a node, written just above where its edge arrives
+  answer/.style={tikz+={\node[anchor=south east, font=\scriptsize\itshape, text=gray!40!black,
+    inner sep=1pt, align=right] at ([xshift=-1.5pt].west) {#1};}},
+  [Recourse?, question
+    [Causal\\model?, question, answer={yes\\32}, path
+      [Over\\time?, question, answer={yes\\7}, path
+        [Fairness?, question, answer={yes\\2}, path, name=fairness, s sep=7mm, calign=first
+          [Online?, question, answer={yes\\0}, path
+            [Locates\\change?, question, answer={yes\\0}, path
+              [{\textcolor{accent}{\textbf{This thesis}}\\[2pt]
+                \textbf{A}\enspace fairness\\
+                \textbf{B}\enspace online learning\\
+                \textbf{C}\enspace locates change},
+                align=left, name=novelty, draw=accent, line width=1.1pt, fill=accent!8,
+                answer={yes\\0}, path]
+            ]
+          ]
+          [{\textbf{Causal recourse over time:}~De~Toni~2025, K\"onig~2026}, leaf=80mm, answer={no\\2}]
+        ]
+        [{\textbf{Static causal recourse:}~Karimi~2020b, Karimi~2021, Dominguez-Olmedo~2022,
+          von~K\"ugelgen~2022\fa, Almod\'ovar~2026}, leaf=105mm, answer={no\\5}]
+      ]
+      [Over\\time?, question, answer={no\\25}
+        [{\textbf{Recourse over time, no causal model:}~Fonseca~2023, Bell~2025\fa,
+          G\"uldo\u{g}an~2023\fa, Liu~2025a\fa\on, Upadhyay~2021, Rawal~2020, Kostrzewa~2026\on},
+          leaf=105mm, answer={yes\\7}]
+        [{\textbf{Static recourse, no causal model:}~Russell~2019, Kanamori~2020, Karimi~2020a,
+          Van~Looveren~2020, Mothilal~2020, White~2019, Dandl~2020, Poyiadzi~2020, Olson~2021,
+          Pawelczyk~2020, Joshi~2019, Downs~2020, Lash~2018, Mahajan~2019, Sharma~2020\fa,
+          Gupta~2019\fa, Barrainkua~2026\fa, Valencia~2026}, leaf=105mm, answer={no\\18}]
+      ]
+    ]
+    [Causal\\model?, question, answer={no\\20}
+      [Locates\\change?, question, answer={yes\\10}
+        [{\textbf{Locates causal change:}~Huang~2020, Perry~2022, Budhathoki~2021, Komnick~2026,
+          Huang~2019\on}, leaf=100mm, answer={yes\\5}]
+        [{\textbf{Causal model, no location:}~Kummerfeld~2013\on, Miller~2020, Singh~2021\fa,
+          B\"uhlmann~2014, Ma~2025}, leaf=100mm, answer={no\\5}]
+      ]
+      [{\textbf{Neither recourse nor causal model:}~Hinder~2024, Hinder~2023\on, Webb~2018,
+        Kulinski~2020\on, Perdomo~2020\on, Liu~2018\fa, Lou~2012, Lou~2013, Agarwal~2021,
+        Priyadarshini~2026\fa}, leaf=123mm, answer={no\\10}]
+    ]
+  ]
+  % the novelty region: the objectives no reviewed work reaches
+  % it starts left of the "yes" label that leads into the fairness question
+  \coordinate (region start) at ([xshift=-6mm]fairness.west);
+  \node[draw=accent, densely dotted, line width=1pt, rounded corners=12pt, inner xsep=4pt,
+    inner ysep=4pt, fit=(region start)(fairness)(novelty)] (region) {};
+  \node[anchor=south west, font=\small\itshape, text=accent, inner sep=2pt]
+    at ([xshift=8pt]region.north west) {novelty region};
+\end{forest}
+\end{document}

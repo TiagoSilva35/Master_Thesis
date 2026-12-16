@@ -1,0 +1,50 @@
+% Work plan for Section 1.2 (Work Plan). Grey bars: first-semester work (done or being finished);
+% white bars: work planned for the second semester. Diamonds: deliveries (intermediate report on
+% 11 Jan 2027; thesis on 30 Jun 2027, not an official date). Writing runs through each semester.
+% Compile on its own (pdflatex work-plan.tex); the thesis includes the PDF.
+\documentclass[12pt,border={2pt 2pt 8pt 2pt}]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{pgfgantt}
+\begin{document}
+\begin{ganttchart}[
+    time slot format=isodate,
+    x unit=0.037cm,
+    y unit title=0.6cm,
+    y unit chart=0.6cm,
+    title/.append style={fill=gray!10, draw=gray!60},
+    title label font=\small,
+    hgrid={draw=gray!25},
+    vgrid=false,
+    bar label font=\small,
+    bar height=0.55,
+    bar/.append style={fill=white, draw=black},
+    group label font=\small\bfseries,
+    group/.append style={fill=black},
+    group peaks height=0.15,
+    group peaks tip position=0,
+    milestone label font=\small\itshape,
+    milestone/.append style={fill=black},
+    milestone height=0.55,
+    milestone left shift=-4,
+    milestone right shift=4,
+  ]{2026-09-01}{2027-07-15}
+  \gantttitlecalendar{year, month=shortname} \\
+  \ganttgroup{First semester}{2026-09-14}{2027-01-11} \\
+  \ganttbar[bar/.append style={fill=gray!50}]{Background study}{2026-09-14}{2026-10-25} \\
+  \ganttbar[bar/.append style={fill=gray!50}]{Replication of relevant work}{2026-09-14}{2026-11-01} \\
+  \ganttbar[bar/.append style={fill=gray!50}]{Literature review}{2026-10-26}{2026-12-20} \\
+  \ganttbar[bar/.append style={fill=gray!50}]{Causal KAN prototype}{2026-11-02}{2026-11-29} \\
+  \ganttbar[bar/.append style={fill=gray!50}]{Causal discovery benchmark}{2026-11-23}{2026-12-13} \\
+  \ganttbar[bar/.append style={fill=gray!50}]{System design}{2026-11-02}{2027-01-11} \\
+  \ganttbar[bar/.append style={fill=gray!50}]{Intermediate report}{2026-09-14}{2027-01-11} \\
+  \ganttmilestone{Report delivered}{2027-01-11} \\
+  \ganttgroup{Second semester}{2027-02-01}{2027-06-30} \\
+  \ganttbar{Recourse search}{2027-02-01}{2027-02-28} \\
+  \ganttbar{Online learner}{2027-03-01}{2027-03-31} \\
+  \ganttbar{Store and fairness monitor}{2027-03-22}{2027-04-30} \\
+  \ganttbar{Experiments}{2027-04-01}{2027-05-31} \\
+  \ganttbar{Thesis writing}{2027-02-01}{2027-06-30} \\
+  \ganttmilestone{Thesis delivered}{2027-06-30}
+\end{ganttchart}
+\end{document}
