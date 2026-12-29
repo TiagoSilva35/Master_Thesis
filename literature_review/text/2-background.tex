@@ -4,29 +4,20 @@
 \label{chap:background}
 
 This chapter introduces the concepts that the rest of the document relies on.
-Section~\ref{sec:bg-notation} fixes the notation. Section~\ref{sec:bg-scm} introduces structural
+Section~\ref{sec:bg-notation} fixes the mathematical notation of the problem. Section~\ref{sec:bg-scm} introduces structural
 causal models and interventions, together with a running example of a loan decision to which later
 sections return. Section~\ref{sec:bg-recourse} defines counterfactual explanations and algorithmic
 recourse, and Section~\ref{sec:bg-fairness} presents statistical and causal notions of fairness.
 Section~\ref{sec:bg-drift} describes concept drift and what it means for a causal model, and
 Section~\ref{sec:bg-kan} presents Kolmogorov--Arnold Networks and the spline curves they are built
-from. Chapter~\ref{chap:literature-review} then reviews the work that builds on these concepts.
+from.
 
-\section{Notation}
+\section{Mathematical Notation of the Addressed Problem}
 \label{sec:bg-notation}
 
-% KEEP UP TO DATE. The table lists every symbol used in two or more sections, including
-% Chapter~\ref{chap:proposed-approach}. Rows marked "% planned" belong to sections that are not
-% written yet: check them when writing that section, then delete the mark. Add a row whenever a
-% new symbol is shared between sections; symbols used in one place only stay out of the table.
-% Naming follows the recourse literature where possible. do(X_I = theta), with index set I and new
-% values theta, is from Karimi et al. (2020, karimi2020algorithmic). Careful: in Karimi et al.
-% (2022, karimi2022survey) theta_i is a shift added to x_i, not the new value. Counterfactuals
-% (x^F, u^F, x_{theta_I}(u^F) and the twin v_a(u^F)) follow von Kugelgen et al. (2022,
-% vonkugelgen2022fairness), with \mathtt{F} for their \texttt{F}. Differences from kairos and
-% the Friday slides: the constant c_j is alpha_j here (c is the cost), the surface psi_abj is
-% psi_klj (a is a value of A), and the spline heights h_k are beta_m (h is the classifier).
-This section fixes the notation used in the rest of the document. Uppercase italic letters
+This section fixes the mathematical notation of the problem addressed in this thesis: recourse
+computed from a causal model that changes over time, and its fairness across groups. The same notation
+is used in the rest of the document. Uppercase italic letters
 denote random variables, such as a feature $X_j$, the outcome $Y$ or the protected attribute $A$,
 and the corresponding lowercase letters denote the values they take ($x_j$, $y$, $a$). Bold letters
 denote vectors or sets of variables: $\mathbf{X} = (X_1, \dots, X_d)$ collects the $d$ features and
@@ -361,7 +352,7 @@ the person, a minimal consequential recommendation is the cheapest of them \cite
   h(\mathbf{x}_{\boldsymbol{\theta}_{\mathcal{I}}}(\mathbf{u}^{\mathtt{F}})) \neq h(\mathbf{x}^{\mathtt{F}}).
   \label{eq:bg-min-recourse}
 \end{equation}
-Because notation across papers differ, we will now attempt to clarify it. \citet{karimi2022survey} write the action as
+Because notation differs across research articles, we now clarify it. \citet{karimi2022survey} write the action as
 $a$, the set of feasible actions as $\mathcal{A}(\mathbf{x}^{\mathtt{F}})$, the counterfactual as
 $\mathbf{x}^{\mathtt{SCF}}(a; \mathbf{x}^{\mathtt{F}})$ and the cost as
 $\mathrm{cost}(a; \mathbf{x}^{\mathtt{F}})$, whereas \citet{vonkugelgen2022fairness} write the set
@@ -395,24 +386,6 @@ along with it, whereas the explanation asked for a rise of $1$.
 \section{Fairness: Statistical and Causal Notions}
 \label{sec:bg-fairness}
 
-% Sources: Mitchell et al. (2021), Sec. 1 (checked in arXiv:1811.07867v3, p. 1; check the wording
-% against the published version): "biased" and the motivation of the field.
-% Barocas, Hardt & Narayanan (2023), Ch. 3: independence, separation and sufficiency, their binary
-% forms and other names, Props. 2-4 (any two are incompatible when A and Y are dependent), and the
-% limits of observational criteria.
-% Hardt et al. (2016), Sec. 2: Def. 2.1 (equalized odds), Def. 2.2 (equal opportunity), and the
-% remark that equalized odds lets the decision depend on A only through Y.
-% Kilbertus et al. (2017), Sec. 1 (observational criteria; two scenarios of Hardt et al. with the
-% same joint distribution), Sec. 2 (Berkeley, resolving variable, Def. 1).
-% Kusner et al. (2017), Sec. 2.1 (Def. 1, fairness through unawareness, and its shortcoming),
-% Sec. 3 (Def. 5, counterfactual fairness; intuition from the abstract), Sec. 3.2 (Lemma 1).
-% von Kugelgen et al. (2022), Sec. 2: counterfactual fairness written with the twin v_a(u^F);
-% Defs. 3.1 and 3.2: group-level and individually fair causal recourse.
-% Nabi & Shpitser (2018), section "Formalizing Discrimination ..." (path-specific effects, which
-% paths depend on the domain, the fitness-test example) and the section that follows (the PSE is
-% kept within bounds (eps_l, eps_u) in a distribution close to the data distribution in KL).
-% Chiappa (2019), Sec. 1: counterfactual fairness treats the whole effect of A as unfair; Berkeley;
-% definition of path-specific counterfactual fairness.
 The widespread use of machine learning models in high-stakes domains, such as
 healthcare~\cite{shailaja2018machine} and hiring~\cite{raghavan2020mitigating}, where their outcomes
 directly affect people's lives means that predicting well is not enough: the

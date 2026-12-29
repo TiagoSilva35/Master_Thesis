@@ -13,8 +13,6 @@ reviewed works and identifies the research gaps.
 
 \section{Review Methodology}
 \label{sec:lr-method}
-% Counts from source/main.py on the Scopus export of 16 Dec 2026; keep them in sync with
-% figures/lr-prisma.tex. The full-text count was not recorded, so screening is reported as one stage.
 The works reviewed in this chapter were gathered through a structured search of the literature,
 reported following the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA)
 2020 guidelines \citep{page2021prisma}. PRISMA sets out what a review should report about how its
@@ -98,6 +96,19 @@ In this section, we analyse the current landscape of counterfactual search metho
 which strategies are used to find valid counterfactuals and which trade-offs they make between
 search efficiency, plausibility and causal consistency. We group the methods into three categories:
 exact solver-based methods, gradient-based methods, and evolutionary and surrogate-based methods.
+The categories follow from how much of the model the search needs to see.
+
+\citet{verma2024counterfactual} distinguish three levels of access: to the complete internals of the
+model, to its gradients, or only to its prediction function. Exact solver-based methods sit at the first
+level, since the model itself has to be written as constraints for a solver. In return, they can
+guarantee that a counterfactual is optimal, but only for models that can be written in that way, and at
+a high computational cost. Gradient-based methods sit at the second level: they follow the gradients of
+the model, computed or estimated numerically, which makes them faster and suitable for neural networks,
+but without a guarantee of optimality. Evolutionary and surrogate-based methods sit at the third level:
+they only query the predictions of the model, so they apply to any classifier, but they need many
+queries and offer no guarantee of optimality either. The level of access therefore determines both which
+models a method can explain and what it can promise about the result.
+
 % DRAFT (C12, optional; bib: pawelczyk2021carla, also cited in Chapter 4):
 \citet{carla} provide CARLA, a Python library that benchmarks eleven popular
 counterfactual explanation methods, among them DiCE, FACE and REVISE, on the same datasets, models and
@@ -296,6 +307,13 @@ no hidden confounders and invertible equations, and the experiments are limited 
 little robustness analysis. The authors leave open (i) actions that affect multiple features,
 (ii) sequential actions and (iii) the choice of cost functions.
 
+\subsection{Recourse Under Causal Uncertainty}
+\label{subsec:lr-causal-uncertainty}
+The interventions above assume that the causal model is known. In practice it has to be estimated, and
+the data describing a person may themselves be imprecise. This subsection covers both kinds of
+uncertainty.
+
+The first kind concerns the causal model.
 \citet{karimi2020algorithmic} tackle the weakness of having to know the true SCM. They start by showing
 that two causal models that are observationally equivalent can lead to different recourse
 recommendations, so unless we know the true structural equations, we cannot guarantee that recourse is
@@ -311,10 +329,7 @@ leading to sub-optimal solutions, (iii) the experiments are small, and (iv) subp
 ensures that the classifier's expected output, averaged over people who share the individual's
 non-descendant features, crosses the threshold, not that the action works for a given individual. The authors treat the classifier as given, and they point to fair decision making
 with a classifier that evolves over time as an important direction for future research.
-
-\subsection{Recourse Under Causal Uncertainty}
-\label{subsec:lr-causal-uncertainty}
-A second kind of uncertainty concerns the person's own features rather than the causal model.
+The second kind concerns the person's own features rather than the causal model.
 \citet{dominguez2022adversarial} formulate adversarially robust causal recourse, which must
 remain valid when the individual's features are slightly perturbed, and show that recourse
 methods that offer minimally costly recourse fail to be robust. They give methods for generating
@@ -323,9 +338,6 @@ classifier to behave locally linearly and to rely more strongly on actionable fe
 robust recourse easier to find.
 The structural causal model itself is assumed known, so this is robustness to the person's
 features, not to the causal model.
-% Table row: Unc. (✓) is right; leave Time blank.
-% Even the causal methods assume one fixed SCM: none asks what happens to recourse when its
-% mechanisms change.
 
 \section{Fairness of Recourse}
 \label{sec:lr-fair-recourse}
@@ -406,7 +418,8 @@ one. Using a causal graph of the data and defining possible shifts, they select 
 conditional independencies to estimate accuracy and fairness on the test set, and show a form of
 worst-case optimality for specific fairness definitions (demographic parity, true positive rate
 equality and true negative rate equality).
-None of these works asks whether recourse stays fair when the causal mechanisms themselves change.
+None of these works asks whether the conditions for obtaining recourse stay fair when the causal
+mechanisms themselves change.
 
 \section{Recourse in a Changing World}
 \label{sec:lr-drift}
@@ -643,19 +656,34 @@ two works get past the third question \citep{de2025time, konig2026performative},
 fourth. Fairness, online learning and locating the changed mechanism, on top of causal recourse over
 time, therefore form the novelty region of this thesis. No reviewed work addresses more than three of the six properties.
 
-\begin{table}[tbp]
-\centering
+% One long table with every reviewed work; longtable breaks it across pages by itself.
+% Rows commented out are works cited elsewhere in the thesis but not reviewed in this chapter.
+\begingroup
 \footnotesize
 \setlength{\tabcolsep}{5pt}
 \newcommand{\lrF}{$\bullet$}% addressed
 \newcommand{\lrP}{$\circ$}% partly addressed
-% Rows commented out are works cited elsewhere in the thesis but not reviewed in this chapter.
-% The table is split in two floats (\ContinuedFloat) so that each fits on one page.
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.2cm}cccccc@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{6.2cm}cccccc@{}}
+\caption[Comparison of the reviewed works]{Comparison of the reviewed works. \textbf{Rec.}: produces
+counterfactuals or recourse actions; \textbf{Causal}: uses a causal graph or structural causal model;
+\textbf{Fair}: measures or enforces fairness; \textbf{Time}: handles change over time (model, population
+or mechanism); \textbf{Loc.}: identifies which mechanism changed; \textbf{Online}: updates from a data stream.
+\lrF{} addressed; \lrP{} partly addressed; blank: not addressed. The row \textbf{This work} states what
+this thesis sets out to cover.}
+\label{tab:lr-comparison}\\
 \toprule
 Work & Rec. & Causal & Fair & Time & Loc. & Online \\
 \midrule
-\multicolumn{7}{@{}l}{\textit{Counterfactual search}} \\
+\endfirsthead
+\toprule
+Work & Rec. & Causal & Fair & Time & Loc. & Online \\
+\midrule
+\endhead
+\multicolumn{7}{r@{}}{\textit{Continues on the next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{7}{@{}l}{\textit{Counterfactual search}} \\*
 % \citet{ustun2019actionable}            & \lrF &  & \lrP & \lrP &  &  \\
 % \citet{wachter2017counterfactual}      & \lrF &  &  &  &  &  \\
 \citet{russell2019efficient}           & \lrF &  &  &  &  &  \\
@@ -666,7 +694,7 @@ Work & Rec. & Causal & Fair & Time & Loc. & Online \\
 \citet{white2019measurable}            & \lrF &  &  &  &  &  \\
 \citet{dandl2020multiobjective}        & \lrF &  &  &  &  &  \\
 \midrule
-\multicolumn{7}{@{}l}{\textit{Plausibility and causal consistency}} \\
+\multicolumn{7}{@{}l}{\textit{Plausibility and causal consistency}} \\*
 \citet{pawelczyk2020learning}          & \lrF &  &  &  &  &  \\
 \citet{poyiadzi2020face}               & \lrF &  &  &  &  &  \\
 \citet{Olson_2021}                     & \lrF &  &  &  &  &  \\
@@ -678,42 +706,21 @@ Work & Rec. & Causal & Fair & Time & Loc. & Online \\
 \citet{karimi2020algorithmic}          & \lrF & \lrF &  &  &  &  \\
 \citet{dominguez2022adversarial}       & \lrF & \lrF &  &  &  &  \\
 \midrule
-\multicolumn{7}{@{}l}{\textit{Fairness of recourse}} \\
+\multicolumn{7}{@{}l}{\textit{Fairness of recourse}} \\*
 \citet{sharma2020certifai}             & \lrF &  & \lrF &  &  &  \\
 \citet{gupta2019equalizing}            & \lrP &  & \lrF &  &  &  \\
 \citet{vonkugelgen2022fairness}        & \lrF & \lrF & \lrF &  &  &  \\
 \citet{barrainkua2026revisiting}       & \lrF &  & \lrF &  &  &  \\
 % \citet{ezzeddine2026fair}              & \lrF &  & \lrF &  &  &  \\
-\bottomrule
-\end{tabular}
-\caption[Comparison of the reviewed works]{Comparison of the reviewed works. \textbf{Rec.}: produces
-counterfactuals or recourse actions; \textbf{Causal}: uses a causal graph or structural causal model;
-\textbf{Fair}: measures or enforces fairness; \textbf{Time}: handles change over time (model, population
-or mechanism); \textbf{Loc.}: identifies which mechanism changed; \textbf{Online}: updates from a data stream.
-\lrF{} addressed; \lrP{} partly addressed; blank: not addressed. The row \textbf{This work} states what
-this thesis sets out to cover.}
-\label{tab:lr-comparison}
-\end{table}
-
-\begin{table}[tbp]
-\ContinuedFloat
-\centering
-\footnotesize
-\setlength{\tabcolsep}{5pt}
-\newcommand{\lrF}{$\bullet$}% addressed
-\newcommand{\lrP}{$\circ$}% partly addressed
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.2cm}cccccc@{}}
-\toprule
-Work & Rec. & Causal & Fair & Time & Loc. & Online \\
 \midrule
-\multicolumn{7}{@{}l}{\textit{Fairness over time and under shift}} \\
+\multicolumn{7}{@{}l}{\textit{Fairness over time and under shift}} \\*
 \citet{fonseca2023setting}             & \lrF &  &  & \lrF &  &  \\
 \citet{bell2025much}                   & \lrF &  & \lrF & \lrF &  &  \\
 \citet{guldogan2023equal}              & \lrP &  & \lrF & \lrF &  &  \\
 \citet{liu2018delayed}                 &  &  & \lrF & \lrP &  &  \\
 \citet{singh2021fairness}              &  & \lrF & \lrF & \lrP &  &  \\
 \midrule
-\multicolumn{7}{@{}l}{\textit{Recourse in a changing world}} \\
+\multicolumn{7}{@{}l}{\textit{Recourse in a changing world}} \\*
 \citet{de2025time}                     & \lrF & \lrF &  & \lrF &  &  \\
 \citet{kostrzewa2026counterfactual}    & \lrF &  &  & \lrF &  & \lrF \\
 \citet{upadhyay2021towards}            & \lrF & \lrP &  & \lrP &  &  \\
@@ -725,7 +732,7 @@ Work & Rec. & Causal & Fair & Time & Loc. & Online \\
 \citet{konig2026performative}          & \lrF & \lrF &  & \lrP &  &  \\
 \citet{liu2025understanding}           & \lrF &  & \lrP & \lrF &  & \lrP \\
 \midrule
-\multicolumn{7}{@{}l}{\textit{Locating and explaining change}} \\
+\multicolumn{7}{@{}l}{\textit{Locating and explaining change}} \\*
 \citet{hinder2024one}                  &  &  &  & \lrF & \lrP &  \\
 \citet{hinder2023model}                &  &  &  & \lrF & \lrP & \lrP \\
 \citet{webb2018analyzing}              &  &  &  & \lrF & \lrP &  \\
@@ -738,7 +745,7 @@ Work & Rec. & Causal & Fair & Time & Loc. & Online \\
 \citet{kummerfeld2013tracking}         &  & \lrF &  & \lrF &  & \lrF \\
 \citet{huang2019causal}                &  & \lrF &  & \lrF & \lrP & \lrP \\
 \midrule
-\multicolumn{7}{@{}l}{\textit{Readable models}} \\
+\multicolumn{7}{@{}l}{\textit{Readable models}} \\*
 \citet{lou2012intelligible}            &  &  &  &  &  &  \\
 \citet{lou2013accurate}                &  &  &  &  &  &  \\
 \citet{agarwal2021neural}              &  &  &  &  &  &  \\
@@ -749,10 +756,8 @@ Work & Rec. & Causal & Fair & Time & Loc. & Online \\
 \citet{priyadarshini2026learning}      &  &  & \lrF &  &  &  \\
 \midrule
 \textbf{This work}                     & \lrF & \lrF & \lrF & \lrF & \lrF & \lrF \\
-\bottomrule
-\end{tabular}
-\caption[]{Comparison of the reviewed works (continued).}
-\end{table}
+\end{longtable}
+\endgroup
 
 \begin{figure}[htbp]
   \centering
@@ -800,8 +805,8 @@ Fairness shows the same split. Causal notions of fair recourse are static
 \citep{vonkugelgen2022fairness}; the works that follow fairness over time
 \citep{bell2025much, guldogan2023equal, liu2025understanding, liu2018delayed} use no causal model; and
 the one work that combines a causal graph, fairness and a shift \citep{singh2021fairness} produces no
-recourse. No reviewed work asks whether recourse that was fair stays fair when a causal mechanism
-changes, or uses the located change to explain why it did not.
+recourse. No reviewed work asks whether the conditions for obtaining recourse stay fair when a causal
+mechanism changes, or uses the located change to explain why they did not.
 
 Finally, readable structural equations have so far been learned only for a fixed world. Causal
 additive models \citep{buhlmann2014cam} and the KAN-based SCMs of \citet{ma2025causal} and

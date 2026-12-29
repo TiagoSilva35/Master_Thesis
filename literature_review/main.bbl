@@ -1,4 +1,4 @@
-\begin{thebibliography}{86}
+\begin{thebibliography}{89}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -27,6 +27,16 @@ Vladimir~I. Arnold.
 \newblock \emph{Doklady Akademii Nauk SSSR}, 114\penalty0 (4):\penalty0
   679--681, 1957.
 \newblock In Russian.
+
+\bibitem[Arrieta et~al.(2020)Arrieta, D{\'\i}az-Rodr{\'\i}guez, Del~Ser,
+  Bennetot, Tabik, Barbado, Garc{\'\i}a, Gil-L{\'o}pez, Molina, Benjamins,
+  et~al.]{arrieta2020explainable}
+Alejandro~Barredo Arrieta, Natalia D{\'\i}az-Rodr{\'\i}guez, Javier Del~Ser,
+  Adrien Bennetot, Siham Tabik, Alberto Barbado, Salvador Garc{\'\i}a, Sergio
+  Gil-L{\'o}pez, Daniel Molina, Richard Benjamins, et~al.
+\newblock Explainable artificial intelligence (xai): Concepts, taxonomies,
+  opportunities and challenges toward responsible ai.
+\newblock \emph{Information fusion}, 58:\penalty0 82--115, 2020.
 
 \bibitem[Barocas et~al.(2023)Barocas, Hardt, and
   Narayanan]{barocas2023fairness}
@@ -562,6 +572,13 @@ Hidetoshi Shimodaira.
 \newblock URL
   \url{https://www.sciencedirect.com/science/article/pii/S0378375800001154}.
 
+\bibitem[Silva et~al.(2026)Silva, Veloso, Gama, and Abreu]{silva2026fado}
+Tiago Silva, Bruno Veloso, Jo{\~a}o Gama, and Pedro~Henriques Abreu.
+\newblock Adaptive fairness constraints for online learning under concept
+  drift.
+\newblock Manuscript submitted to the Journal of Machine Learning Research,
+  2026.
+
 \bibitem[Singh et~al.(2021)Singh, Singh, Mhasawade, and
   Chunara]{singh2021fairness}
 Harvineet Singh, Rina Singh, Vishwali Mhasawade, and Rumi Chunara.
@@ -603,6 +620,14 @@ Agust{\'\i}n Valencia, Michele~Antonio D'Alto, and Ahmad Terra.
 Arnaud Van~Looveren and Janis Klaise.
 \newblock Interpretable counterfactual explanations guided by prototypes.
 \newblock arXiv:1907.02584, 2020.
+
+\bibitem[Verma et~al.(2024)Verma, Boonsanong, Hoang, Hines, Dickerson, and
+  Shah]{verma2024counterfactual}
+Sahil Verma, Varich Boonsanong, Minh Hoang, Keegan Hines, John Dickerson, and
+  Chirag Shah.
+\newblock Counterfactual explanations and algorithmic recourses for machine
+  learning: A review.
+\newblock \emph{ACM Computing Surveys}, 56\penalty0 (12), 2024.
 
 \bibitem[von K{\"u}gelgen et~al.(2022)von K{\"u}gelgen, Karimi, Bhatt, Valera,
   Weller, and Sch{\"o}lkopf]{vonkugelgen2022fairness}

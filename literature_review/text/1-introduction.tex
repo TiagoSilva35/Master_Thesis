@@ -5,32 +5,31 @@ This dissertation is developed in the scope of the Master in
 Informatics Engineering, specialisation in
 Artificial Intelligence, at the Department of Informatics Engineering
 of the University of Coimbra. This
-chapter presents context and motivation of the work, the
-research questions we aim to address
-(Section~\ref{sec:intro-context}), the work plan for the two
-semesters (Section~\ref{sec:intro-workplan})
-and the main risks to that plan, together with how they will be mitigated
-(Section~\ref{sec:intro-risks}). It closes with the structure of the
-rest of the document.
+chapter presents the context and motivation of the work, the research questions it
+addresses and its expected contributions (Section~\ref{sec:intro-context}), the work plan for the
+two semesters together with the main risks to it (Section~\ref{sec:intro-workplan}), and the
+structure of the rest of the document (Section~\ref{sec:intro-structure}).
 
 \section{Context and Motivation}
 \label{sec:intro-context}
+Machine learning (ML) models increasingly take part in decisions that shape people's lives, such as
+approving a loan, hiring a candidate or referring a patient for treatment. For decisions like these,
+being accurate is no longer enough: a model is also expected to be responsible.
+\citet{arrieta2020explainable} describe responsible artificial intelligence (AI) as the adoption of a
+set of principles, among them explainability, fairness, accountability and privacy. This thesis
+is concerned with the first two, seen from the side of the person who receives an unfavourable
+decision. What can this person do to obtain a different outcome? And is a different outcome equally
+within reach for everyone?
 
-The ubiquitous deployment of Machine learning (ML) models 
-in domains where their decisions
-shape people's lives, such as approving a loan, hiring or referring a
-patient for treatment. This raises the question of how a person who
-receives a negative decision can
-learn not only why did it happen, but also what they could have done to
-obtain a different outcome.
-Counterfactual explanations answer this question by describing a
-small change to the person's features that would change the model's
-decision \citep{wachter2017counterfactual}, and algorithmic recourse
-further requires this change
-to be an action the person can actually carry out
+The first question can be answered with an explanation. A counterfactual explanation describes a small change to
+the person's features that would have changed the model's decision
+\citep{wachter2017counterfactual}: a rejected applicant may learn, for example, that the loan would
+have been approved had their income been higher. Such an explanation shows a profile that would have
+been accepted, but not how to reach it. Algorithmic recourse addresses this second step: it
+recommends actions that the person can carry out and that lead to a favourable decision
 \citep{ustun2019actionable, karimi2022survey}.
 
-The features of an individual are not mutual independent. In a loan
+The features of an individual are not mutually independent. In a loan
 decision, for example, a higher
 income usually also leads to higher savings. An action computed as if
 each feature could be changed on
@@ -46,16 +45,15 @@ Moreover, a framework that is not fairness-aware may even recommend
 changing a sensitive attribute,
 such as sex or race, an action that is clearly infeasible.
 
-Recourse is also not equally accessible to everyone: a classifier may
-demand larger changes from the
-members of one group than from those of another, a gap that can be
-measured and reduced during training
-\citep{gupta2019equalizing}. \citet{vonkugelgen2022fairness} showed
-that even a counterfactually fair
-classifier does not guarantee fair recourse, and that metrics blind
-to the causal relations between
-features misrepresent how unfair recourse is, so the fairness of
-recourse must be assessed with a causal model.
+The second question is one of fairness. A classifier may demand larger changes from the members of one
+group than from those of another, a gap that can be measured and reduced during training
+\citep{gupta2019equalizing}. What is unfair in such a case is not the recommendation itself, since an
+action such as raising one's income is neither fair nor unfair, but the conditions under which
+recourse is given: how much it costs the members of each group, and how likely it is to work for
+them. In this thesis, the fairness of recourse refers to these conditions.
+\citet{vonkugelgen2022fairness} showed that even a counterfactually fair classifier does not guarantee
+fair recourse, and that metrics blind to the causal relations between features misrepresent how unfair
+recourse is, so its fairness must be assessed with a causal model.
 
 Most of this work assumes that the world does not change. In practice
 it does: economic conditions
@@ -70,16 +68,17 @@ can be invalidated when the model is updated after a shift in the
 data, and \citet{de2025time} showed
 that, when the world evolves as a causal process, the passage of time
 alone can invalidate recourse,
-even recourse designed to be robust. Whether recourse that was fair
-before a change in the causal
-mechanisms remains fair after it is, to the best of our knowledge, an
-open question: as
-Section~\ref{sec:lr-gaps} shows, no reviewed work keeps causal
-recourse valid as the world changes while
-also checking whether it stays fair.
+even recourse designed to be robust.
 
-When recourse breaks or becomes unfair after a change, both the
-people affected and those who operate
+A change in the causal mechanisms can also affect fairness. The same action may start to cost more, or
+stop working, for one group but not for another, so conditions that were fair before the change may no
+longer be fair after it. To the best of our knowledge, this effect has not been studied. As
+Section~\ref{sec:lr-gaps} shows, the works that keep causal recourse valid as the world changes do not
+examine its fairness, and those that study fairness over time either use no causal model or produce no
+recourse.
+
+When recourse stops working after a change, or the conditions for
+obtaining it become unfair, both the people affected and those who operate
 the system need to understand what changed. Explanations computed
 after the fact for a black-box model
 can be unreliable and insufficient, and \citet{rudin2019stop} argues that high-stakes
@@ -112,8 +111,8 @@ understandable.} Two research questions guide the work:
 \end{itemize}
 
 The expected contributions are: (i) a causal model whose structural
-equations are readable curves detecting, from a stream of data which 
-of its mechanisms changed
+equations are readable curves, and which detects, from a stream of data,
+which of its mechanisms changed
 and updates only those; (ii) a
 recourse search, together with a recommendation store that rechecks
 the recommendations already given
@@ -129,16 +128,25 @@ fairness of recourse. Contributions (i) and (ii) address RQ1, (i) and
 (iii) address RQ2, and (iv)
 addresses both.
 
-\section{Work Plan}
+Two results of the first semester can already be reported. Contribution (i) has led to CD-KAN, a causal
+KAN that learns the causal graph and the structural equations from data, writes each equation as a sum
+of curves that can be plotted, and tests which equations changed between two periods. It is still works batch based, 
+but updating it for a stream is part of the plan for the second semester
+(Section~\ref{sec:intro-workplan}). In parallel, the study of fairness under concept drift led to FADO
+(Fairness-Aware Drift-Aware Online Learning), an online classifier that enforces a bound on
+demographic parity and reacts to drift, described in a manuscript submitted to the
+\emph{Journal of Machine Learning Research} \citep{silva2026fado}. FADO deals with the fairness of the
+decisions themselves, whereas contribution (iii) deals with the fairness of recourse.
+
+\section{Work Plan and Risk Analysis}
 \label{sec:intro-workplan}
 
 Figure~\ref{fig:intro-workplan} shows the work plan for the two
 semesters. The first semester was
 devoted to the study of the background concepts, the replication of
 relevant work and the literature
-review. A first
-prototype of a causal KAN that detects which of its mechanisms
-changed was then built and tested on
+review. The first
+version of CD-KAN was then built and tested on
 simulated worlds, and its causal discovery was evaluated on a public
 benchmark. The design of the
 system presented in Chapter~\ref{chap:proposed-approach} was refined
@@ -156,23 +164,49 @@ together with the fairness monitor, between late March and April. The
 experiments follow the development lifecycle, from March to May. As in the first semester,
 the thesis is written throughout, as the rest of the work.
 
-\begin{figure}[tbp]
+\begin{figure}[htbp]
   \centering
-  \makebox[\textwidth][c]{\includegraphics{figures/work-plan.pdf}}
-  \caption[Work plan]{Work plan. Grey bars show the work of the first
+  \includegraphics{figures/work-plan.pdf}
+  \caption[Work plan]{Work plan, with the months given by their numbers. Grey bars show the work of the first
     semester, done or being finished,
   and white bars the work planned; diamonds mark the deliveries.}
   \label{fig:intro-workplan}
 \end{figure}
 
-\section{Risk Analysis}
-\label{sec:intro-risks}
+% DRAFT (supervisor's comment: justify the risks in the text, including those of the first semester that
+% were already mitigated). The first-semester facts come from the CD-KAN repository: drift tests on the
+% simulated worlds, the issues found on 20 November, and the CausalArena results. Please confirm them.
+\paragraph{Risks already mitigated.}
+Three risks belonged to the first semester. The first was that the curves of a causal KAN might not
+tell a change in a structural equation from a change in the distribution of its inputs, which would
+leave both research questions without a basis. CD-KAN was therefore tested first on simulated worlds
+whose true equations are known: it flagged the savings equation when that equation had changed, and did
+not flag the income equation when only the ages of the population had shifted. The second was the dependence on a causal graph given in advance, which is rarely available. Causal
+discovery was added to CD-KAN and evaluated on a public benchmark of causal models whose true graphs are
+known, where its graphs were closer to the true ones than those of PC and CD-NOD
+\citep{huang2020causal}, although they still contain errors. The third appeared during that
+evaluation: the first version assumed continuous variables and Gaussian noise, and on data with
+categorical variables it got the direction of many edges wrong. It was mitigated by giving each type
+of variable its own likelihood and by estimating the shape of the noise from the data.
 
-Table~\ref{tab:intro-risks} lists the main risks to the plan, how
-likely they are, how much they would
-affect the work and how they will be mitigated.
+\paragraph{Risks ahead.}
+Table~\ref{tab:intro-risks} lists the main risks that remain. Two of them have a high impact.
+Errors in detecting changes affect everything that follows, since a missed change leaves invalid
+recommendations in the store and a false alarm triggers needless repairs. They are also harder to avoid
+on a stream than in the tests made so far, because each decision rests on less data and the test is
+repeated many times. Delays also have a high impact, because the components depend on one another: the
+recommendation store and the fairness monitor need the recourse search and the online learner to be
+working.
 
-\begin{table}[tbp]
+The two risks rated as highly likely are known limitations rather than possible events. No public
+real-world data tracks recourse over time \citep{bell2025much}, and the true causal graph is unknown in
+most applications. Their impact is medium because simulated worlds and benchmark causal models provide
+the ground truth that real data lack. Changes in many mechanisms at once are less expected, since small
+changes in a distribution tend to affect only a few mechanisms \citep{scholkopf2021toward}, but a large
+event, such as an economic crisis, could cause them. Finally, several of the works closest to this
+thesis were published in 2025 and 2026, so further related work may appear before it is delivered.
+
+\begin{table}[htbp]
   \centering
   \small
   \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X cc
@@ -212,9 +246,12 @@ affect the work and how they will be mitigated.
     with any new work \\
     \bottomrule
   \end{tabularx}
-  \caption{Main risks to the work plan and their mitigation.}
+  \caption{Main risks that remain in the work plan and their mitigation.}
   \label{tab:intro-risks}
 \end{table}
+
+\section{Document Structure}
+\label{sec:intro-structure}
 
 The rest of this document is organised as follows:
 Chapter~\ref{chap:background} introduces the

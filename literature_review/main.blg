@@ -1,53 +1,55 @@
-This is BibTeX, Version 0.99e (TeX Live 2026/Homebrew)
+This is BibTeX, Version 0.99e
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
 The style file: plainnat.bst
+Reallocating 'name_of_file' (item size: 1) to 11 items.
 Database file #1: references.bib
 Warning--string name "june" is undefined
---line 371 of file references.bib
+--line 741 of file references.bib
 Warning--can't use both volume and number fields in barrainkua2026revisiting
 Warning--can't use both volume and number fields in chiappa2019path
 Warning--can't use both volume and number fields in liu2025understanding
 Warning--can't use both volume and number fields in nabi2018fair
-You've used 86 entries,
+You've used 89 entries,
             2773 wiz_defined-function locations,
-            1079 strings with 22981 characters,
-and the built_in function-call counts, 49210 in all, are:
-= -- 4368
-> -- 3170
+            1092 strings with 23828 characters,
+and the built_in function-call counts, 51083 in all, are:
+= -- 4516
+> -- 3367
 < -- 63
-+ -- 1066
-- -- 977
-* -- 4123
-:= -- 7295
-add.period$ -- 294
-call.type$ -- 86
-change.case$ -- 579
-chr.to.int$ -- 83
-cite$ -- 176
-duplicate$ -- 2177
-empty$ -- 3784
-format.name$ -- 1073
-if$ -- 10518
++ -- 1132
+- -- 1040
+* -- 4307
+:= -- 7612
+add.period$ -- 303
+call.type$ -- 89
+change.case$ -- 608
+chr.to.int$ -- 86
+cite$ -- 182
+duplicate$ -- 2232
+empty$ -- 3875
+format.name$ -- 1139
+if$ -- 10882
 int.to.chr$ -- 4
 int.to.str$ -- 1
-missing$ -- 83
-newline$ -- 463
-num.names$ -- 346
-pop$ -- 1220
+missing$ -- 85
+newline$ -- 478
+num.names$ -- 358
+pop$ -- 1269
 preamble$ -- 1
-purify$ -- 496
+purify$ -- 522
 quote$ -- 0
-skip$ -- 1805
+skip$ -- 1861
 stack$ -- 0
-substring$ -- 1932
-swap$ -- 464
+substring$ -- 1960
+swap$ -- 466
 text.length$ -- 48
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 921
+type$ -- 954
 warning$ -- 4
-while$ -- 405
+while$ -- 416
 width$ -- 0
-write$ -- 1185
+write$ -- 1223
 (There were 5 warnings)
