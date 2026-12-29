@@ -1,0 +1,3 @@
+# The Scopus API key lives here; never commit it
+.env
+__pycache__/

@@ -1,0 +1,42 @@
+[thesis]
+# Paths are relative to this file.
+references_path = "../literature_review/references.bib"
+text = "../literature_review/text/3-literature-review.tex"
+
+[data]
+# The CSV exported from the Scopus website: all records of the query, every language
+scopus_export = "data/export_c1c0bd16-24a8-44a6-ba77-9e5fd0f11d27_2026-12-16T103954.550125714.csv"
+# The same records exported as BibTeX: the source of the thesis's bibliography entries
+scopus_bib = "data/export_8d4be24d-cd7d-49a4-a827-cb231e08b4d0_2026-12-16T105241.853188459.bib"
+# Written by match_references.py: each thesis reference next to its Scopus record, for review
+reference_matches = "data/reference_matches.csv"
+
+[search]
+# Previous version (SUBJAREA without FAccT): 2,885 records on 2026-12-16, before the language exclusion.
+# This version adds the FAccT proceedings, which Scopus files outside Computer Science:
+# 2,913 records on 2026-12-16, before the language exclusion.
+query = """
+( TITLE-ABS-KEY(
+    "algorithmic recourse" OR "actionable recourse"
+    OR (recourse* AND (counterfactual* OR causal* OR drift OR shift OR group* OR fairness OR unfair* OR discriminat* OR equaliz*))
+    OR (("causal discovery" OR "causal graph*" OR "causal structure*" OR "causal mechanism*" OR "graphical structure*")
+        AND (nonstationar* OR "non-stationar*" OR "time-varying" OR "distribution change*" OR changing OR drift))
+    OR (("concept drift" OR "data drift" OR "feature shift*") AND (explanation* OR explainab* OR locali*))
+    OR ((fair OR fairness) W/5 ("long-term" OR delayed OR "covariate shift"))
+    OR ("Kolmogorov-Arnold" AND (causal* OR fairness OR unfair* OR discriminat* OR counterfactual*))
+    OR "intelligible model*" OR "neural additive model*" OR "causal additive model*"
+    OR ("generalized additive model*" AND (interpretab* OR intelligib*))
+  )
+  OR TITLE(counterfactual* W/3 explanation*)
+)
+AND PUBYEAR > 2009 AND PUBYEAR < 2027
+AND (SUBJAREA(COMP OR MATH OR DECI) OR SRCTITLE("Fairness, Accountability, and Transparency"))
+"""
+
+# Exclusion criteria applied automatically after the search; each one is
+# counted separately so it can be reported in the PRISMA diagram.
+[exclusion]
+# Applied in this order; a record is counted under the first criterion it meets.
+# Records that are not papers: the front matter of a proceedings volume, corrections, retractions
+document_types = ["Conference review", "Erratum", "Retracted"]
+language = "english"  # records in any other language are excluded
